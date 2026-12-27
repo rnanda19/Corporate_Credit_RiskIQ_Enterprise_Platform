@@ -137,7 +137,7 @@ itsdangerous==2.2.0
 janus==2.0.0
 jedi==0.20.0
 joblib==1.5.3
-json5==0.15.0
+json5==0.17.3
 jsonpointer==3.1.1
 jsonschema-specifications==2025.9.1
 jsonschema==4.26.0
