@@ -1,19 +1,27 @@
+# Grouped, monthly updates: one pull request per ecosystem instead of one per package.
+# Security updates still arrive immediately (they ignore the schedule) once Dependabot security updates are on.
 version: 2
 updates:
   - package-ecosystem: pip
-    directory: /
-    schedule: {interval: weekly}
+    directories: ["/", "/services/bp1_scoring", "/services/bp2_rating", "/services/bp4_alerts", "/services/bp5_lgd", "/services/bp6_capital"]
+    schedule: {interval: monthly}
+    open-pull-requests-limit: 2
     groups:
-      ml-stack: {patterns: ["pandas", "numpy", "scikit-learn", "lightgbm", "xgboost", "catboost", "scipy", "statsmodels"]}
-    open-pull-requests-limit: 5
+      python-minor-patch:
+        update-types: [minor, patch]
+      python-major:
+        update-types: [major]
   - package-ecosystem: github-actions
     directory: /
-    schedule: {interval: weekly}
+    schedule: {interval: monthly}
+    open-pull-requests-limit: 1
     groups:
-      actions: {patterns: ["*"]}
+      actions:
+        patterns: ["*"]
   - package-ecosystem: docker
     directories: ["/services/bp1_scoring", "/services/bp2_rating", "/services/bp4_alerts", "/services/bp5_lgd", "/services/bp6_capital"]
-    schedule: {interval: weekly}
-  - package-ecosystem: pip
-    directories: ["/services/bp1_scoring", "/services/bp2_rating", "/services/bp4_alerts", "/services/bp5_lgd", "/services/bp6_capital"]
-    schedule: {interval: weekly}
+    schedule: {interval: monthly}
+    open-pull-requests-limit: 1
+    groups:
+      base-images:
+        patterns: ["*"]
