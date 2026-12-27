@@ -2,10 +2,10 @@
 black>=24
 isort>=5.13
 flake8>=7
-mypy>=1.10
+mypy>=2.5.0
 pandas-stubs
 types-psutil
-pytest>=8
+pytest>=9.2.0
 pre-commit>=3.7
-nbformat>=5.10
+nbformat>=5.11.1
 mcp>=2.4,<3
