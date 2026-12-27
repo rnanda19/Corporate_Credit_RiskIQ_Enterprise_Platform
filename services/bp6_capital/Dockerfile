@@ -4,7 +4,7 @@
 #   docker run --rm -p 8006:8006 ccr-bp6-capital:1.0.0
 #   with an API key (recommended outside a laptop):  docker run --rm -p 8006:8006 -e CCR_API_KEY=<secret> ccr-bp6-capital:1.0.0
 #   then send the header  X-API-Key: <secret>  (GET /health stays open for health checks)
-FROM python:3.13-slim
+FROM python:3.15-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 CCR_ROOT=/app
 WORKDIR /app

@@ -4,7 +4,7 @@
 #   docker run --rm -p 8001:8001 ccr-bp2-rating:1.0.0
 #   with an API key (recommended outside a laptop):  docker run --rm -p 8001:8001 -e CCR_API_KEY=<secret> ccr-bp2-rating:1.0.0
 #   then send the header  X-API-Key: <secret>  (GET /health stays open for health checks)
-FROM python:3.13-slim
+FROM python:3.15-slim
 
 # libgomp1: OpenMP runtime needed by LightGBM / XGBoost on Linux
 RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 \
