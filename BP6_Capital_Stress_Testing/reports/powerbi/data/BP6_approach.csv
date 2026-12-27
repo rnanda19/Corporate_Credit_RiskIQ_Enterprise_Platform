@@ -1,0 +1,4 @@
+approach,rwa_before_floor_usd_m,rwa_after_floor_usd_m,floor_binds,average_rw_pct,minimum_capital_8pct_usd_m,cet1_at_12pct_usd_m
+Standardised (100%),31680.0,31680.0,No,100.0,2534.4,3801.6
+Foundation IRB (supervisory LGD 40%),17814.0,22968.0,Yes,72.5,1837.4,2756.2
+Advanced IRB (real-loan downturn LGD 60.1%),26751.7,26751.7,No,84.4434743150773,2140.1,3210.2

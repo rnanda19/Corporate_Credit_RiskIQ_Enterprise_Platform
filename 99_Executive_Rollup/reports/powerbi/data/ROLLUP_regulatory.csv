@@ -1,0 +1,8 @@
+bp,standards
+BP1,"Basel CRE36 (PD estimation), SR 26-2 / OCC 2026-13, PRA SS1/23, EBA GL on PD/LGD"
+BP2,"Basel CRE36 (rating systems, master scale), EBA GL on PD/LGD (calibration, margin of conservatism)"
+BP3,"IFRS 9 (impairment, SICR, staging), ASC 326 (CECL), EBA GL on credit risk management"
+BP4,"EBA GL on loan origination and monitoring (early warning), SR 26-2 / PRA SS1/23"
+BP5,"Basel CRE36 (LGD estimation), EBA downturn-LGD guidance, IFRS 9 / ASC 326"
+BP6,"Basel CRE31/32/36, RBC20 (output floor), BCBS stress testing principles (2018), ICAAP"
+All,"BCBS 239 (risk data aggregation), SR 26-2 / OCC 2026-13 and PRA SS1/23 (model risk) - aligned to, not approved by, any supervisor"

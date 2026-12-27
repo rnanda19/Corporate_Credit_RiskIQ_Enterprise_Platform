@@ -1,0 +1,6 @@
+notebook,may read,may NOT read / do,purpose
+BP5_01,development loans and outcomes FY1991-2009; test and recent loan counts; data-quality rules on all rows,"a test-split charge-off rate, loss or LGD",criteria frozen blind to test results
+BP5_02,development charge-offs only; time folds train on earlier approval years and validate on a later year,test outcomes (FY2010-2014); a validation year's outcomes while training its fold,candidate chosen out-of-time
+BP5_02,loan features known at approval,"charge-off date, paid-in-full date, loan status or any amount after approval as a feature",no look-ahead in the features
+BP5_03,"test outcomes, opened once through bp5.open_test (logged)",changing the model or add-ons after seeing test results,"a failed test becomes a finding, never a re-fit"
+All,"the data lock (SBA release, file SHA-256, split content fingerprints)",a different SBA release under the same policy,BP5_02-05 stop on a data-lock mismatch

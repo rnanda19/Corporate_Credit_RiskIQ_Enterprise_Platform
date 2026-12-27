@@ -1,0 +1,97 @@
+column,group,source_column,dtype,description,non_null_pct
+obligor_id,identity/meta,,object,Obligor (borrower) identifier; salted hash if a real ID is supplied,100.0
+fiscal_year,identity/meta,,int64,,100.0
+fiscal_year_end,identity/meta,,datetime64[ns],,100.0
+statement_available_date,identity/meta,,datetime64[ns],Earliest date the statement could be used for a decision,100.0
+fye_assumed,identity/meta,,int8,,100.0
+available_date_assumed,identity/meta,,int8,,100.0
+currency,identity/meta,,category,,100.0
+industry_sic_division,identity/meta,,category,SIC (Standard Industrial Classification) division,100.0
+industry_sic_major_group,identity/meta,,category,,100.0
+split,identity/meta,,category,,100.0
+current_assets,line item ($M),X1,float64,,100.0
+total_assets,line item ($M),X2,float64,,100.0
+inventory,line item ($M),X9,float64,,100.0
+total_receivables,line item ($M),X13,float64,,100.0
+total_current_liabilities,line item ($M),X10,float64,,100.0
+total_liabilities,line item ($M),X16,float64,,100.0
+total_long_term_debt,line item ($M),X4,float64,,100.0
+retained_earnings,line item ($M),X12,float64,,100.0
+net_sales,line item ($M),X14,float64,,100.0
+cost_of_goods_sold,line item ($M),X3,float64,,100.0
+gross_profit,line item ($M),X8,float64,,100.0
+total_operating_expenses,line item ($M),X18,float64,,100.0
+depreciation_and_amortization,line item ($M),X5,float64,,100.0
+ebit,line item ($M),X6,float64,,100.0
+ebitda,line item ($M),X7,float64,,100.0
+net_income,line item ($M),X11,float64,,100.0
+market_value_equity,line item ($M),X15,float64,"Blank for private obligors (SMEs); features that need it are left missing, not imputed",100.0
+target_1y,target/censoring,,int8,,100.0
+target_1y_observable,target/censoring,,int8,,100.0
+target_2y,target/censoring,,int8,,100.0
+target_2y_observable,target/censoring,,int8,,100.0
+target_3y,target/censoring,,int8,,100.0
+target_3y_observable,target/censoring,,int8,,100.0
+company_defaulted,target/censoring,,int8,,100.0
+default_event_type,target/censoring,,category,,6.63
+years_to_default,target/censoring,,float64,,6.63
+post_default_row,target/censoring,,int8,,100.0
+last_fiscal_year,target/censoring,,int16,,100.0
+censored_exit_without_default,target/censoring,,int8,,100.0
+right_censored_end_of_data,target/censoring,,int8,,100.0
+dq_critical_fail,lineage,,int8,,100.0
+dq_warning_fail,lineage,,int8,,100.0
+n_cells_corrected,lineage,,int16,,100.0
+src_row,lineage,,int64,,100.0
+data_version,lineage,,object,,100.0
+source_id,lineage,,object,,100.0
+pipeline_version,lineage,,object,,100.0
+wc_to_ta,feature,,float64,,100.0
+re_to_ta,feature,,float64,,100.0
+ebit_to_ta,feature,,float64,,100.0
+mv_to_tl,feature,,float64,,100.0
+sales_to_ta,feature,,float64,,100.0
+tl_to_ta,feature,,float64,,100.0
+ltd_to_ta,feature,,float64,,100.0
+current_ratio,feature,,float64,,100.0
+quick_ratio,feature,,float64,,100.0
+roa,feature,,float64,,100.0
+gross_margin,feature,,float64,,100.0
+ebit_margin,feature,,float64,,100.0
+net_margin,feature,,float64,,100.0
+ebitda_to_tl,feature,,float64,,100.0
+debt_to_ebitda,feature,,float64,,100.0
+opex_to_sales,feature,,float64,,100.0
+receivables_to_sales,feature,,float64,,100.0
+inventory_to_sales,feature,,float64,,100.0
+log_total_assets,feature,,float64,,100.0
+log_market_value,feature,,float64,,100.0
+altman_z_public,feature,,float64,,100.0
+zero_ltd,feature,,int8,,100.0
+zero_inventory,feature,,int8,,100.0
+liabilities_exceed_assets,feature,,int8,,100.0
+negative_ebitda,feature,,int8,,100.0
+has_lag1,feature,,int8,,100.0
+wc_to_ta_lag1,feature,,float64,,87.57
+re_to_ta_lag1,feature,,float64,,87.57
+ebit_to_ta_lag1,feature,,float64,,87.57
+mv_to_tl_lag1,feature,,float64,,87.57
+tl_to_ta_lag1,feature,,float64,,87.57
+roa_lag1,feature,,float64,,87.57
+current_ratio_lag1,feature,,float64,,87.57
+net_margin_lag1,feature,,float64,,87.57
+has_lag2,feature,,int8,,100.0
+wc_to_ta_lag2,feature,,float64,,76.57
+re_to_ta_lag2,feature,,float64,,76.57
+ebit_to_ta_lag2,feature,,float64,,76.57
+mv_to_tl_lag2,feature,,float64,,76.57
+tl_to_ta_lag2,feature,,float64,,76.57
+roa_lag2,feature,,float64,,76.57
+current_ratio_lag2,feature,,float64,,76.57
+net_margin_lag2,feature,,float64,,76.57
+sales_growth,feature,,float64,,87.57
+asset_growth,feature,,float64,,87.57
+mv_growth,feature,,float64,,87.57
+delta_tl_to_ta,feature,,float64,,87.57
+delta_roa,feature,,float64,,87.57
+years_in_panel,feature,,int16,,100.0

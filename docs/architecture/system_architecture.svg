@@ -1,0 +1,287 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1062" width="1600" height="1062" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#111a2e"/>
+    </linearGradient>
+    <linearGradient id="gData" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e3a5f"/><stop offset="1" stop-color="#172e4c"/></linearGradient>
+    <linearGradient id="gModel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d2a5e"/><stop offset="1" stop-color="#231f4d"/></linearGradient>
+    <linearGradient id="gServe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14463f"/><stop offset="1" stop-color="#103a34"/></linearGradient>
+    <linearGradient id="gUse" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3415"/><stop offset="1" stop-color="#3b2a11"/></linearGradient>
+    <linearGradient id="gGov" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1b2438"/><stop offset="1" stop-color="#1f2a42"/></linearGradient>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8fb3ff"/>
+    </marker>
+    <marker id="arG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c3a6ff"/>
+    </marker>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity="0.35"/></filter>
+    <style>
+      .t  { fill:#e8eefc; font-size:13px; }
+      .ts { fill:#aab8d6; font-size:11px; }
+      .tx { fill:#8ea0c4; font-size:10px; }
+      .h  { fill:#ffffff; font-size:15px; font-weight:700; letter-spacing:.3px; }
+      .lh { font-size:12px; font-weight:700; letter-spacing:1.4px; }
+      .card { rx:12; ry:12; stroke-width:1.2; }
+      .chip { rx:8; ry:8; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="1062" fill="url(#bg)"/>
+  <!-- title -->
+  <text x="40" y="52" fill="#ffffff" font-size="26" font-weight="800">Corporate Credit Risk IQ — System Architecture</text>
+  <text x="40" y="78" class="ts" font-size="13">End-to-end corporate credit-risk platform: medallion data platform → governed model factory (6 business problems) → containerised scoring APIs → executive reporting  |  solid = built in this repository · dashed = production target state</text>
+
+  <!-- ===================== LAYER HEADERS ===================== -->
+  <text x="40"   y="118" class="lh" fill="#7fb2ff">1 · SOURCES</text>
+  <text x="262"  y="118" class="lh" fill="#7fb2ff">2 · DATA PLATFORM (MEDALLION)</text>
+  <text x="590"  y="118" class="lh" fill="#b9a2ff">3 · MODEL FACTORY — DEVELOP · VALIDATE · PACKAGE</text>
+  <text x="1080" y="118" class="lh" fill="#5fe0c4">4 · SERVING</text>
+  <text x="1336" y="118" class="lh" fill="#ffc46b">5 · CONSUMPTION</text>
+
+  <!-- ===================== 1 SOURCES ===================== -->
+  <g filter="url(#sh)">
+    <rect x="40" y="134" width="196" height="118" class="card" fill="#152238" stroke="#2f4a75"/>
+    <text x="56" y="160" class="t" font-weight="700">US listed companies</text>
+    <text x="56" y="180" class="ts">Lombardo et al. (2022)</text>
+    <text x="56" y="196" class="ts">78,682 company-years</text>
+    <text x="56" y="212" class="ts">1999–2018 · bankruptcy</text>
+    <text x="56" y="236" class="tx">GitHub · CC-BY-4.0</text>
+
+    <rect x="40" y="268" width="196" height="118" class="card" fill="#152238" stroke="#2f4a75"/>
+    <text x="56" y="294" class="t" font-weight="700">SBA 7(a) loans</text>
+    <text x="56" y="314" class="ts">U.S. Small Business Admin.</text>
+    <text x="56" y="330" class="ts">real charge-offs &amp; losses</text>
+    <text x="56" y="346" class="ts">FOIA loan-level files</text>
+    <text x="56" y="370" class="tx">data.sba.gov · public domain</text>
+
+    <rect x="40" y="402" width="196" height="96" class="card" fill="none" stroke="#3d5a88" stroke-dasharray="6 5"/>
+    <text x="56" y="428" class="t" font-weight="700" fill="#c9d6f2">Bank core systems</text>
+    <text x="56" y="448" class="ts">loans · exposures · defaults</text>
+    <text x="56" y="464" class="ts">ratings · collateral</text>
+    <text x="56" y="484" class="tx">target state: own data</text>
+  </g>
+
+  <!-- ===================== 2 DATA PLATFORM ===================== -->
+  <g filter="url(#sh)">
+    <rect x="262" y="134" width="300" height="364" class="card" fill="url(#gData)" stroke="#3a6aa8"/>
+  </g>
+  <g>
+    <rect x="280" y="150" width="264" height="62" class="chip" fill="#8a5a2b" opacity=".92"/>
+    <text x="294" y="174" class="t" font-weight="700">BRONZE · raw, immutable</text>
+    <text x="294" y="194" class="ts" fill="#f4dcc2">manifest · SHA-256 per file · provenance</text>
+
+    <rect x="280" y="222" width="264" height="62" class="chip" fill="#6b7a8f"/>
+    <text x="294" y="246" class="t" font-weight="700">SILVER · cleaned, conformed</text>
+    <text x="294" y="266" class="ts" fill="#e6ecf5">DQ (data quality) rules · correction register</text>
+
+    <rect x="280" y="294" width="264" height="62" class="chip" fill="#b08a1e"/>
+    <text x="294" y="318" class="t" font-weight="700">GOLD · certified obligor-year</text>
+    <text x="294" y="338" class="ts" fill="#fff3cf">data contract · DQ scorecard · Parquet</text>
+
+    <rect x="280" y="366" width="264" height="62" class="chip" fill="#2b6cb0"/>
+    <text x="294" y="390" class="t" font-weight="700">FEATURE STORE</text>
+    <text x="294" y="410" class="ts" fill="#dbe8ff">ratios · Altman Z · lags · drift baseline</text>
+
+    <text x="282" y="452" class="tx">Out-of-time split: train ≤2014 · test 2015–2017 sealed</text>
+    <text x="282" y="468" class="tx">test access log records every opening</text>
+    <text x="282" y="486" class="tx">config: data_contract.json · dq_rules.json</text>
+  </g>
+  <line x1="244" y1="193" x2="276" y2="181" stroke="#8fb3ff" stroke-width="1.6" marker-end="url(#ar)"/>
+  <line x1="244" y1="327" x2="276" y2="190" stroke="#8fb3ff" stroke-width="1.6" marker-end="url(#ar)"/>
+  <line x1="244" y1="450" x2="276" y2="200" stroke="#5f7fb5" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+  <line x1="412" y1="212" x2="412" y2="220" stroke="#8fb3ff" stroke-width="1.6" marker-end="url(#ar)"/>
+  <line x1="412" y1="284" x2="412" y2="292" stroke="#8fb3ff" stroke-width="1.6" marker-end="url(#ar)"/>
+  <line x1="412" y1="356" x2="412" y2="364" stroke="#8fb3ff" stroke-width="1.6" marker-end="url(#ar)"/>
+
+  <!-- ===================== 3 MODEL FACTORY ===================== -->
+  <g filter="url(#sh)">
+    <rect x="590" y="134" width="460" height="364" class="card" fill="url(#gModel)" stroke="#5d55b8"/>
+  </g>
+  <text x="606" y="156" class="tx" fill="#c8bff7">per BP: 01 frozen policy → 02 model → 03 validation → 04 package → 05 report</text>
+
+  <!-- BP cards: 2 columns x 3 rows -->
+  <g>
+    <rect x="606" y="168" width="206" height="86" class="chip" fill="#3b3585" stroke="#7b70e0"/>
+    <text x="620" y="190" class="t" font-weight="700">BP1 · PD scoring</text>
+    <text x="620" y="208" class="ts">probability of default</text>
+    <text x="620" y="224" class="ts">LightGBM (monotone) · SHAP</text>
+    <text x="620" y="242" class="tx" fill="#9fe6b8">test AUC 0.923 · 14/14 criteria</text>
+
+    <rect x="828" y="168" width="206" height="86" class="chip" fill="#3b3585" stroke="#7b70e0"/>
+    <text x="842" y="190" class="t" font-weight="700">BP2 · Rating master scale</text>
+    <text x="842" y="208" class="ts">10 grades · calibrated PDs</text>
+    <text x="842" y="224" class="ts">Jeffreys back-tests · watch list</text>
+    <text x="842" y="242" class="tx" fill="#ffd38a">11/15 criteria · with conditions</text>
+
+    <rect x="606" y="266" width="206" height="86" class="chip" fill="#3b3585" stroke="#7b70e0"/>
+    <text x="620" y="288" class="t" font-weight="700">BP3 · IFRS 9 / CECL ECL</text>
+    <text x="620" y="306" class="ts">staging · lifetime PD · 4 scenarios</text>
+    <text x="620" y="322" class="ts">expected credit loss provisions</text>
+    <text x="620" y="340" class="tx" fill="#ffd38a">13/14 · avg provision $441.9M</text>
+
+    <rect x="828" y="266" width="206" height="86" class="chip" fill="#3b3585" stroke="#7b70e0"/>
+    <text x="842" y="288" class="t" font-weight="700">BP4 · Early warning</text>
+    <text x="842" y="306" class="ts">alerts Red / Amber / Watch</text>
+    <text x="842" y="322" class="ts">19 signals · lift vs watch list</text>
+    <text x="842" y="340" class="tx" fill="#ffd38a">8/10 · catches 78.0% of defaults</text>
+
+    <rect x="606" y="364" width="206" height="86" class="chip" fill="#3b3585" stroke="#7b70e0"/>
+    <text x="620" y="386" class="t" font-weight="700">BP5 · Real-loan LGD</text>
+    <text x="620" y="404" class="ts">loss given default · SBA 7(a)</text>
+    <text x="620" y="420" class="ts">LightGBM · downturn add-on</text>
+    <text x="620" y="438" class="tx" fill="#9fe6b8">10/10 · LGD 55.8% (60.1% downturn)</text>
+
+    <rect x="828" y="364" width="206" height="86" class="chip" fill="#3b3585" stroke="#7b70e0"/>
+    <text x="842" y="386" class="t" font-weight="700">BP6 · Capital &amp; stress</text>
+    <text x="842" y="404" class="ts">Basel IRB · 6 scenarios · reverse</text>
+    <text x="842" y="420" class="ts">Monte Carlo · CET1 capital plan</text>
+    <text x="842" y="438" class="tx" fill="#9fe6b8">10/10 · capital $2.14B</text>
+  </g>
+  <!-- model chain arrows -->
+  <line x1="812" y1="211" x2="826" y2="211" stroke="#c3a6ff" stroke-width="1.8" marker-end="url(#arG)"/>
+  <path d="M931,254 C931,262 709,258 709,264" fill="none" stroke="#c3a6ff" stroke-width="1.8" marker-end="url(#arG)"/>
+  <line x1="931" y1="254" x2="931" y2="264" stroke="#c3a6ff" stroke-width="1.8" marker-end="url(#arG)"/>
+  <path d="M1034,211 C1046,211 1046,407 1036,407" fill="none" stroke="#c3a6ff" stroke-width="1.6" marker-end="url(#arG)"/>
+  <line x1="812" y1="407" x2="826" y2="407" stroke="#c3a6ff" stroke-width="1.8" marker-end="url(#arG)"/>
+  <path d="M709,364 L709,354" fill="none" stroke="#c3a6ff" stroke-width="1.6" marker-end="url(#arG)"/>
+  <text x="606" y="470" class="tx" fill="#c8bff7">PD → grades → provisions · alerts · capital;  real-loan LGD feeds BP1, BP3, BP4 and BP6</text>
+  <text x="606" y="486" class="tx" fill="#c8bff7">every model fingerprinted (SHA-256): policy · data version · content</text>
+  <line x1="544" y1="397" x2="602" y2="300" stroke="#8fb3ff" stroke-width="1.8" marker-end="url(#ar)"/>
+
+  <!-- ===================== 4 SERVING ===================== -->
+  <g filter="url(#sh)">
+    <rect x="1080" y="134" width="226" height="364" class="card" fill="url(#gServe)" stroke="#2f9c86"/>
+  </g>
+  <rect x="1094" y="148" width="198" height="44" class="chip" fill="#123b35" stroke="#5fe0c4"/>
+  <text x="1106" y="166" class="ts" fill="#bff3e7" font-weight="700">Kubernetes · Ingress · TLS</text>
+  <text x="1106" y="182" class="tx" fill="#9fd8cb">HPA 2-10 pods · NetworkPolicy · PDB</text>
+  <text x="1094" y="214" class="t" font-weight="700">FastAPI microservices</text>
+  <text x="1094" y="230" class="tx" fill="#9fd8cb">Docker · non-root · /health · X-API-Key</text>
+  <g>
+    <rect x="1094" y="242" width="198" height="40" class="chip" fill="#1a5c52"/><text x="1106" y="260" class="t">/score  · BP1 PD</text><text x="1106" y="275" class="tx" fill="#9fd8cb">p95 12.9 ms</text>
+    <rect x="1094" y="288" width="198" height="40" class="chip" fill="#1a5c52"/><text x="1106" y="306" class="t">/rate  · BP2 grade</text><text x="1106" y="321" class="tx" fill="#9fd8cb">p95 12.5 ms</text>
+    <rect x="1094" y="334" width="198" height="40" class="chip" fill="#1a5c52"/><text x="1106" y="352" class="t">/alert  · BP4 early warning</text><text x="1106" y="367" class="tx" fill="#9fd8cb">tier + action</text>
+    <rect x="1094" y="380" width="198" height="40" class="chip" fill="#1a5c52"/><text x="1106" y="398" class="t">/lgd  · BP5 loss severity</text><text x="1106" y="413" class="tx" fill="#9fd8cb">p95 44.2 ms</text>
+    <rect x="1094" y="426" width="198" height="40" class="chip" fill="#1a5c52"/><text x="1106" y="444" class="t">/capital  · BP6 IRB capital</text><text x="1106" y="459" class="tx" fill="#9fd8cb">p95 8.2 ms</text>
+  </g>
+  <text x="1094" y="488" class="tx" fill="#9fd8cb">results identical to the validated notebooks</text>
+  <line x1="1050" y1="316" x2="1090" y2="316" stroke="#5fe0c4" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="1053" y="334" class="tx" fill="#9fd8cb">deploy</text>
+
+  <!-- ===================== 5 CONSUMPTION ===================== -->
+  <g filter="url(#sh)">
+    <rect x="1336" y="134" width="224" height="364" class="card" fill="url(#gUse)" stroke="#c48a2c"/>
+  </g>
+  <g>
+    <rect x="1350" y="148" width="196" height="62" class="chip" fill="#6b4c1c"/>
+    <text x="1362" y="170" class="t" font-weight="700">Executive reports</text>
+    <text x="1362" y="188" class="ts" fill="#f3dfbd">Word · Excel · PowerPoint · PDF</text>
+    <text x="1362" y="202" class="ts" fill="#f3dfbd">interactive HTML · Power BI pack</text>
+
+    <rect x="1350" y="218" width="196" height="48" class="chip" fill="#6b4c1c"/>
+    <text x="1362" y="238" class="t" font-weight="700">Executive rollup</text>
+    <text x="1362" y="256" class="ts" fill="#f3dfbd">66/73 criteria · capital calculator</text>
+
+    <rect x="1350" y="274" width="196" height="48" class="chip" fill="#6b4c1c"/>
+    <text x="1362" y="294" class="t" font-weight="700">AI agents · dashboards</text>
+    <text x="1362" y="312" class="ts" fill="#f3dfbd">MCP tools · Pages · Grafana</text>
+
+    <rect x="1350" y="330" width="196" height="48" class="chip" fill="#6b4c1c"/>
+    <text x="1362" y="350" class="t" font-weight="700">Risk committees</text>
+    <text x="1362" y="368" class="ts" fill="#f3dfbd">credit · provision · capital (ALCO)</text>
+
+    <rect x="1350" y="386" width="196" height="48" class="chip" fill="none" stroke="#e2a648" stroke-dasharray="6 5"/>
+    <text x="1362" y="406" class="t" font-weight="700" fill="#f2d7a8">Loan origination · GL</text>
+    <text x="1362" y="424" class="ts" fill="#e8cfa0">target: real-time decisions</text>
+
+    <text x="1350" y="456" class="tx" fill="#e8cfa0">every format shows the same numbers</text>
+    <text x="1350" y="472" class="tx" fill="#e8cfa0">data source on every page and slide</text>
+    <text x="1350" y="488" class="tx" fill="#e8cfa0">SMART recommendations per BP</text>
+  </g>
+  <line x1="1306" y1="316" x2="1346" y2="316" stroke="#ffc46b" stroke-width="2" marker-end="url(#ar)"/>
+  <path d="M960,498 L960,516 L1448,516 L1448,502" fill="none" stroke="#ffc46b" stroke-width="1.6" marker-end="url(#ar)"/>
+  <text x="1100" y="530" class="tx" fill="#ffd796">notebook 05 of every BP → one report feed → 6 formats</text>
+
+  <!-- ===================== CROSS-CUTTING ===================== -->
+  <text x="40" y="546" class="lh" fill="#9fb3d9">6 · CROSS-CUTTING CONTROLS (ALL LAYERS)</text>
+  <g filter="url(#sh)">
+    <rect x="40" y="556" width="372" height="210" class="card" fill="url(#gGov)" stroke="#3b4d72"/>
+    <rect x="428" y="556" width="372" height="210" class="card" fill="url(#gGov)" stroke="#3b4d72"/>
+    <rect x="816" y="556" width="372" height="210" class="card" fill="url(#gGov)" stroke="#3b4d72"/>
+    <rect x="1204" y="556" width="356" height="210" class="card" fill="url(#gGov)" stroke="#3b4d72"/>
+  </g>
+  <!-- governance -->
+  <rect x="40" y="556" width="6" height="210" fill="#b9a2ff"/>
+  <text x="60" y="584" class="h">Model risk governance</text>
+  <text x="60" y="604" class="ts">aligned to SR 26-2 · PRA SS1/23 · Basel · IFRS 9 · CECL</text>
+  <text x="60" y="630" class="t">• thresholds frozen before modelling, never lowered</text>
+  <text x="60" y="652" class="t">• model inventory · findings register (owners, dates)</text>
+  <text x="60" y="674" class="t">• change log · evidence · MLflow model registry</text>
+  <text x="60" y="696" class="t">• sealed test split with access log</text>
+  <text x="60" y="718" class="t">• model cards · regulatory map per BP</text>
+  <text x="60" y="748" class="tx">dashed target: independent validation · approval workflow</text>
+  <!-- CI/CD -->
+  <rect x="428" y="556" width="6" height="210" fill="#7fb2ff"/>
+  <text x="448" y="584" class="h">CI/CD · DevSecOps</text>
+  <text x="448" y="604" class="ts">GitHub Actions on every push and pull request</text>
+  <text x="448" y="630" class="t">• quality: black · isort · flake8 · mypy</text>
+  <text x="448" y="652" class="t">• 100 automated tests (Python 3.11 / 3.13)</text>
+  <text x="448" y="674" class="t">• notebook syntax check (34 notebooks)</text>
+  <text x="448" y="696" class="t">• CodeQL · Trivy · pip-audit · SBOM · Scorecard</text>
+  <text x="448" y="718" class="t">• signed GHCR images with build provenance</text>
+  <text x="448" y="748" class="tx">built: Kubernetes manifests validated on every push</text>
+  <!-- monitoring -->
+  <rect x="816" y="556" width="6" height="210" fill="#5fe0c4"/>
+  <text x="836" y="584" class="h">Monitoring &amp; observability</text>
+  <text x="836" y="604" class="ts">model monitoring in notebooks · live service metrics</text>
+  <text x="836" y="630" class="t">• PSI (Population Stability Index) drift</text>
+  <text x="836" y="652" class="t">• PD / grade / LGD back-tests with intervals</text>
+  <text x="836" y="674" class="t">• stress triggers · CET1 7.0% · reverse stress</text>
+  <text x="836" y="696" class="t">• Prometheus /metrics · p95 latency vs 50 ms</text>
+  <text x="836" y="718" class="t">• Grafana dashboard · alert rules (down · 5xx · slow)</text>
+  <text x="836" y="748" class="tx">dashed target: on-call paging · distributed tracing</text>
+  <!-- security -->
+  <rect x="1204" y="556" width="6" height="210" fill="#ffc46b"/>
+  <text x="1224" y="584" class="h">Security &amp; data privacy</text>
+  <text x="1224" y="604" class="ts">least privilege by default</text>
+  <text x="1224" y="630" class="t">• API key on every scoring endpoint</text>
+  <text x="1224" y="652" class="t">• non-root · read-only · seccomp · drop ALL</text>
+  <text x="1224" y="674" class="t">• no identifiers in any report</text>
+  <text x="1224" y="696" class="t">• SHA-256 lineage of data and models</text>
+  <text x="1224" y="718" class="t">• no secrets in the repository</text>
+  <text x="1224" y="748" class="tx">dashed target: OAuth 2.0 · external secrets vault</text>
+
+  <!-- ===================== TECH STRIP ===================== -->
+  <rect x="40" y="790" width="1520" height="92" rx="12" fill="#0f1729" stroke="#26365a"/>
+  <text x="60" y="816" class="lh" fill="#9fb3d9">TECHNOLOGY STACK</text>
+  <g font-size="12">
+    <rect x="60" y="830" width="85" height="30" rx="15" fill="#1c2a47"/><text x="102" y="850" text-anchor="middle" fill="#dbe6ff">Python 3.13</text>
+    <rect x="153" y="830" width="120" height="30" rx="15" fill="#1c2a47"/><text x="213" y="850" text-anchor="middle" fill="#dbe6ff">pandas · PyArrow</text>
+    <rect x="282" y="830" width="197" height="30" rx="15" fill="#1c2a47"/><text x="380" y="850" text-anchor="middle" fill="#dbe6ff">LightGBM · XGBoost · CatBoost</text>
+    <rect x="487" y="830" width="126" height="30" rx="15" fill="#1c2a47"/><text x="550" y="850" text-anchor="middle" fill="#dbe6ff">scikit-learn · SHAP</text>
+    <rect x="622" y="830" width="63" height="30" rx="15" fill="#1c2a47"/><text x="653" y="850" text-anchor="middle" fill="#dbe6ff">FastAPI</text>
+    <rect x="693" y="830" width="136" height="30" rx="15" fill="#1c2a47"/><text x="761" y="850" text-anchor="middle" fill="#dbe6ff">Docker · Kubernetes</text>
+    <rect x="838" y="830" width="143" height="30" rx="15" fill="#1c2a47"/><text x="909" y="850" text-anchor="middle" fill="#dbe6ff">Prometheus · Grafana</text>
+    <rect x="989" y="830" width="113" height="30" rx="15" fill="#1c2a47"/><text x="1046" y="850" text-anchor="middle" fill="#dbe6ff">MLflow · Prefect</text>
+    <rect x="1111" y="830" width="89" height="30" rx="15" fill="#1c2a47"/><text x="1155" y="850" text-anchor="middle" fill="#dbe6ff">MCP agents</text>
+    <rect x="1208" y="830" width="105" height="30" rx="15" fill="#1c2a47"/><text x="1261" y="850" text-anchor="middle" fill="#dbe6ff">GitHub Actions</text>
+    <rect x="1322" y="830" width="105" height="30" rx="15" fill="#1c2a47"/><text x="1374" y="850" text-anchor="middle" fill="#dbe6ff">Trivy · CodeQL</text>
+    <rect x="1435" y="830" width="125" height="30" rx="15" fill="#1c2a47"/><text x="1498" y="850" text-anchor="middle" fill="#dbe6ff">ECharts · Power BI</text>
+  </g>
+
+  <!-- ===================== LEGEND / FOOTER ===================== -->
+  <rect x="40" y="906" width="28" height="16" rx="4" fill="#3b3585" stroke="#7b70e0"/>
+  <text x="76" y="919" class="ts">built and tested in this repository</text>
+  <rect x="300" y="906" width="28" height="16" rx="4" fill="none" stroke="#9fb3d9" stroke-dasharray="5 4"/>
+  <text x="336" y="919" class="ts">production target state (not in this repository)</text>
+  <line x1="640" y1="914" x2="680" y2="914" stroke="#c3a6ff" stroke-width="2" marker-end="url(#arG)"/>
+  <text x="690" y="919" class="ts">model dependency</text>
+  <line x1="820" y1="914" x2="860" y2="914" stroke="#8fb3ff" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="870" y="919" class="ts">data / deployment flow</text>
+  <text x="40" y="958" class="tx" font-size="11">Public academic and government data — not any institution's book. Basel IRB figures are internal-capital views for US banks (US credit-risk capital is standardised).</text>
+  <text x="40" y="976" class="tx" font-size="11">Abbreviations: PD probability of default · LGD loss given default · ECL expected credit loss · IFRS 9 International Financial Reporting Standard 9 · CECL Current Expected Credit Loss · IRB internal ratings-based · FOIA Freedom of Information Act ·</text>
+  <text x="40" y="992" class="tx" font-size="11">CET1 Common Equity Tier 1 · AUC area under the ROC (receiver operating characteristic) curve · SHAP SHapley Additive exPlanations · ALCO asset-liability committee · GL general ledger · SBA Small Business Administration</text>
+  <text x="40" y="1008" class="tx" font-size="11">SR 26-2 US interagency model risk guidance of April 2026 (replaced SR 11-7) · PRA SS1/23 UK Prudential Regulation Authority model risk principles · DQ data quality · PSI Population Stability Index </text>
+  <text x="40" y="1024" class="tx" font-size="11">CI/CD continuous integration / continuous delivery · API application programming interface · TLS Transport Layer Security · ASC 326 Accounting Standards Codification 326 · SHA-256 Secure Hash Algorithm 256-bit · OAuth Open Authorization</text>
+  <text x="40" y="1040" class="tx" font-size="11">HPA Horizontal Pod Autoscaler · PDB PodDisruptionBudget · MCP Model Context Protocol (AI-agent tools) · SBOM software bill of materials · GHCR GitHub Container Registry · 5xx server errors · p95 95th percentile</text>
+</svg>

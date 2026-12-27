@@ -1,0 +1,9 @@
+indicator,value,note
+Test AUC (2015-2017),0.923,95% 0.892-0.948; hurdle 0.8
+Uplift over Altman Z,+0.128,95% +0.091 to +0.166 (paired bootstrap)
+Cross-validated AUC,0.890,+/- 0.038 over 4 rolling folds 2006-2014
+Defaults observed vs expected,82 vs 83.8,95% interval 66.7-101.0
+"Defaults caught, riskiest 10%",62 of 82,Altman Z: 22 (76% vs 27%)
+BENEFIT vs Altman at 10% decline,$231.1M,"illustrative book, 3 test years; real-loan LGD 55.8%"
+CAPITAL: IRB vs standardised,$4.52B vs $7.60B,average IRB risk weight 59.5% (illustrative)
+Scoring latency p95,12.9 ms,limit 50 ms; service = notebook PD

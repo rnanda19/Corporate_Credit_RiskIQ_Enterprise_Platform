@@ -1,0 +1,7 @@
+pd_cutoff_pct,declined,declined_pct,defaults_caught,share_caught_pct,default_rate_in_declined_pct,default_rate_in_approved_pct
+0.5,2657,27.96,77,93.9,2.9,0.073
+1.0,1430,15.05,71,86.6,4.97,0.136
+2.0,753,7.92,57,69.5,7.57,0.286
+3.0,502,5.28,48,58.5,9.56,0.378
+5.0,293,3.08,36,43.9,12.29,0.499
+10.0,123,1.29,27,32.9,21.95,0.586

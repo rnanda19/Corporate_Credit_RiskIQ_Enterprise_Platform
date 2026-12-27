@@ -1,0 +1,207 @@
+{
+  "model_id": "CCR-BP2-MS-001",
+  "frozen_utc": "2026-12-12T17:09:03+00:00",
+  "data_version": "dv_e8e2f1a8a5bf",
+  "criteria_sha256": "60204bb72c31e417f789767fdb2d6f129e66b7b4c2488cacc22d16e863b135fd",
+  "supersedes_sha256": "d2a5629c68b6f627ad1f863e5660a006cc551027ebf2819fbc7c672859873274",
+  "criteria": {
+    "version": "1.1.0",
+    "change_note": "1.1.0: fallback selection when no pair is eligible now ranks calibration first (no grade rejected at 99%), then fewest failed checks, then holdout deviance. No threshold changed. 1.0.0: first freeze.",
+    "primary_metric": "grade-level calibration on the out-of-time TEST split (2015-2017): no grade PD rejected at 99% confidence",
+    "candidates": {
+      "C1 Doubling 10-grade": {
+        "type": "geometric",
+        "first_edge": 0.001,
+        "ratio": 2.0,
+        "n_grades": 10,
+        "note": "PD band doubles from grade to grade; industry-familiar bank-wide scale"
+      },
+      "C2 Tripling 7-grade": {
+        "type": "geometric",
+        "first_edge": 0.0015,
+        "ratio": 3.0,
+        "n_grades": 7,
+        "note": "Basel minimum of 7 non-default grades; most statistical power per grade"
+      },
+      "C3 Root-2 16-grade": {
+        "type": "geometric",
+        "first_edge": 0.001,
+        "ratio": 1.4142135623730951,
+        "n_grades": 16,
+        "note": "notch-style granularity (two notches per doubling); least power per grade"
+      },
+      "C4 Data-driven 10-grade": {
+        "type": "range",
+        "lo_quantile": 0.05,
+        "hi_quantile": 0.99,
+        "n_grades": 10,
+        "note": "geometric between the 5th and 99th percentile of development PDs (portfolio-specific)"
+      }
+    },
+    "estimators": {
+      "empirical_jeffreys": "grade default experience: Jeffreys posterior mean (d + 1/2)/(n + 1), weighted isotonic (non-decreasing), scaled to the long-run average over the grade mix (Basel central tendency), floored",
+      "model_mean": "mean calibrated BP1 PD of the obligor-years in the grade (inherits the BP1 calibration), floored",
+      "scale_midpoint": "geometric midpoint of the PD band (fixed scale, no estimation), floored"
+    },
+    "selection": {
+      "step_1_eligibility": "on development (all out-of-fold years): structure, concentration, central tendency, no grade rejected at 99% (binomial and Jeffreys), adjacent inversions within limit",
+      "step_2_ranking": "honest holdout: grade PDs estimated on 2006-2011, mean Bernoulli deviance (log loss) scored on 2012-2014; lowest wins",
+      "step_3_tie_break": "within 0.5% (relative) of the best deviance, the earlier candidate in the preference order wins",
+      "tie_tolerance_rel": 0.005,
+      "preference_scales": [
+        "C1 Doubling 10-grade",
+        "C2 Tripling 7-grade",
+        "C3 Root-2 16-grade",
+        "C4 Data-driven 10-grade"
+      ],
+      "preference_estimators": [
+        "empirical_jeffreys",
+        "model_mean",
+        "scale_midpoint"
+      ],
+      "final_fit": "the chosen (scale, estimator) is re-estimated on all development years 2006-2014",
+      "if_none_eligible": "calibration first: only pairs with no grade rejected at 99% on development stay in the pool; among them the fewest failed eligibility checks; then the lowest holdout deviance with the same tie rule. The verdict stays REVIEW REQUIRED and every failed check becomes a finding (no threshold change). If no pair passes calibration, the best-ranked pair is reported for governance.",
+      "fallback_order": [
+        "grade tests pass",
+        "fewest failed eligibility checks",
+        "lowest holdout deviance",
+        "preference order"
+      ]
+    },
+    "structure": {
+      "min_non_default_grades": 7,
+      "defaulted_grades": 1,
+      "min_populated_grades_dev": 7,
+      "min_rows_per_populated_grade": 20,
+      "max_grade_share": 0.3,
+      "max_hhi": 0.2,
+      "reference": "Basel CRE36 / EU CRR Article 170: at least 7 grades for non-defaulted and 1 for defaulted obligors; meaningful distribution without excessive concentration. Project limits: at least 7 grades each holding >= 20 development obligor-years (sparsely used tail grades allowed), max 30% in one grade, HHI <= 0.20"
+    },
+    "central_tendency": {
+      "dev_mean_grade_pd_vs_lra_rel_tol": 0.1,
+      "note": "grade PD averaged over the development grade mix within 10% of the BP1 long-run average"
+    },
+    "calibration": {
+      "grade_test_confidence": 0.99,
+      "tests": "one-sided exact binomial and Jeffreys (ECB) - under-estimation",
+      "max_grades_rejected": 0,
+      "portfolio_defaults_inside_95pct_interval": true,
+      "slope_min": 0.8,
+      "slope_max": 1.2,
+      "slope_method": "logistic regression of the default flag on logit(grade PD), test split",
+      "hosmer_lemeshow_p_monitoring": 0.01,
+      "traffic_light": {
+        "green_p_at_least": 0.05,
+        "red_p_below": 0.01
+      }
+    },
+    "rank_ordering": {
+      "max_adjacent_grade_inversions": 1,
+      "min_rows_per_grade_for_check": 30
+    },
+    "discrimination": {
+      "max_auc_loss_vs_continuous_pd": 0.02
+    },
+    "stability": {
+      "grade_psi_dev_to_test_max": 0.25,
+      "grade_psi_target": 0.1,
+      "migration_within_1_grade_watch": 0.6
+    },
+    "pd_floor": 0.0005,
+    "regulatory_pd": {
+      "rule": "regulatory grade PD = best-estimate grade PD x (regulatory LRA / best-estimate LRA) from the BP1 policy, floored, capped at 99.9%; used for capital only",
+      "must_be_at_least_best_estimate": true
+    },
+    "operations": {
+      "rating_latency_p95_ms_max": 50,
+      "service_parity": true,
+      "reproduce_bp1_oof_auc_tolerance": 0.002
+    },
+    "no_lowering_rule": "Thresholds may never be lowered to pass. Any change needs CCR_REFREEZE=1 and is logged in governance/policy_change_log.csv."
+  },
+  "assumptions": {
+    "lgd_senior_unsecured": 0.4,
+    "lgd_reference": "Basel III final F-IRB (foundation internal ratings-based) LGD (loss given default) for senior unsecured claims on non-financial corporates (CRE32) - ASSUMPTION for value framing only",
+    "exposure_per_company_year_usd": 10000000.0,
+    "exposure_note": "ASSUMPTION - equal $10.0M exposure per company-year, as in the BP1 executive report; replace with drawn + undrawn",
+    "hurdle_roe": 0.12,
+    "hurdle_note": "ASSUMPTION - 12% return on equity hurdle for the illustrative pricing grid (BP2_04)",
+    "funding_and_cost_bps": 50,
+    "cost_note": "ASSUMPTION - 50 bp (basis points) funding and operating cost for the pricing grid",
+    "maturity_years": 2.5
+  },
+  "bp1_lock": {
+    "bp1_policy_sha256": "77ed8ed59a3d0ad3f6ece90a3b5927625272d9a0b9292b3251ad014d58f89c5a",
+    "bp1_champion": "LightGBM (monotone)",
+    "bp1_model_fingerprint": "cff7ac85256fc10e5715c1d24c164e124ac7f7003b9ccbb0db48ce01e79987c4",
+    "bp1_test_pd_sha256": "c237668899bdcab9f9ca95eddf7dfb02b8386be291a4289593bb35788d1cf47a",
+    "data_version": "dv_e8e2f1a8a5bf",
+    "locked_utc": "2026-12-12T17:09:03+00:00"
+  },
+  "inherited_from_bp1": {
+    "long_run_avg_1y_dr": 0.009265,
+    "regulatory_lra_with_moc": 0.010448,
+    "reg_factor": 1.1276848354020508,
+    "lra_window": [
+      2002,
+      2014
+    ],
+    "pd_floor": 0.0005,
+    "lgd": 0.4
+  },
+  "development": {
+    "source": "BP1 out-of-fold PDs regenerated with the frozen champion specification",
+    "years": [
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014
+    ],
+    "rows": 33185,
+    "defaults": 337,
+    "estimator_selection": {
+      "estimate_years": [
+        2006,
+        2011
+      ],
+      "holdout_years": [
+        2012,
+        2014
+      ]
+    }
+  },
+  "charter": {
+    "model_id": "CCR-BP2-MS-001",
+    "model_name": "Corporate Rating Master Scale and Grade-PD Calibration",
+    "business_question": "Into which rating grade does each corporate obligor fall, and what PD (probability of default) does each grade carry, so that grade PDs are accurate, stable and usable across approval, pricing, limits, IFRS 9 / CECL and capital?",
+    "unit_of_analysis": "obligor-year, graded on the statement availability date from the BP1 best-estimate 1-year PD",
+    "input_score": "BP1 champion LightGBM (monotone) (model CCR-BP1-PD-001), best-estimate PD",
+    "outputs": "grade G1 (lowest risk) .. Gn (highest risk) and D (defaulted); best-estimate grade PD; regulatory grade PD (with the BP1 Margin of Conservatism)",
+    "decision_uses": [
+      "credit approval authority by grade",
+      "risk-based pricing grid",
+      "limit setting and concentration limits",
+      "early-warning watch list entry (BP4)",
+      "IFRS 9 stage 2 significant-increase test / CECL segmentation (BP3)",
+      "regulatory capital by grade (BP6)",
+      "portfolio reporting to the board"
+    ],
+    "users": [
+      "credit officers and approvers",
+      "credit risk management",
+      "pricing / relationship managers",
+      "finance (IFRS 9 / CECL)",
+      "capital management",
+      "model risk management (independent validation)"
+    ],
+    "in_scope": "the BP1 modelling population (US listed companies, statements 1999-2017, outcomes to 2018)",
+    "out_of_scope": "facility grades / LGD (loss given default) ratings; retail; sovereigns; banks as counterparties",
+    "time_split": "design on BP1 out-of-fold PDs 2006-2014 (development); estimator selection on 2012-2014 holdout; test 2015-2017 (sealed until BP2_03)",
+    "random_seed": 42
+  }
+}

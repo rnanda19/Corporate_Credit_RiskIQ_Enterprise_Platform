@@ -1,0 +1,19 @@
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /
+    schedule: {interval: weekly}
+    groups:
+      ml-stack: {patterns: ["pandas", "numpy", "scikit-learn", "lightgbm", "xgboost", "catboost", "scipy", "statsmodels"]}
+    open-pull-requests-limit: 5
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: {interval: weekly}
+    groups:
+      actions: {patterns: ["*"]}
+  - package-ecosystem: docker
+    directories: ["/services/bp1_scoring", "/services/bp2_rating", "/services/bp4_alerts", "/services/bp5_lgd", "/services/bp6_capital"]
+    schedule: {interval: weekly}
+  - package-ecosystem: pip
+    directories: ["/services/bp1_scoring", "/services/bp2_rating", "/services/bp4_alerts", "/services/bp5_lgd", "/services/bp6_capital"]
+    schedule: {interval: weekly}

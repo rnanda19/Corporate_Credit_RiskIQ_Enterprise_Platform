@@ -1,0 +1,30 @@
+{
+  "source_id": "internal_spreading_TEMPLATE",
+  "source_name": "TEMPLATE - a bank's internal financial-spreading extract (edit, rename, and point the notebook at it)",
+  "file_glob": "obligor_financials_*.csv",
+  "currency": "USD",
+  "id_column": "OBLIGOR_ID",
+  "id_is_pseudonymised": false,
+  "fiscal_year_column": "FISCAL_YEAR",
+  "fiscal_year_end_column": "FYE_DATE",
+  "filing_date_column": "STATEMENT_RECEIVED_DATE",
+  "industry_columns": {"industry_sic_division": "SIC_DIVISION", "industry_sic_major_group": "SIC_2DIGIT"},
+  "unit_rule": {"type": "fixed", "unit": "thousands"},
+  "column_map": {
+    "CUR_ASSETS": "current_assets", "TOT_ASSETS": "total_assets", "COGS": "cost_of_goods_sold", "LT_DEBT": "total_long_term_debt",
+    "DEP_AMORT": "depreciation_and_amortization", "EBIT": "ebit", "EBITDA": "ebitda", "GROSS_PROFIT": "gross_profit",
+    "INVENTORY": "inventory", "CUR_LIAB": "total_current_liabilities", "NET_INCOME": "net_income",
+    "RET_EARNINGS": "retained_earnings", "RECEIVABLES": "total_receivables", "NET_SALES": "net_sales",
+    "MKT_CAP": "market_value_equity", "TOT_LIAB": "total_liabilities", "OPEX": "total_operating_expenses"
+  },
+  "duplicate_columns": {},
+  "events": {
+    "type": "event_table",
+    "file_glob": "obligor_default_events_*.csv",
+    "id_column": "OBLIGOR_ID",
+    "event_date_column": "DEFAULT_DATE",
+    "event_type_column": "DEFAULT_TRIGGER",
+    "event_type_map": {"BK7": "bankruptcy_chapter_7", "BK11": "bankruptcy_chapter_11", "DPD90": "dpd_90_plus", "UTP": "unlikeliness_to_pay", "DR": "distressed_restructuring"}
+  },
+  "referee": null
+}

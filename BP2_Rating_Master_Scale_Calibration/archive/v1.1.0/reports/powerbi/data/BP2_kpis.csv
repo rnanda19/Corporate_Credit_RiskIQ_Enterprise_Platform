@@ -1,0 +1,9 @@
+indicator,value,note
+Grades rejected at 99%,0,"exact binomial and Jeffreys, test 2015-2017"
+Defaults observed vs expected,82 vs 86.4,95% interval 68.7-104.2
+Calibration slope,1.320,frozen range 0.8-1.2; 95% 1.12-1.52
+Grade AUC vs continuous PD,0.9207,continuous 0.9228; loss 0.0021
+Largest grade share,36.2%,limit 30%; HHI 0.255
+Watch list,G6+,9.7% of book catches 76% of defaults
+CAPITAL: grade vs company PDs,$4.28B vs $4.52B,-5.4%; standardised $7.60B (illustrative)
+Rating service p95,14.3 ms,limit 50 ms; 0 mismatches

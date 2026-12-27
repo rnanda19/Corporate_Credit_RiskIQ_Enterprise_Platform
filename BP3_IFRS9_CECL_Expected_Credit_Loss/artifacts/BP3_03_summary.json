@@ -1,0 +1,617 @@
+{
+  "notebook": "BP3_03_validation_deployment",
+  "verdict": "VALIDATION FINDINGS - GOVERNANCE DECISION REQUIRED (1 frozen criterion/criteria failed)",
+  "validated": false,
+  "generated_at_utc": "2026-12-20T11:19:41+00:00",
+  "policy_sha256": "b4c779f677e21a5d40d23ca0e363fab507a51441c5d76743b6a3fdec73b2be11",
+  "model_sha256": "49f0e0bdab61c855f012fa7ddb8b146a6e7fb06384d25adf941b6a6b70310f08",
+  "test_reused": false,
+  "integrity": true,
+  "backtest": [
+    {
+      "horizon": 1,
+      "cohorts": "2015-2017",
+      "rows": 9504,
+      "defaults": 82,
+      "expected_ttc": 86.4,
+      "interval95": "46.9-125.9",
+      "inside": true,
+      "obs_over_exp": 0.949,
+      "expected_weighted_scenarios": 100.9
+    },
+    {
+      "horizon": 2,
+      "cohorts": "2015-2016",
+      "rows": 6504,
+      "defaults": 108,
+      "expected_ttc": 120.0,
+      "interval95": "74.5-165.4",
+      "inside": true,
+      "obs_over_exp": 0.9,
+      "expected_weighted_scenarios": 139.3
+    },
+    {
+      "horizon": 3,
+      "cohorts": "2015-2015",
+      "rows": 3336,
+      "defaults": 79,
+      "expected_ttc": 95.2,
+      "interval95": "55.8-134.5",
+      "inside": true,
+      "obs_over_exp": 0.83,
+      "expected_weighted_scenarios": 107.5
+    }
+  ],
+  "grade_backtest": [
+    {
+      "horizon": 1,
+      "grade": 1,
+      "label": "G1",
+      "rows": 0,
+      "defaults": 0,
+      "expected": 0.0,
+      "observed_pct": NaN,
+      "predicted_pct": 0.098,
+      "p_under_99": NaN,
+      "rejected_99": false
+    },
+    {
+      "horizon": 1,
+      "grade": 2,
+      "label": "G2",
+      "rows": 3443,
+      "defaults": 0,
+      "expected": 3.39,
+      "observed_pct": 0.0,
+      "predicted_pct": 0.098,
+      "p_under_99": 1.0,
+      "rejected_99": false
+    },
+    {
+      "horizon": 1,
+      "grade": 3,
+      "label": "G3",
+      "rows": 2857,
+      "defaults": 5,
+      "expected": 4.83,
+      "observed_pct": 0.175,
+      "predicted_pct": 0.169,
+      "p_under_99": 0.5299869710750781,
+      "rejected_99": false
+    },
+    {
+      "horizon": 1,
+      "grade": 4,
+      "label": "G4",
+      "rows": 1421,
+      "defaults": 3,
+      "expected": 11.27,
+      "observed_pct": 0.211,
+      "predicted_pct": 0.793,
+      "p_under_99": 0.9990616980404426,
+      "rejected_99": false
+    },
+    {
+      "horizon": 1,
+      "grade": 5,
+      "label": "G5",
+      "rows": 857,
+      "defaults": 12,
+      "expected": 14.67,
+      "observed_pct": 1.4,
+      "predicted_pct": 1.712,
+      "p_under_99": 0.7946226631122301,
+      "rejected_99": false
+    },
+    {
+      "horizon": 1,
+      "grade": 6,
+      "label": "G6",
+      "rows": 455,
+      "defaults": 14,
+      "expected": 14.41,
+      "observed_pct": 3.077,
+      "predicted_pct": 3.166,
+      "p_under_99": 0.5803024554901164,
+      "rejected_99": false
+    },
+    {
+      "horizon": 1,
+      "grade": 7,
+      "label": "G7",
+      "rows": 243,
+      "defaults": 15,
+      "expected": 12.95,
+      "observed_pct": 6.173,
+      "predicted_pct": 5.328,
+      "p_under_99": 0.3165723741519792,
+      "rejected_99": false
+    },
+    {
+      "horizon": 1,
+      "grade": 8,
+      "label": "G8",
+      "rows": 139,
+      "defaults": 12,
+      "expected": 12.73,
+      "observed_pct": 8.633,
+      "predicted_pct": 9.156,
+      "p_under_99": 0.6273307315431325,
+      "rejected_99": false
+    },
+    {
+      "horizon": 1,
+      "grade": 9,
+      "label": "G9",
+      "rows": 69,
+      "defaults": 14,
+      "expected": 9.05,
+      "observed_pct": 20.29,
+      "predicted_pct": 13.118,
+      "p_under_99": 0.06238600150512217,
+      "rejected_99": false
+    },
+    {
+      "horizon": 1,
+      "grade": 10,
+      "label": "G10",
+      "rows": 20,
+      "defaults": 7,
+      "expected": 3.12,
+      "observed_pct": 35.0,
+      "predicted_pct": 15.602,
+      "p_under_99": 0.026775530276102324,
+      "rejected_99": false
+    },
+    {
+      "horizon": 2,
+      "grade": 1,
+      "label": "G1",
+      "rows": 0,
+      "defaults": 0,
+      "expected": 0.0,
+      "observed_pct": NaN,
+      "predicted_pct": 0.197,
+      "p_under_99": NaN,
+      "rejected_99": false
+    },
+    {
+      "horizon": 2,
+      "grade": 2,
+      "label": "G2",
+      "rows": 2350,
+      "defaults": 1,
+      "expected": 4.62,
+      "observed_pct": 0.043,
+      "predicted_pct": 0.197,
+      "p_under_99": 0.9901913836378027,
+      "rejected_99": false
+    },
+    {
+      "horizon": 2,
+      "grade": 3,
+      "label": "G3",
+      "rows": 1919,
+      "defaults": 9,
+      "expected": 6.49,
+      "observed_pct": 0.469,
+      "predicted_pct": 0.338,
+      "p_under_99": 0.20669332793872028,
+      "rejected_99": false
+    },
+    {
+      "horizon": 2,
+      "grade": 4,
+      "label": "G4",
+      "rows": 970,
+      "defaults": 6,
+      "expected": 15.32,
+      "observed_pct": 0.619,
+      "predicted_pct": 1.58,
+      "p_under_99": 0.9978939620898625,
+      "rejected_99": false
+    },
+    {
+      "horizon": 2,
+      "grade": 5,
+      "label": "G5",
+      "rows": 596,
+      "defaults": 17,
+      "expected": 20.23,
+      "observed_pct": 2.852,
+      "predicted_pct": 3.394,
+      "p_under_99": 0.797841469118241,
+      "rejected_99": false
+    },
+    {
+      "horizon": 2,
+      "grade": 6,
+      "label": "G6",
+      "rows": 323,
+      "defaults": 17,
+      "expected": 20.13,
+      "observed_pct": 5.263,
+      "predicted_pct": 6.232,
+      "p_under_99": 0.7956038536965166,
+      "rejected_99": false
+    },
+    {
+      "horizon": 2,
+      "grade": 7,
+      "label": "G7",
+      "rows": 179,
+      "defaults": 18,
+      "expected": 18.57,
+      "observed_pct": 10.056,
+      "predicted_pct": 10.373,
+      "p_under_99": 0.59130269333615,
+      "rejected_99": false
+    },
+    {
+      "horizon": 2,
+      "grade": 8,
+      "label": "G8",
+      "rows": 101,
+      "defaults": 17,
+      "expected": 17.65,
+      "observed_pct": 16.832,
+      "predicted_pct": 17.473,
+      "p_under_99": 0.6080545683332801,
+      "rejected_99": false
+    },
+    {
+      "horizon": 2,
+      "grade": 9,
+      "label": "G9",
+      "rows": 48,
+      "defaults": 14,
+      "expected": 11.77,
+      "observed_pct": 29.167,
+      "predicted_pct": 24.515,
+      "p_under_99": 0.2743196939279796,
+      "rejected_99": false
+    },
+    {
+      "horizon": 2,
+      "grade": 10,
+      "label": "G10",
+      "rows": 18,
+      "defaults": 9,
+      "expected": 5.18,
+      "observed_pct": 50.0,
+      "predicted_pct": 28.769,
+      "p_under_99": 0.046509366674479025,
+      "rejected_99": false
+    },
+    {
+      "horizon": 3,
+      "grade": 1,
+      "label": "G1",
+      "rows": 0,
+      "defaults": 0,
+      "expected": 0.0,
+      "observed_pct": NaN,
+      "predicted_pct": 0.295,
+      "p_under_99": NaN,
+      "rejected_99": false
+    },
+    {
+      "horizon": 3,
+      "grade": 2,
+      "label": "G2",
+      "rows": 1176,
+      "defaults": 1,
+      "expected": 3.47,
+      "observed_pct": 0.085,
+      "predicted_pct": 0.295,
+      "p_under_99": 0.9689240897043829,
+      "rejected_99": false
+    },
+    {
+      "horizon": 3,
+      "grade": 3,
+      "label": "G3",
+      "rows": 996,
+      "defaults": 7,
+      "expected": 5.05,
+      "observed_pct": 0.703,
+      "predicted_pct": 0.507,
+      "p_under_99": 0.24433232522971754,
+      "rejected_99": false
+    },
+    {
+      "horizon": 3,
+      "grade": 4,
+      "label": "G4",
+      "rows": 514,
+      "defaults": 9,
+      "expected": 12.13,
+      "observed_pct": 1.751,
+      "predicted_pct": 2.36,
+      "p_under_99": 0.8564318567706027,
+      "rejected_99": false
+    },
+    {
+      "horizon": 3,
+      "grade": 5,
+      "label": "G5",
+      "rows": 277,
+      "defaults": 10,
+      "expected": 13.98,
+      "observed_pct": 3.61,
+      "predicted_pct": 5.048,
+      "p_under_99": 0.8958128395590543,
+      "rejected_99": false
+    },
+    {
+      "horizon": 3,
+      "grade": 6,
+      "label": "G6",
+      "rows": 176,
+      "defaults": 13,
+      "expected": 16.19,
+      "observed_pct": 7.386,
+      "predicted_pct": 9.201,
+      "p_under_99": 0.8320728123592829,
+      "rejected_99": false
+    },
+    {
+      "horizon": 3,
+      "grade": 7,
+      "label": "G7",
+      "rows": 96,
+      "defaults": 9,
+      "expected": 14.54,
+      "observed_pct": 9.375,
+      "predicted_pct": 15.149,
+      "p_under_99": 0.9644100059801938,
+      "rejected_99": false
+    },
+    {
+      "horizon": 3,
+      "grade": 8,
+      "label": "G8",
+      "rows": 61,
+      "defaults": 10,
+      "expected": 15.27,
+      "observed_pct": 16.393,
+      "predicted_pct": 25.029,
+      "p_under_99": 0.9612416886270295,
+      "rejected_99": false
+    },
+    {
+      "horizon": 3,
+      "grade": 9,
+      "label": "G9",
+      "rows": 26,
+      "defaults": 13,
+      "expected": 8.95,
+      "observed_pct": 50.0,
+      "predicted_pct": 34.417,
+      "p_under_99": 0.07374718447548312,
+      "rejected_99": false
+    },
+    {
+      "horizon": 3,
+      "grade": 10,
+      "label": "G10",
+      "rows": 14,
+      "defaults": 7,
+      "expected": 5.58,
+      "observed_pct": 50.0,
+      "predicted_pct": 39.883,
+      "p_under_99": 0.3043226687056977,
+      "rejected_99": false
+    }
+  ],
+  "staging": {
+    "stage2_share": 0.304503367003367,
+    "capture": 0.9146341463414634,
+    "dr_stage2": 0.025915687629578438,
+    "dr_stage1": 0.001059001512859304,
+    "ratio": 24.471813604501925,
+    "by_stage": [
+      {
+        "stage": 1,
+        "company_years": 6610,
+        "defaults_12m": 7,
+        "share_pct": 69.55,
+        "default_rate_pct": 0.106,
+        "share_of_defaults_pct": 8.5
+      },
+      {
+        "stage": 2,
+        "company_years": 2894,
+        "defaults_12m": 75,
+        "share_pct": 30.45,
+        "default_rate_pct": 2.592,
+        "share_of_defaults_pct": 91.5
+      }
+    ],
+    "by_year": [
+      {
+        "fiscal_year": 2015,
+        "company_years": 3336,
+        "stage2_share_pct": 31.44,
+        "defaults_12m": 32,
+        "captured_in_stage2_pct": 96.9
+      },
+      {
+        "fiscal_year": 2016,
+        "company_years": 3168,
+        "stage2_share_pct": 30.68,
+        "defaults_12m": 29,
+        "captured_in_stage2_pct": 86.2
+      },
+      {
+        "fiscal_year": 2017,
+        "company_years": 3000,
+        "stage2_share_pct": 29.1,
+        "defaults_12m": 21,
+        "captured_in_stage2_pct": 90.5
+      }
+    ]
+  },
+  "ecl": {
+    "by_scenario": {
+      "upside": 771787419.0178103,
+      "baseline": 908169117.6655273,
+      "downside": 1039025598.9815592,
+      "severe": 1210379951.4647627
+    },
+    "weighted": 950647066.5773013,
+    "cecl_weighted": 1108734750.0533662,
+    "coverage_pct": {
+      "1": 0.05615655000968163,
+      "2": 3.1566260781648303
+    },
+    "coverage_stage3_pct": 40.0,
+    "engine_seconds": 0.006079499959014356,
+    "parity": 0.0
+  },
+  "realised_vs_ecl": [
+    {
+      "horizon": 1,
+      "rows": 9504,
+      "realised_loss": 328000000.00000006,
+      "ecl": 392187658.1152011,
+      "realised_over_ecl": 0.836,
+      "note": "12-month ECL (discounted) vs 1-year realised"
+    },
+    {
+      "horizon": 3,
+      "rows": 3336,
+      "realised_loss": 316000000.0,
+      "ecl": 396321184.61253965,
+      "realised_over_ecl": 0.797,
+      "note": "lifetime ECL (discounted) vs 3-year realised"
+    }
+  ],
+  "criteria": [
+    {
+      "area": "Structure",
+      "criterion": "Cumulative PD non-decreasing in horizon (every grade)",
+      "pass": true,
+      "result": "checked on models/ecl_model.json"
+    },
+    {
+      "area": "Structure",
+      "criterion": "Cumulative PD non-decreasing across grades (every horizon)",
+      "pass": true,
+      "result": "checked on models/ecl_model.json"
+    },
+    {
+      "area": "Calibration",
+      "criterion": "1-year cumulative defaults inside the cycle-adjusted 95% interval",
+      "pass": true,
+      "result": "82 vs 86.4 (46.9-125.9)"
+    },
+    {
+      "area": "Calibration",
+      "criterion": "2-year cumulative defaults inside the cycle-adjusted 95% interval",
+      "pass": true,
+      "result": "108 vs 120.0 (74.5-165.4)"
+    },
+    {
+      "area": "Calibration",
+      "criterion": "3-year cumulative defaults inside the cycle-adjusted 95% interval",
+      "pass": true,
+      "result": "79 vs 95.2 (55.8-134.5)"
+    },
+    {
+      "area": "Scenarios",
+      "criterion": "ECL ordered: severe >= downside >= baseline >= upside",
+      "pass": true,
+      "result": "upside $771.8M, baseline $908.2M, downside $1.04B, severe $1.21B"
+    },
+    {
+      "area": "Scenarios",
+      "criterion": "Probability-weighted ECL >= baseline ECL",
+      "pass": true,
+      "result": "$950.6M vs $908.2M"
+    },
+    {
+      "area": "Staging",
+      "criterion": "Stage-2 share <= 25%",
+      "pass": false,
+      "result": "30.5%"
+    },
+    {
+      "area": "Staging",
+      "criterion": "Share of next-12-month defaults in stage 2 >= 60%",
+      "pass": true,
+      "result": "91.5%"
+    },
+    {
+      "area": "Staging",
+      "criterion": "Stage-2 12-month default rate >= 3x stage 1",
+      "pass": true,
+      "result": "2.59% vs 0.106% (24.5x)"
+    },
+    {
+      "area": "ECL",
+      "criterion": "Coverage increases by stage (1 < 2 < 3)",
+      "pass": true,
+      "result": "0.056% < 3.157% < 40%"
+    },
+    {
+      "area": "ECL",
+      "criterion": "Lifetime ECL >= 12-month ECL for every exposure",
+      "pass": true,
+      "result": "9,504 exposures"
+    },
+    {
+      "area": "Operations",
+      "criterion": "Engine = BP3_02 book (max |diff| <= $1, same stages)",
+      "pass": true,
+      "result": "0.00e+00, stages identical True"
+    },
+    {
+      "area": "Operations",
+      "criterion": "Engine time for the book <= 5 s",
+      "pass": true,
+      "result": "0.006 s"
+    }
+  ],
+  "failed_criteria": [
+    "Stage-2 share <= 25%"
+  ],
+  "remediated_findings": [],
+  "open_findings": [
+    "F-BP3-100"
+  ],
+  "timing_s": [
+    {
+      "section": "1 entry checks",
+      "seconds": 1.037
+    },
+    {
+      "section": "2 open test split",
+      "seconds": 0.175
+    },
+    {
+      "section": "3 term structure back-test",
+      "seconds": 1.674
+    },
+    {
+      "section": "4 staging back-test",
+      "seconds": 0.021
+    },
+    {
+      "section": "5 engine",
+      "seconds": 0.016
+    },
+    {
+      "section": "6 verdict",
+      "seconds": 0.023
+    }
+  ],
+  "outputs": [
+    "BP3_IFRS9_CECL_Expected_Credit_Loss\\reports\\excel\\BP3_03_Validation.xlsx",
+    "BP3_IFRS9_CECL_Expected_Credit_Loss\\reports\\word\\BP3_03_Validation_Report.docx",
+    "BP3_IFRS9_CECL_Expected_Credit_Loss\\artifacts\\BP3_03_test_outcomes.parquet",
+    "BP3_IFRS9_CECL_Expected_Credit_Loss\\reports\\charts\\BP3_03_term_structure_backtest.png",
+    "BP3_IFRS9_CECL_Expected_Credit_Loss\\reports\\charts\\BP3_03_grade_backtest.png",
+    "BP3_IFRS9_CECL_Expected_Credit_Loss\\reports\\charts\\BP3_03_staging_backtest.png"
+  ]
+}

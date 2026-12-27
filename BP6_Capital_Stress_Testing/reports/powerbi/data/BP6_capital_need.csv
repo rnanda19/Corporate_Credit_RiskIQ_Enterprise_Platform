@@ -1,0 +1,7 @@
+scenario,z,cet1_ratio_now_pct,required_start_ratio_pct,required_cet1_usd_m,gap_vs_current_usd_m,annual_cost_of_gap_usd_m
+upside,-0.321,13.869,6.057,1620.2,0.0,0.0
+baseline,-0.543,12.355,6.825,1825.9,0.0,0.0
+downside,-0.724,10.978,7.746,2072.1,0.0,0.0
+severe,-0.929,9.666,8.817,2358.7,0.0,0.0
+sba_replay,-1.9124206313,5.314,15.152,4053.3,843.1,101.2
+basel_99_9,-3.0902323062,2.211,24.553,6568.4,3358.1,403.0

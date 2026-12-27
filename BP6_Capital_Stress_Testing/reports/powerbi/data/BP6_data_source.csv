@@ -1,0 +1,11 @@
+item,detail
+Book,"BP2 grades of the 2015-2017 company-years (9,504 performing; defaulted company-years have zero capital under the formula). Grades and PDs from the BP2 master scale on the BP1 champion; default outcomes read once, in BP6_03, for the back-test."
+Primary citation,"Lombardo, G., Pellegrino, M., Adosoglou, G., Cagnoni, S., Pardalos, P. M., & Poggi, A. (2022). Machine Learning for Bankruptcy Prediction in the American Stock Market: Dataset and Benchmarks. Future Internet, 14(8), 244."
+Repository and licence,https://github.com/sowide/bankruptcy_dataset - CC-BY-4.0 (Creative Commons Attribution 4.0).
+Created by,Academic researchers at the University of Parma (Italy) and the University of Florida (US) - not any bank or financial institution.
+LGD source,"BP5: SBA 7(a) FOIA loan-level data (data.sba.gov/dataset/7a-504-foia, public domain), release as of 2026-09-30; long-run 55.8% and downturn 60.1% for SBA loans over $1M, validated 10 of 10 out of time."
+Credit cycle,"BP3 systematic factor history (2002-2014) and scenarios; cycle correlation rho 0.1955. SBA replay: the 2010 SBA charge-off peak, 4.12x the 1995-2025 mean."
+Regulation,"Basel Framework CRE31 (IRB formula), CRE32 (foundation LGD 40%), CRE36 (own downturn LGD), RBC20 (72.5% output floor); BCBS stress testing principles (2018). Aligned to - not approved by - any supervisor."
+Default definition,Chapter 7 or Chapter 11 filing - stricter than the Basel default (90+ days past due or unlikely to pay).
+Assumptions,equal exposure $10.0M per company-year; maturity 2.5 years; starting CET1 12% of RWA; trigger 7.0%; cost of equity 12%; run-down share 50%; no pre-provision profit in the stress year.
+Limitations,"single-factor model (no sector concentration); small-business LGD as a proxy for listed corporates; no SME firm-size adjustment; illustrative capital base - re-run on the institution's own exposures, capital and default history before use."

@@ -1,0 +1,17 @@
+item,value
+disbursed_loans,897620
+charge_offs,175737
+charge_off_usd,17242147709.9
+cdr5_pct,12.071
+lgd_long_run_default_weighted,0.7139
+lgd_median,0.7833
+lgd_dollar_weighted,0.6114
+lgd_downturn,0.7763
+downturn_charge_offs,66485
+lender_share_of_loss_after_guarantee,0.2889
+lgd_capped_pct,0.49
+lgd_upper_bound_amortised,0.9115
+amortised_floor_binds_pct,58.12
+charged_off_after_scheduled_maturity_pct,46.6
+median_months_first_disbursement_to_chargeoff,48.2
+interest_rate_fill_pct,6.01

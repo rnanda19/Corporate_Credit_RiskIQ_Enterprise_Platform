@@ -1,0 +1,16 @@
+area,criterion,value
+structure,cum_pd_monotone_in_horizon,True
+structure,cum_pd_monotone_across_grades,True
+calibration,interval,"95%, variance = overdispersion x binomial (overdispersion measured on development years)"
+calibration,horizons_tested,"[1, 2, 3]"
+calibration,max_horizons_outside_interval,0
+calibration,grade_tests_99_monitoring,"one-sided exact binomial per grade at 2 and 3 years - reported, not binding"
+scenarios_check,ecl_order,severe >= downside >= baseline >= upside
+scenarios_check,weighted_ge_baseline,True
+staging,max_stage2_share,0.25
+staging,min_stage2_default_capture,0.6
+staging,min_stage2_to_stage1_dr_ratio,3.0
+ecl,coverage_increasing_by_stage,True
+ecl,lifetime_ge_12m_every_exposure,True
+ecl,engine_parity_max_abs_usd,1.0
+ecl,engine_seconds_max_test_book,5.0

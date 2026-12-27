@@ -1,0 +1,11 @@
+criterion,rule
+C1_irb_reference,all 19 BCBS illustrative risk weights reproduced within 0.02 pp
+C2_closed_form_vs_monte_carlo,infinite-granularity Monte Carlo 99.9% unexpected loss within 3% of the closed form; with individual defaults within 10%
+C3_stress_ordering,expected loss and RWA strictly ordered severe > downside > baseline > upside
+C4_backtest,each test year: realised defaults <= the 99.9% Vasicek quantile (no capital exception) and inside the 99% two-sided interval
+C5_monotone,risk weight never decreases with grade and rises strictly wherever the grade PD rises (performing grades)
+C6_capital_adequacy,CET1 ratio in the severe scenario >= 7.0%
+C7_real_loan_downturn,IRB capital covers the SBA-replay loss above expected loss (headroom >= 0)
+C8_reproducibility,re-built capital model has identical content
+C9_input_integrity,book grade PDs = BP2 master scale; LGD = BP5 rollup; book fingerprint = locked
+C10_operations,capital service p95 <= 50 ms and parity <= 1e-9

@@ -1,0 +1,15 @@
+segment_type,segment,rows,defaults,auc,assessable,pass
+SIC division,A,56,0,,False,
+SIC division,B,516,25,0.8903,True,True
+SIC division,C,92,0,,False,
+SIC division,D,4798,28,0.9242,True,True
+SIC division,E,792,10,0.9514,False,
+SIC division,F,345,5,0.8394,False,
+SIC division,G,700,8,0.97,False,
+SIC division,H,227,0,,False,
+SIC division,I,1978,6,0.8361,False,
+Size band,Q1,1880,17,0.7682,False,
+Size band,Q2,1523,7,0.8778,False,
+Size band,Q3,1380,14,0.938,False,
+Size band,Q4,1774,20,0.929,True,True
+Size band,Q5,2947,24,0.9825,True,True

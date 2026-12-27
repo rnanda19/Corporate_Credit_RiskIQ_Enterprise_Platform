@@ -1,0 +1,5 @@
+model,mean_cv_auc,sd,min_fold_auc,max_fold_auc,mean_uplift_vs_altman,folds_won,champion
+CatBoost (monotone),0.8877,0.0378,0.8398,0.9268,0.1043,1,False
+LightGBM (monotone),0.8897,0.0376,0.8377,0.9252,0.1063,1,True
+XGBoost (monotone),0.8886,0.0353,0.8421,0.9199,0.1052,1,False
+Ensemble (top 3),0.8912,0.0365,0.8427,0.9261,0.1078,1,False

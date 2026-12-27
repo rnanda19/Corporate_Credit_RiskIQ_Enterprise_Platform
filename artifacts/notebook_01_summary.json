@@ -1,0 +1,23 @@
+{
+  "notebook": "01_gold_dataset_build",
+  "gold_certified": true,
+  "data_version": "dv_e8e2f1a8a5bf",
+  "rows": 78682,
+  "columns": 96,
+  "outputs": {
+    "silver": "data\\silver\\silver_obligor_year.parquet",
+    "gold": "data\\gold\\gold_obligor_year.parquet",
+    "events": "data\\gold\\default_events.parquet",
+    "text": "data\\gold\\text_layer_10k.parquet",
+    "xwalk": "data\\gold\\referee_crosswalk.parquet",
+    "register": "governance\\correction_register.csv",
+    "rules": "governance\\dq_rule_results.csv",
+    "dictionary": "governance\\data_dictionary.csv",
+    "baseline": "governance\\drift_baseline_train.json",
+    "scorecard": "governance\\dq_scorecard.json",
+    "manifest": "governance\\bronze_manifest.json",
+    "summary": "artifacts\\notebook_01_summary.json",
+    "docx": "reports\\01_Gold_Data_Quality_Report.docx",
+    "xlsx": "reports\\01_Gold_Data_Quality_Scorecard.xlsx"
+  }
+}

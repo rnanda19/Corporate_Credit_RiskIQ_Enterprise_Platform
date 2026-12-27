@@ -1,0 +1,15 @@
+area,criterion,pass,result
+Structure,Cumulative PD non-decreasing in horizon (every grade),True,checked on models/ecl_model.json
+Structure,Cumulative PD non-decreasing across grades (every horizon),True,checked on models/ecl_model.json
+Calibration,1-year cumulative defaults inside the cycle-adjusted 95% interval,True,82 vs 86.4 (46.9-125.9)
+Calibration,2-year cumulative defaults inside the cycle-adjusted 95% interval,True,108 vs 120.0 (74.5-165.4)
+Calibration,3-year cumulative defaults inside the cycle-adjusted 95% interval,True,79 vs 95.2 (55.8-134.5)
+Scenarios,ECL ordered: severe >= downside >= baseline >= upside,True,"upside $771.8M, baseline $908.2M, downside $1.04B, severe $1.21B"
+Scenarios,Probability-weighted ECL >= baseline ECL,True,$950.6M vs $908.2M
+Staging,Stage-2 share <= 25%,False,30.5%
+Staging,Share of next-12-month defaults in stage 2 >= 60%,True,91.5%
+Staging,Stage-2 12-month default rate >= 3x stage 1,True,2.59% vs 0.106% (24.5x)
+ECL,Coverage increases by stage (1 < 2 < 3),True,0.056% < 3.157% < 40%
+ECL,Lifetime ECL >= 12-month ECL for every exposure,True,"9,504 exposures"
+Operations,"Engine = BP3_02 book (max |diff| <= $1, same stages)",True,"0.00e+00, stages identical True"
+Operations,Engine time for the book <= 5 s,True,0.006 s

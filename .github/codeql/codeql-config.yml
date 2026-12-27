@@ -1,0 +1,13 @@
+name: ccr-codeql
+paths:
+  - src
+  - services
+  - agents
+  - mlops
+  - orchestration
+  - scripts
+  - .github/workflows
+paths-ignore:
+  - raw_datasets
+  - data
+  - "**/archive/**"

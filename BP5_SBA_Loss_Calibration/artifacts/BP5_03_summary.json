@@ -1,0 +1,177 @@
+{
+  "notebook": "BP5_03_validation_deployment",
+  "model_id": "CCR-BP5-LGD-001",
+  "generated_at_utc": "2026-12-27T06:46:03+00:00",
+  "policy_sha256": "42108a939bba98d540bccfbab3e533cafdc9c24856591144a0e7a80fa65c312d",
+  "content_sha256": "0ec54b090d09af2801c12fc8f0c5061a5574a4209ff56e91e31b80ea88ae8008",
+  "champion": "lightgbm",
+  "verdict": "BP5 MODEL VALIDATED - ALL 10 CRITERIA MET",
+  "criteria_met": 10,
+  "criteria": [
+    {
+      "id": "C1",
+      "area": "Data",
+      "criterion": "Certified + excluded = raw (rows exact, dollars within 0.01%)",
+      "pass": true,
+      "value": "max 0.00000%"
+    },
+    {
+      "id": "C2",
+      "area": "Data",
+      "criterion": "Resolved loans excluded <= 1.0%",
+      "pass": true,
+      "value": "0.345%"
+    },
+    {
+      "id": "C3",
+      "area": "Discrimination",
+      "criterion": "Segment Spearman >= 0.6 (16 segments, min 5)",
+      "pass": true,
+      "value": "0.876"
+    },
+    {
+      "id": "C4",
+      "area": "Calibration",
+      "criterion": "Portfolio |predicted - realised| <= 10 pp (primary)",
+      "pass": true,
+      "value": "+3.12 pp"
+    },
+    {
+      "id": "C5",
+      "area": "Calibration",
+      "criterion": "Segment weighted MAE <= 12 pp",
+      "pass": true,
+      "value": "3.27 pp"
+    },
+    {
+      "id": "C6",
+      "area": "Conservatism",
+      "criterion": "Downturn LGD >= realised in >= 80% of segments; downturn >= long-run",
+      "pass": true,
+      "value": "100%"
+    },
+    {
+      "id": "C7",
+      "area": "Discrimination",
+      "criterion": "5-year charge-off rate ranking dev -> test, Spearman >= 0.6",
+      "pass": true,
+      "value": "0.929"
+    },
+    {
+      "id": "C8",
+      "area": "Stability",
+      "criterion": "Segment mix PSI dev -> test <= 0.25",
+      "pass": true,
+      "value": "0.2010"
+    },
+    {
+      "id": "C9",
+      "area": "Reproducibility",
+      "criterion": "Rebuilt champion has identical content",
+      "pass": true,
+      "value": "True"
+    },
+    {
+      "id": "C10",
+      "area": "Operations",
+      "criterion": "Service p95 <= 50 ms and parity <= 1e-09",
+      "pass": true,
+      "value": "47.25 ms, 0.0e+00"
+    }
+  ],
+  "failed": [],
+  "access": {
+    "opening_number": 1,
+    "earlier_bp5_openings": 0,
+    "earlier_other_models": 0,
+    "status": "first opening"
+  },
+  "test": {
+    "loans": 243210,
+    "disbursed": 210493,
+    "charge_offs": 14308,
+    "lgd_realised": 0.6762007774652101,
+    "lgd_predicted": 0.7073547652427004,
+    "lgd_downturn": 0.7570503401056323,
+    "portfolio_error": 0.031153987777490233,
+    "ci95": [
+      0.027536387876206065,
+      0.0346153278941969
+    ],
+    "segment_spearman": 0.8764705882352942,
+    "segment_wmae": 0.03270550813384238,
+    "downturn_share": 1.0,
+    "cdr5_spearman": 0.9294117647058824,
+    "psi_mix": 0.2010026395771362,
+    "psi_pred": 0.27445015055937644,
+    "mae": 0.16363931413409857,
+    "mae_naive": 0.2188700343629697,
+    "skill": 0.25234482367411526,
+    "usd_predicted": 2479001797.3697567,
+    "usd_actual": 2251471897.46,
+    "lender_share": 0.24528157999996544,
+    "upper_bound": 0.8990369265668131,
+    "cdr5_pct": 3.628149154603716
+  },
+  "service": {
+    "latency_ms_p50": 40.46455002389848,
+    "latency_ms_p95": 47.25269991904497,
+    "latency_ms_p99": 51.34403595933687,
+    "batch_ms_per_loan": 0.3585995219628243,
+    "parity_long_run_max_abs": 0.0,
+    "parity_downturn_max_abs": 0.0,
+    "invalid_input_rejected_422": true,
+    "loans_scored": 14225,
+    "health": "ok"
+  },
+  "rebuild_identical": true,
+  "monitoring_recent": {
+    "psi_mix": 0.9149065085723831,
+    "psi_pred": 0.5632581764124193
+  },
+  "timing_s": [
+    {
+      "section": "1 policy and model",
+      "seconds": 6.912
+    },
+    {
+      "section": "2 open test",
+      "seconds": 2.546
+    },
+    {
+      "section": "3 calibration",
+      "seconds": 0.182
+    },
+    {
+      "section": "4 cdr5 and stability",
+      "seconds": 5.307
+    },
+    {
+      "section": "5 battery",
+      "seconds": 2.975
+    },
+    {
+      "section": "6 rebuild",
+      "seconds": 1.217
+    },
+    {
+      "section": "7 service",
+      "seconds": 18.798
+    },
+    {
+      "section": "8 verdict",
+      "seconds": 0.007
+    },
+    {
+      "section": "9 monitoring",
+      "seconds": 4.238
+    }
+  ],
+  "outputs": [
+    "BP5_SBA_Loss_Calibration\\reports\\excel\\BP5_03_Validation.xlsx",
+    "BP5_SBA_Loss_Calibration\\reports\\word\\BP5_03_Validation_Report.docx",
+    "BP5_SBA_Loss_Calibration\\reports\\charts\\BP5_03_test_segments.png",
+    "BP5_SBA_Loss_Calibration\\reports\\charts\\BP5_03_calibration_deciles.png",
+    "BP5_SBA_Loss_Calibration\\reports\\charts\\BP5_03_lgd_by_chargeoff_year.png"
+  ]
+}

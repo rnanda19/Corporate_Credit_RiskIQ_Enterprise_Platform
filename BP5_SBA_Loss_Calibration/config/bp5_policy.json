@@ -1,0 +1,228 @@
+{
+  "model_id": "CCR-BP5-LGD-001",
+  "frozen_utc": "2026-12-27T05:53:18+00:00",
+  "criteria_sha256": "42108a939bba98d540bccfbab3e533cafdc9c24856591144a0e7a80fa65c312d",
+  "supersedes_sha256": "d397b6d1a2c7b442a8601619f8ada3d0579531ccef5b4399b7d0e7d865942d08",
+  "criteria": {
+    "version": "1.1.0",
+    "change_note": "1.0.0: first freeze (BP5 rescoped from text signals to real-loan loss calibration on SBA 7(a) data, owner decision 2026-12-21). 1.1.0 (owner approval 2026-12-27, before any model and with the test split unopened): (a) data fix - SBA writes paid in full as 'P I F'; statuses are compared without spaces (1,189,078 paid-in-full loans had been excluded); (b) EAD = approved amount and LGD = loss / approved amount, because 46.6% of development charge-offs come after the scheduled maturity, which makes the amortised balance invalid (it set 58.1% of LGDs to 100%); the amortised LGD is kept as an upper-bound sensitivity. No threshold changed.",
+    "primary_metric": "test-split (approval FY2010-2014) portfolio LGD calibration: |mean predicted long-run LGD - mean realised LGD| over charged-off loans, with segment rank ordering",
+    "data": {
+      "source": "SBA 7(a) FOIA, data.sba.gov",
+      "program": "7(a)",
+      "splits_approval_fy": {
+        "development": [
+          1991,
+          2009
+        ],
+        "test": [
+          2010,
+          2014
+        ],
+        "recent": [
+          2015,
+          2100
+        ]
+      },
+      "dq_rules": [
+        "R1_approval_positive",
+        "R2_fiscal_year_valid",
+        "R3_status_known",
+        "R4_chargeoff_complete",
+        "R5_chargeoff_le_approval",
+        "R6_chargeoff_after_approval",
+        "R7_pif_no_loss",
+        "R8_guarantee_valid",
+        "R9_approval_date_present"
+      ],
+      "reconcile_usd_tolerance_pct": 0.01,
+      "max_resolved_excluded_pct": 1.0
+    },
+    "definitions": {
+      "default": "loan status CHGOFF",
+      "loss": "gross charge-off amount (no post charge-off recoveries published)",
+      "status_normalisation": "loan status compared in upper case without spaces ('P I F' = PIF)",
+      "ead": "approved amount (full commitment, 100% credit conversion factor)",
+      "lgd": "loss / approved amount, capped to [0, 1]; EAD x LGD = actual loss",
+      "lgd_upper_bound": "loss / scheduled level-payment balance at (charge-off date - workout lag), floored at the loss (sensitivity only)",
+      "workout_lag_months": 12,
+      "downturn_charge_off_years": [
+        2009,
+        2011
+      ],
+      "cdr5": "share of disbursed loans charged off within 60 months of approval",
+      "evaluation_segments": "size band x term band",
+      "size_bands": [
+        "<=$150K",
+        "$150K-$350K",
+        "$350K-$1M",
+        "$1M-$2M",
+        ">$2M"
+      ],
+      "term_bands": [
+        "<=7 years",
+        "7-15 years",
+        ">15 years"
+      ],
+      "min_charge_offs_per_segment": 30
+    },
+    "candidates": {
+      "segment_table": "mean LGD by risk segment (size band x term band x collateral x revolving line), credibility-weighted towards the size-band mean when a segment has few charge-offs (weight n / (n + 50))",
+      "fractional_logit": "fractional logistic regression (binomial GLM - generalised linear model, logit link) of LGD on the loan features known at approval",
+      "lightgbm": "LightGBM regressor with a cross-entropy objective on LGD in [0, 1]; missing values handled natively"
+    },
+    "features": [
+      "log_approval",
+      "term_months",
+      "guaranteed_share",
+      "interest_rate",
+      "variable_rate",
+      "collateral_y",
+      "revolver",
+      "business_type",
+      "sector",
+      "business_age",
+      "franchise",
+      "processing_method",
+      "region",
+      "jobs"
+    ],
+    "selection": {
+      "folds": "expanding time folds on development: validate approval FY2005, 2006, 2007, 2008 and 2009 with a model trained on all earlier approval years (charged-off loans only)",
+      "ranking": "lowest default-weighted MAE (mean absolute error) of loan-level LGD, pooled over the validation folds",
+      "eligibility": "pooled folds: (1) mean predicted LGD within 5 pp of the realised mean; (2) Spearman rank correlation of segment means (evaluation segments with >= 30 charge-offs) >= 0.5",
+      "tie_tolerance_abs": 0.005,
+      "preference": [
+        "segment_table",
+        "fractional_logit",
+        "lightgbm"
+      ],
+      "if_none_eligible": "fewest failed eligibility checks, then MAE, then preference",
+      "final_fit": "the chosen candidate re-fitted on all development charge-offs; downturn add-on per evaluation segment = max(0, downturn-years mean LGD - long-run mean LGD), credibility-weighted towards the portfolio add-on"
+    },
+    "calibration": {
+      "portfolio_abs_error_max": 0.1,
+      "segment_weighted_mae_max": 0.12
+    },
+    "discrimination": {
+      "segment_spearman_min": 0.6,
+      "cdr5_segment_spearman_min": 0.6,
+      "min_segments": 5
+    },
+    "conservatism": {
+      "downturn_ge_realised_share_of_segments_min": 0.8,
+      "downturn_ge_long_run": true
+    },
+    "stability": {
+      "segment_mix_psi_dev_to_test_max": 0.25
+    },
+    "reproducibility": {
+      "rebuild_content_identical": true
+    },
+    "operations": {
+      "latency_p95_ms_max": 50.0,
+      "service_parity_max_abs": 1e-09
+    },
+    "no_lowering_rule": "Thresholds may never be lowered to pass. Any change needs an approved entry or CCR_REFREEZE=1 and is logged in governance/policy_change_log.csv."
+  },
+  "assumptions": {
+    "ead": "EAD = the approved amount (100% credit conversion factor). The balance at default is not published; using the commitment needs no assumption and EAD x LGD equals the actual loss. LGD on a drawn balance would be higher",
+    "upper_bound": "ASSUMPTION (upper bound only) - level monthly payments at the initial rate and a 12-month workout lag; biased up on SBA loans because charge-off often comes after the scheduled maturity",
+    "recoveries": "post charge-off recoveries are not in the FOIA files, so losses (and LGD) are conservative",
+    "guarantee": "lender loss = loss x (1 - SBA guaranteed share): losses shared pro rata with the SBA guarantee (ASSUMPTION; actual guarantee purchases and recoveries are not in the files)",
+    "open_loans": "EXEMPT (status withheld) loans are treated as not charged off at the as-of date",
+    "missing_rate": "loans without an interest rate use the development median (6.01%) for amortisation",
+    "population": "US small businesses with an SBA guarantee, not listed corporates: SBA LGD is real-loan evidence for the corporate book's LGD assumption, not a like-for-like transfer"
+  },
+  "data_lock": {
+    "as_of": "2026-09-30",
+    "files": {
+      "FOIA_7a_FY1991_FY1999_asof_260930.csv": "d28df8e5d78a7aedcfb03693c5d42f0f0a38557470b5c8201cafce326e5c567d",
+      "FOIA_7a_FY2000_FY2009_asof_260930.csv": "e0122bce7e468fc1c4bb6f0a24100bfa0ead8c6065332a2b28cb01671ba5273e",
+      "FOIA_7a_FY2010_FY2019_asof_260930.csv": "39aa32b71fb5dbb4bfb178c9b3d597c92bb6903622027c2f8360d13e57d0abb2",
+      "FOIA_7a_FY2020_Present_asof_260930.csv": "b56194df6da2c22c318fcfc9f8f087152bc54e2be391c4cc70316514c37ef8e6"
+    },
+    "development_sha256": "8f12abd921e4d5fbc74c2d1033df31163b37ce2c94d4f5c8900444b8562f69d1",
+    "test_sha256": "b521b1479e995465e8f0a5d9d5b8c7630d293884a67bebd847b1baaaa18f6d3c",
+    "recent_sha256": "8adb3157ac72b892ec9749505001f01161d3b624dbe84c27df33f4d17f98800f",
+    "locked_utc": "2026-12-27T05:53:18+00:00"
+  },
+  "bp3_bp4_reference": {
+    "lgd": 0.4,
+    "ead_usd": 10000000.0,
+    "source": "BP3_IFRS9_CECL_Expected_Credit_Loss\\models\\ecl_model.json"
+  },
+  "development": {
+    "approval_fy": [
+      1991,
+      2009
+    ],
+    "baseline": {
+      "disbursed_loans": 897620,
+      "charge_offs": 175737,
+      "charge_off_usd": 17242147709.9,
+      "cdr5_pct": 12.071,
+      "lgd_long_run_default_weighted": 0.7139,
+      "lgd_median": 0.7833,
+      "lgd_dollar_weighted": 0.6114,
+      "lgd_downturn": 0.7763,
+      "downturn_charge_offs": 66485,
+      "lender_share_of_loss_after_guarantee": 0.2889,
+      "lgd_capped_pct": 0.49,
+      "lgd_upper_bound_amortised": 0.9115,
+      "amortised_floor_binds_pct": 58.12,
+      "charged_off_after_scheduled_maturity_pct": 46.6,
+      "median_months_first_disbursement_to_chargeoff": 48.2,
+      "interest_rate_fill_pct": 6.01
+    },
+    "lag_sensitivity": [
+      {
+        "workout_lag_months": 0,
+        "lgd_primary_on_approval": 0.7139,
+        "lgd_upper_bound_amortised": 0.924
+      },
+      {
+        "workout_lag_months": 6,
+        "lgd_primary_on_approval": 0.7139,
+        "lgd_upper_bound_amortised": 0.9187
+      },
+      {
+        "workout_lag_months": 12,
+        "lgd_primary_on_approval": 0.7139,
+        "lgd_upper_bound_amortised": 0.9115
+      },
+      {
+        "workout_lag_months": 18,
+        "lgd_primary_on_approval": 0.7139,
+        "lgd_upper_bound_amortised": 0.9013
+      },
+      {
+        "workout_lag_months": 24,
+        "lgd_primary_on_approval": 0.7139,
+        "lgd_upper_bound_amortised": 0.8884
+      }
+    ]
+  },
+  "charter": {
+    "model_id": "CCR-BP5-LGD-001",
+    "model_name": "Real-loan LGD (loss given default) calibration on SBA 7(a) charge-offs, with a downturn LGD",
+    "business_question": "When a business loan defaults, what share of the exposure does the lender actually lose, how does that change with loan size, term, collateral and sector and in a downturn - and is the illustrative LGD of 40% used in BP3 (provisions) and BP4 (dollar view of alerts) supported by real loans?",
+    "unit_of_analysis": "loan: one SBA 7(a) loan approved FY (fiscal year) 1991 onwards; LGD measured on charged-off loans",
+    "inputs": "loan terms known at approval: amount, term, SBA guaranteed share, interest rate and type, collateral, revolving line, business type and age, sector (NAICS - North American Industry Classification System), state, franchise, jobs",
+    "outputs": "long-run LGD and downturn LGD per loan and per segment, estimated EAD (exposure at default), lender loss after the SBA guarantee, 5-year cumulative charge-off rate by segment",
+    "decision_uses": [
+      "replace the illustrative LGD in BP3 provisions and the BP4 dollar view with an evidence-based value",
+      "downturn LGD for BP6 capital and stress testing",
+      "loss severity by segment for pricing and collateral policy"
+    ],
+    "users": [
+      "credit risk management (LGD owner)",
+      "finance (IFRS 9 / CECL provisions)",
+      "model risk management (independent validation)"
+    ],
+    "in_scope": "SBA 7(a) loans (term loans and revolving lines) made by US banks and other lenders with an SBA guarantee",
+    "out_of_scope": "SBA 504 loans (debenture structure, different loss mechanics); PPP (Paycheck Protection Program) loans (not in these files); listed corporates (BP1-BP4 use the Lombardo dataset, which has no loss amounts)",
+    "time_split": "by approval fiscal year: development FY1991-2009 (includes the 2008-2010 downturn), test FY2010-2014 (locked; outcomes read only in BP5_03), recent FY2015 onward (still seasoning; monitoring only)",
+    "random_seed": 42
+  }
+}

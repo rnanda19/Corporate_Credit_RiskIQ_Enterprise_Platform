@@ -1,0 +1,5 @@
+scenario,rule,z,weight,book_mean_12m_pd_pct
+upside,p80,-0.321,0.15,0.8161
+baseline,p50,-0.543,0.5,1.002
+downside,p20,-0.724,0.25,1.1839
+severe,min,-0.929,0.1,1.4271

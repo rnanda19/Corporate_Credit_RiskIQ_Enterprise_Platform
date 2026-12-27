@@ -1,0 +1,14 @@
+item,value
+watch_entry_grade,G6
+alert_share_pct,10.02
+capture_next_year_pct,64.4
+lift_next_year,16.25
+lift_ci95,"[13.02, 20.53]"
+capture_second_year_pct,37.2
+lift_second_year,5.32
+lift_second_year_ci95,"[4.14, 6.67]"
+pd_rank_same_volume_capture_pct,64.4
+lead_next_year_defaults,337
+lead_on_watch_list_now_pct,64.4
+lead_on_watch_list_a_year_earlier_pct,31.8
+lead_prior_grade_known_pct,83.1

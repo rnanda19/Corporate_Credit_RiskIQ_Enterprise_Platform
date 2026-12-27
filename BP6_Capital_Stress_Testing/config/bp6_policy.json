@@ -1,0 +1,370 @@
+{
+  "model_id": "CCR-BP6-CAP-001",
+  "frozen_utc": "2026-12-27T07:28:13+00:00",
+  "criteria_sha256": "12450d4309f0178919516b5aeffd155b09ef6ddaf3e811f24a42e5f3c2403a9e",
+  "criteria": {
+    "version": "1.0.0",
+    "change_note": "1.0.0: first freeze (BP6 capital and stress testing on the BP1-BP5 outputs, 2026-12-27).",
+    "primary_metric": "closed-form IRB capital vs Monte Carlo 99.9% loss, and the CET1 ratio of the book in the severe scenario",
+    "definitions": {
+      "irb": "Basel Framework CRE31 corporate formula: asset correlation R(PD), maturity adjustment, 99.9% confidence, PD floor 0.05%",
+      "capital_pd": "BP2 regulatory grade PD (best estimate + margin of conservatism)",
+      "el_pd": "BP2 best-estimate grade PD",
+      "lgd_firb": 0.4,
+      "lgd_airb": "BP5 downturn LGD (SBA loans over $1M)",
+      "lgd_expected_loss": "BP5 long-run LGD (SBA loans over $1M)",
+      "lgd_stress": "downturn LGD for adverse scenarios (downside, severe, sba_replay, basel_99_9, reverse); long-run LGD for upside and baseline",
+      "maturity_years": 2.5,
+      "output_floor": 0.725,
+      "sa_risk_weight": 1.0,
+      "stress_factor": "Vasicek single factor; rho = BP3 cycle rho",
+      "scenarios": [
+        "upside",
+        "baseline",
+        "downside",
+        "severe",
+        "sba_replay",
+        "basel_99_9"
+      ],
+      "sba_replay_rule": "peak / mean SBA 7(a) annual charge-off rate over 1995-2025; corporate z that raises the book's mean PD by that ratio",
+      "reverse_stress": "factor z* at which the CET1 ratio reaches 7.0%; probability = Phi(z*)",
+      "cet1_start": 0.12,
+      "cet1_trigger": 0.07,
+      "loss_absorption": "losses above the 1-year through-the-cycle expected loss reduce CET1 (no pre-provision profit - conservative)",
+      "book": "performing company-years 2015-2017; headline = average of the three yearly books"
+    },
+    "monte_carlo": {
+      "scenarios": 1000000,
+      "seed": 42,
+      "infinite_granularity_tolerance_rel": 0.03,
+      "bernoulli_tolerance_rel": 0.1
+    },
+    "criteria": {
+      "C1_irb_reference": "all 19 BCBS illustrative risk weights reproduced within 0.02 pp",
+      "C2_closed_form_vs_monte_carlo": "infinite-granularity Monte Carlo 99.9% unexpected loss within 3% of the closed form; with individual defaults within 10%",
+      "C3_stress_ordering": "expected loss and RWA strictly ordered severe > downside > baseline > upside",
+      "C4_backtest": "each test year: realised defaults <= the 99.9% Vasicek quantile (no capital exception) and inside the 99% two-sided interval",
+      "C5_monotone": "risk weight never decreases with grade and rises strictly wherever the grade PD rises (performing grades)",
+      "C6_capital_adequacy": "CET1 ratio in the severe scenario >= 7.0%",
+      "C7_real_loan_downturn": "IRB capital covers the SBA-replay loss above expected loss (headroom >= 0)",
+      "C8_reproducibility": "re-built capital model has identical content",
+      "C9_input_integrity": "book grade PDs = BP2 master scale; LGD = BP5 rollup; book fingerprint = locked",
+      "C10_operations": "capital service p95 <= 50 ms and parity <= 1e-9"
+    },
+    "no_lowering_rule": "Thresholds may never be lowered to pass. Any change needs an approved entry or CCR_REFREEZE=1 and is logged in governance/policy_change_log.csv."
+  },
+  "assumptions": {
+    "exposure": "ASSUMPTION - equal exposure $10.0M per company-year (as BP3 and BP4); the dataset has no loan amounts",
+    "maturity": "ASSUMPTION - effective maturity 2.5 years for every exposure",
+    "capital_base": "ASSUMPTION - starting CET1 ratio 12% of the baseline advanced-IRB RWA after the output floor",
+    "profit": "no pre-provision profit offsets stressed losses (conservative)",
+    "lgd_proxy": "BP5 real-loan LGD from SBA loans over $1M (validated) is used for the corporate book - a proxy, disclosed",
+    "default_definition": "bankruptcy filing (Chapter 7 / 11) is stricter than the Basel default, so PDs and capital are lower than a bank would record",
+    "sme": "no SME firm-size adjustment (conservative for small companies)"
+  },
+  "inputs_lock": {
+    "book_sha256": "9d054ebecc62c6cbdb7742b2e4fc599ffaa736df69538ef763fd82714d713c3f",
+    "bp2_scale_sha256": "79d35e4a2524802ccac02c7cec68803be4584251bc525a5f25986d3485aa12e8",
+    "bp3_rho": 0.19550823648202997,
+    "bp3_scenario_z": {
+      "upside": -0.321,
+      "baseline": -0.543,
+      "downside": -0.724,
+      "severe": -0.929
+    },
+    "bp5_content_sha256": "0ec54b090d09af2801c12fc8f0c5061a5574a4209ff56e91e31b80ea88ae8008",
+    "lgd_long_run": 0.5578430237182523,
+    "lgd_downturn": 0.6006905470811816,
+    "sba_ratio": 4.121582666093664,
+    "sba_peak_year": 2010,
+    "z_sba_replay": -1.9124206312536733
+  },
+  "ead_each_usd": 10000000.0,
+  "baseline": {
+    "approaches": [
+      {
+        "approach": "Standardised (unrated corporate 100%)",
+        "exposure_usd": 31680000000.0,
+        "rwa_usd": 31680000000.0,
+        "average_rw_pct": 100.0,
+        "rwa_after_output_floor_usd": 31680000000.0,
+        "capital_8pct_usd": 2534400000.0,
+        "floor_binds": false
+      },
+      {
+        "approach": "Foundation IRB (LGD 40%)",
+        "exposure_usd": 31680000000.0,
+        "rwa_usd": 17813959479.13998,
+        "average_rw_pct": 56.178052040747396,
+        "rwa_after_output_floor_usd": 22968000000.0,
+        "capital_8pct_usd": 1837440000.0,
+        "floor_binds": true
+      },
+      {
+        "approach": "Advanced IRB (BP5 downturn LGD 60.1%)",
+        "exposure_usd": 31680000000.0,
+        "rwa_usd": 26751692663.01649,
+        "average_rw_pct": 84.3640620357791,
+        "rwa_after_output_floor_usd": 26751692663.01649,
+        "capital_8pct_usd": 2140135413.0413191,
+        "floor_binds": false
+      }
+    ],
+    "el_ttc_usd": 160676827.26601598
+  },
+  "scenarios": [
+    {
+      "scenario": "upside",
+      "source": "BP3 (p80 of the 2002-2014 factor history)",
+      "z": -0.321,
+      "annual_probability": 0.37410519545209975,
+      "book_mean_pd_pct": 0.7884633939564764
+    },
+    {
+      "scenario": "baseline",
+      "source": "BP3 (p50 of the 2002-2014 factor history)",
+      "z": -0.543,
+      "annual_probability": 0.29356490121663137,
+      "book_mean_pd_pct": 1.0011721659298214
+    },
+    {
+      "scenario": "downside",
+      "source": "BP3 (p20 of the 2002-2014 factor history)",
+      "z": -0.724,
+      "annual_probability": 0.23453286753621688,
+      "book_mean_pd_pct": 1.209980296213938
+    },
+    {
+      "scenario": "severe",
+      "source": "BP3 (min of the 2002-2014 factor history)",
+      "z": -0.929,
+      "annual_probability": 0.17644454316559272,
+      "book_mean_pd_pct": 1.4910821046779725
+    },
+    {
+      "scenario": "sba_replay",
+      "source": "SBA 7(a) 2010 charge-off peak (4.12x the 1995-2025 mean)",
+      "z": -1.9124206312536733,
+      "annual_probability": 0.02791113191382876,
+      "book_mean_pd_pct": 3.747313979565061
+    },
+    {
+      "scenario": "basel_99_9",
+      "source": "Basel IRB confidence level (1-in-1,000-year factor)",
+      "z": -3.090232306167813,
+      "annual_probability": 0.0009999999999999998,
+      "book_mean_pd_pct": 9.565672958551309
+    }
+  ],
+  "sba_annual_rates": [
+    {
+      "year": 1995,
+      "active_loans": 104092,
+      "charged_off": 841,
+      "rate_pct": 0.8079391307689352
+    },
+    {
+      "year": 1996,
+      "active_loans": 147173,
+      "charged_off": 1946,
+      "rate_pct": 1.3222534024583315
+    },
+    {
+      "year": 1997,
+      "active_loans": 186002,
+      "charged_off": 2833,
+      "rate_pct": 1.5231019021300847
+    },
+    {
+      "year": 1998,
+      "active_loans": 221562,
+      "charged_off": 3435,
+      "rate_pct": 1.5503561079968586
+    },
+    {
+      "year": 1999,
+      "active_loans": 253657,
+      "charged_off": 4132,
+      "rate_pct": 1.6289714062690956
+    },
+    {
+      "year": 2000,
+      "active_loans": 286990,
+      "charged_off": 3769,
+      "rate_pct": 1.3132861772187183
+    },
+    {
+      "year": 2001,
+      "active_loans": 320157,
+      "charged_off": 3887,
+      "rate_pct": 1.2140918361928679
+    },
+    {
+      "year": 2002,
+      "active_loans": 354581,
+      "charged_off": 4586,
+      "rate_pct": 1.2933575121058376
+    },
+    {
+      "year": 2003,
+      "active_loans": 398028,
+      "charged_off": 4666,
+      "rate_pct": 1.172279337132061
+    },
+    {
+      "year": 2004,
+      "active_loans": 456806,
+      "charged_off": 2139,
+      "rate_pct": 0.4682512926712872
+    },
+    {
+      "year": 2005,
+      "active_loans": 529278,
+      "charged_off": 3049,
+      "rate_pct": 0.5760677753467932
+    },
+    {
+      "year": 2006,
+      "active_loans": 309163,
+      "charged_off": 11748,
+      "rate_pct": 3.799937249929649
+    },
+    {
+      "year": 2007,
+      "active_loans": 336221,
+      "charged_off": 7341,
+      "rate_pct": 2.1833853328614214
+    },
+    {
+      "year": 2008,
+      "active_loans": 367571,
+      "charged_off": 17454,
+      "rate_pct": 4.748470363548811
+    },
+    {
+      "year": 2009,
+      "active_loans": 360107,
+      "charged_off": 17580,
+      "rate_pct": 4.881882329418756
+    },
+    {
+      "year": 2010,
+      "active_loans": 350168,
+      "charged_off": 31635,
+      "rate_pct": 9.034234995773458
+    },
+    {
+      "year": 2011,
+      "active_loans": 332955,
+      "charged_off": 17625,
+      "rate_pct": 5.293508131729513
+    },
+    {
+      "year": 2012,
+      "active_loans": 314953,
+      "charged_off": 8838,
+      "rate_pct": 2.806132978571406
+    },
+    {
+      "year": 2013,
+      "active_loans": 296386,
+      "charged_off": 6587,
+      "rate_pct": 2.2224396563940267
+    },
+    {
+      "year": 2014,
+      "active_loans": 285648,
+      "charged_off": 6749,
+      "rate_pct": 2.362698145969865
+    },
+    {
+      "year": 2015,
+      "active_loans": 281630,
+      "charged_off": 9471,
+      "rate_pct": 3.362922984057096
+    },
+    {
+      "year": 2016,
+      "active_loans": 284568,
+      "charged_off": 6710,
+      "rate_pct": 2.357960136065896
+    },
+    {
+      "year": 2017,
+      "active_loans": 291404,
+      "charged_off": 4409,
+      "rate_pct": 1.5130197251925162
+    },
+    {
+      "year": 2018,
+      "active_loans": 300287,
+      "charged_off": 4623,
+      "rate_pct": 1.5395271856590529
+    },
+    {
+      "year": 2019,
+      "active_loans": 300293,
+      "charged_off": 4029,
+      "rate_pct": 1.3416896164745764
+    },
+    {
+      "year": 2020,
+      "active_loans": 293496,
+      "charged_off": 2936,
+      "rate_pct": 1.0003543489519449
+    },
+    {
+      "year": 2021,
+      "active_loans": 286132,
+      "charged_off": 3478,
+      "rate_pct": 1.2155229055121413
+    },
+    {
+      "year": 2022,
+      "active_loans": 278019,
+      "charged_off": 3927,
+      "rate_pct": 1.4124933907394819
+    },
+    {
+      "year": 2023,
+      "active_loans": 265947,
+      "charged_off": 3242,
+      "rate_pct": 1.219039883886639
+    },
+    {
+      "year": 2024,
+      "active_loans": 270588,
+      "charged_off": 3371,
+      "rate_pct": 1.2458054311351574
+    },
+    {
+      "year": 2025,
+      "active_loans": 288832,
+      "charged_off": 4445,
+      "rate_pct": 1.5389569022822955
+    }
+  ],
+  "charter": {
+    "model_id": "CCR-BP6-CAP-001",
+    "model_name": "Basel IRB credit-risk capital and stress testing of the corporate book (Vasicek single factor), with a reverse stress test",
+    "business_question": "How much capital does the corporate book need under the Basel IRB rules, how do losses, risk-weighted assets and the CET1 (Common Equity Tier 1) ratio move in a downturn - including a replay of a real loan downturn - and how severe must a year be before the bank breaches its capital buffer?",
+    "unit_of_analysis": "company-year of the performing book 2015-2017 (BP2 grades on BP1 PDs)",
+    "inputs": "BP2 grade PDs (best estimate and regulatory), BP3 systematic-factor history and scenarios, BP5 real-loan LGD (long-run and downturn), SBA 7(a) annual charge-off rates, illustrative exposure and capital base (ASSUMPTIONS)",
+    "outputs": "risk weight, capital K and RWA (risk-weighted assets) per company and book; 1-year stressed expected loss, RWA and CET1 ratio per scenario; 99.9% loss distribution (Monte Carlo); reverse-stress factor and its probability",
+    "decision_uses": [
+      "capital planning and the ICAAP (Internal Capital Adequacy Assessment Process)",
+      "risk appetite: CET1 buffer under stress",
+      "pricing: capital charge per grade",
+      "choice between foundation and advanced IRB"
+    ],
+    "users": [
+      "Capital management / Treasury",
+      "Credit risk management",
+      "Finance",
+      "Model risk management"
+    ],
+    "in_scope": "performing corporate exposures of the BP1-BP4 book; credit risk only",
+    "out_of_scope": "market, operational and interest-rate risk; counterparty credit risk; defaulted exposures (capital = 0 under the formula, provisions cover them); securitisation",
+    "random_seed": 42
+  }
+}

@@ -1,0 +1,11 @@
+id,area,criterion,pass,value
+C1,Data,"Certified + excluded = raw (rows exact, dollars within 0.01%)",True,max 0.00000%
+C2,Data,Resolved loans excluded <= 1.0%,True,0.345%
+C3,Discrimination,"Segment Spearman >= 0.6 (16 segments, min 5)",True,0.876
+C4,Calibration,Portfolio |predicted - realised| <= 10 pp (primary),True,+3.12 pp
+C5,Calibration,Segment weighted MAE <= 12 pp,True,3.27 pp
+C6,Conservatism,Downturn LGD >= realised in >= 80% of segments; downturn >= long-run,True,100%
+C7,Discrimination,"5-year charge-off rate ranking dev -> test, Spearman >= 0.6",True,0.929
+C8,Stability,Segment mix PSI dev -> test <= 0.25,True,0.2010
+C9,Reproducibility,Rebuilt champion has identical content,True,True
+C10,Operations,Service p95 <= 50 ms and parity <= 1e-09,True,"47.25 ms, 0.0e+00"

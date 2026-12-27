@@ -1,0 +1,403 @@
+{
+  "notebook": "BP1_02_modelling",
+  "version": "2.1 (time-based cross-validation, policy v1.2.0)",
+  "verdict": "CHAMPION SELECTED - REVIEW REQUIRED",
+  "ready": false,
+  "mode": "WARP",
+  "threads": 14,
+  "generated_at_utc": "2026-12-11T13:01:02+00:00",
+  "data_version": "dv_e8e2f1a8a5bf",
+  "policy_sha256": "77ed8ed59a3d0ad3f6ece90a3b5927625272d9a0b9292b3251ad014d58f89c5a",
+  "champion": "LightGBM (monotone)",
+  "members": [
+    "LightGBM (monotone)"
+  ],
+  "ineligible": [
+    "Logistic regression"
+  ],
+  "features": [
+    "mv_to_tl",
+    "tl_to_ta",
+    "altman_z_public",
+    "roa",
+    "current_ratio",
+    "mv_growth",
+    "delta_tl_to_ta",
+    "log_market_value",
+    "wc_to_ta",
+    "tl_to_ta_lag1",
+    "net_margin",
+    "ebitda_to_tl",
+    "re_to_ta",
+    "mv_to_tl_lag1",
+    "roa_lag1",
+    "asset_growth",
+    "ebit_to_ta",
+    "ebit_margin",
+    "tl_to_ta_lag2",
+    "ebit_to_ta_lag1",
+    "current_ratio_lag1",
+    "liabilities_exceed_assets",
+    "mv_to_tl_lag2",
+    "years_in_panel",
+    "debt_to_ebitda_pos",
+    "net_margin_lag2",
+    "delta_roa",
+    "negative_ebitda",
+    "ltd_to_ta",
+    "log_total_assets"
+  ],
+  "screening": [
+    {
+      "model": "Logistic regression",
+      "val_auc": 0.899,
+      "val_auc_ci95_low": 0.8668,
+      "val_auc_ci95_high": 0.9276,
+      "val_gini": 0.7979,
+      "val_ks": 0.6896,
+      "uplift_vs_altman": 0.0852,
+      "train_seconds": 0.8,
+      "note": "C=1.0; constraint sign violations: 8"
+    },
+    {
+      "model": "LightGBM (monotone)",
+      "val_auc": 0.9252,
+      "val_auc_ci95_low": 0.9044,
+      "val_auc_ci95_high": 0.9445,
+      "val_gini": 0.8505,
+      "val_ks": 0.7238,
+      "uplift_vs_altman": 0.1114,
+      "train_seconds": 22.91,
+      "note": "40 trials, 21 pruned; best trial 30; 92 trees"
+    },
+    {
+      "model": "XGBoost (monotone)",
+      "val_auc": 0.9199,
+      "val_auc_ci95_low": 0.8975,
+      "val_auc_ci95_high": 0.9425,
+      "val_gini": 0.8398,
+      "val_ks": 0.7028,
+      "uplift_vs_altman": 0.1061,
+      "train_seconds": 1.9,
+      "note": "106 trees (separate process, concurrent)"
+    },
+    {
+      "model": "CatBoost (monotone)",
+      "val_auc": 0.9268,
+      "val_auc_ci95_low": 0.9044,
+      "val_auc_ci95_high": 0.9448,
+      "val_gini": 0.8535,
+      "val_ks": 0.7332,
+      "uplift_vs_altman": 0.113,
+      "train_seconds": 6.12,
+      "note": "124 trees (separate process, concurrent)"
+    },
+    {
+      "model": "EBM (monotone)",
+      "val_auc": 0.9141,
+      "val_auc_ci95_low": 0.8875,
+      "val_auc_ci95_high": 0.9388,
+      "val_gini": 0.8283,
+      "val_ks": 0.7013,
+      "uplift_vs_altman": 0.1003,
+      "train_seconds": 32.68,
+      "note": "10 pairwise interactions, 8 outer bags (separate process, concurrent)"
+    }
+  ],
+  "cv_by_fold": [
+    {
+      "fold": 1,
+      "train_years": "1999-2005",
+      "validate_years": "2006-2007",
+      "rows": 8114,
+      "defaults": 110,
+      "Altman Z": 0.7488,
+      "CatBoost (monotone)": 0.8398,
+      "LightGBM (monotone)": 0.8377,
+      "XGBoost (monotone)": 0.8421,
+      "Ensemble (top 3)": 0.8427
+    },
+    {
+      "fold": 2,
+      "train_years": "1999-2007",
+      "validate_years": "2008-2009",
+      "rows": 7570,
+      "defaults": 81,
+      "Altman Z": 0.788,
+      "CatBoost (monotone)": 0.8776,
+      "LightGBM (monotone)": 0.8894,
+      "XGBoost (monotone)": 0.8804,
+      "Ensemble (top 3)": 0.885
+    },
+    {
+      "fold": 3,
+      "train_years": "1999-2009",
+      "validate_years": "2010-2011",
+      "rows": 7096,
+      "defaults": 60,
+      "Altman Z": 0.7828,
+      "CatBoost (monotone)": 0.9065,
+      "LightGBM (monotone)": 0.9065,
+      "XGBoost (monotone)": 0.9118,
+      "Ensemble (top 3)": 0.9109
+    },
+    {
+      "fold": 4,
+      "train_years": "1999-2011",
+      "validate_years": "2012-2014",
+      "rows": 10405,
+      "defaults": 86,
+      "Altman Z": 0.8138,
+      "CatBoost (monotone)": 0.9268,
+      "LightGBM (monotone)": 0.9252,
+      "XGBoost (monotone)": 0.9199,
+      "Ensemble (top 3)": 0.9261
+    }
+  ],
+  "cv_summary": [
+    {
+      "model": "CatBoost (monotone)",
+      "mean_cv_auc": 0.8877,
+      "sd": 0.0378,
+      "min_fold_auc": 0.8398,
+      "max_fold_auc": 0.9268,
+      "mean_uplift_vs_altman": 0.1043,
+      "folds_won": 1,
+      "champion": false
+    },
+    {
+      "model": "LightGBM (monotone)",
+      "mean_cv_auc": 0.8897,
+      "sd": 0.0376,
+      "min_fold_auc": 0.8377,
+      "max_fold_auc": 0.9252,
+      "mean_uplift_vs_altman": 0.1063,
+      "folds_won": 1,
+      "champion": true
+    },
+    {
+      "model": "XGBoost (monotone)",
+      "mean_cv_auc": 0.8886,
+      "sd": 0.0353,
+      "min_fold_auc": 0.8421,
+      "max_fold_auc": 0.9199,
+      "mean_uplift_vs_altman": 0.1052,
+      "folds_won": 1,
+      "champion": false
+    },
+    {
+      "model": "Ensemble (top 3)",
+      "mean_cv_auc": 0.8912,
+      "sd": 0.0365,
+      "min_fold_auc": 0.8427,
+      "max_fold_auc": 0.9261,
+      "mean_uplift_vs_altman": 0.1078,
+      "folds_won": 1,
+      "champion": false
+    }
+  ],
+  "calibration": {
+    "method": "platt_slope_with_period_fixed_effects_plus_central_tendency_intercept",
+    "slope": 1.0658740182235287,
+    "intercept": 0.207440117977282,
+    "floor": 0.0005,
+    "target_mean": 0.009265
+  },
+  "calibration_regulatory": {
+    "method": "platt_slope_with_period_fixed_effects_plus_central_tendency_intercept + margin of conservatism",
+    "slope": 1.0658740182235287,
+    "intercept": 0.3409048178475005,
+    "floor": 0.0005,
+    "target_mean": 0.010448,
+    "use": "regulatory capital (BP6) only"
+  },
+  "pooled_slope_reference": 0.9877310496156114,
+  "mean_pd_best_estimate_oof": 0.009265,
+  "mean_pd_regulatory_oof": 0.010448000000000002,
+  "calibration_by_fold": [
+    {
+      "fold": 1,
+      "years": "2006-2007",
+      "rows": 8114,
+      "observed_defaults": 110,
+      "expected_defaults": 57.7,
+      "interval95": "43.4-72.1",
+      "observed_dr_pct": 1.356,
+      "mean_pd_pct": 0.712,
+      "inside": false
+    },
+    {
+      "fold": 2,
+      "years": "2008-2009",
+      "rows": 7570,
+      "observed_defaults": 81,
+      "expected_defaults": 128.3,
+      "interval95": "107.7-148.8",
+      "observed_dr_pct": 1.07,
+      "mean_pd_pct": 1.694,
+      "inside": false
+    },
+    {
+      "fold": 3,
+      "years": "2010-2011",
+      "rows": 7096,
+      "observed_defaults": 60,
+      "expected_defaults": 46.8,
+      "interval95": "33.7-59.8",
+      "observed_dr_pct": 0.846,
+      "mean_pd_pct": 0.659,
+      "inside": false
+    },
+    {
+      "fold": 4,
+      "years": "2012-2014",
+      "rows": 10405,
+      "observed_defaults": 86,
+      "expected_defaults": 74.7,
+      "interval95": "58.3-91.1",
+      "observed_dr_pct": 0.827,
+      "mean_pd_pct": 0.718,
+      "inside": true
+    }
+  ],
+  "oof": {
+    "rows": 33185,
+    "defaults": 337,
+    "expected": 307.459025,
+    "interval95": [
+      274.7779343655944,
+      340.1401156344056
+    ],
+    "decile_inversions": 2
+  },
+  "psi_train_to_validation": 0.00763442588768379,
+  "monotonicity_violations": 0,
+  "pd_sha256": "cff7ac85256fc10e5715c1d24c164e124ac7f7003b9ccbb0db48ce01e79987c4",
+  "reproducibility": "not comparable (champion, version or data changed) - new fingerprint recorded",
+  "test_rows_loaded": 0,
+  "gates": [
+    {
+      "gate": "Policy lock verified (v1.2.0)",
+      "pass": true,
+      "detail": "77ed8ed59a3d0ad3"
+    },
+    {
+      "gate": "Test split sealed (0 test rows loaded)",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "gate": "Features <= 30 incl. all constraint features",
+      "pass": true,
+      "detail": "30"
+    },
+    {
+      "gate": "Champion mean CV AUC >= 0.8",
+      "pass": true,
+      "detail": "0.8897 (min fold 0.8377)"
+    },
+    {
+      "gate": "Champion beats Altman by >= 0.03 (mean over folds)",
+      "pass": true,
+      "detail": "0.1063"
+    },
+    {
+      "gate": "Mean out-of-fold PD = long-run average (within 0.5%)",
+      "pass": true,
+      "detail": "0.927% vs 0.927%"
+    },
+    {
+      "gate": "Latest fold (2012-2014) defaults inside 95% interval",
+      "pass": true,
+      "detail": "86 vs 58.3-91.1"
+    },
+    {
+      "gate": "Decile inversions (out-of-fold) <= 1",
+      "pass": false,
+      "detail": "2"
+    },
+    {
+      "gate": "PSI train -> validation <= 0.25",
+      "pass": true,
+      "detail": "0.0076"
+    },
+    {
+      "gate": "Monotonicity violations = 0 (final model)",
+      "pass": true,
+      "detail": "0"
+    },
+    {
+      "gate": "PD floor respected (>= 0.05%)",
+      "pass": true,
+      "detail": "0.073%"
+    },
+    {
+      "gate": "Reproducible (same fingerprint as previous run)",
+      "pass": true,
+      "detail": "not comparable (champion, version or data changed) - new fingerprint recorded"
+    }
+  ],
+  "timing_s": [
+    {
+      "section": "1 policy and inputs",
+      "seconds": 0.022
+    },
+    {
+      "section": "2 development data",
+      "seconds": 1.0
+    },
+    {
+      "section": "3 feature selection",
+      "seconds": 1.407
+    },
+    {
+      "section": "4a logistic",
+      "seconds": 0.895
+    },
+    {
+      "section": "4b lightgbm + optuna",
+      "seconds": 23.304
+    },
+    {
+      "section": "4c-4e xgboost, catboost, ebm (wait for worker process)",
+      "seconds": 24.491
+    },
+    {
+      "section": "5 cross-validation",
+      "seconds": 13.613
+    },
+    {
+      "section": "6 calibration",
+      "seconds": 0.198
+    },
+    {
+      "section": "7 final refit",
+      "seconds": 0.451
+    },
+    {
+      "section": "8 monotonicity + drivers",
+      "seconds": 0.401
+    },
+    {
+      "section": "9 save",
+      "seconds": 0.06
+    },
+    {
+      "section": "10 gates",
+      "seconds": 0.006
+    },
+    {
+      "section": "11 reports",
+      "seconds": 0.917
+    }
+  ],
+  "total_seconds": 66.76,
+  "outputs": [
+    "BP1_Corporate_PD_Scoring\\models\\champion.json",
+    "BP1_Corporate_PD_Scoring\\reports\\excel\\BP1_02_Modelling.xlsx",
+    "BP1_Corporate_PD_Scoring\\reports\\word\\BP1_02_Model_Development_Report.docx",
+    "BP1_Corporate_PD_Scoring\\reports\\charts\\BP1_02_cv_auc_by_fold.png",
+    "BP1_Corporate_PD_Scoring\\reports\\charts\\BP1_02_calibration_deciles.png",
+    "BP1_Corporate_PD_Scoring\\reports\\charts\\BP1_02_global_drivers.png"
+  ]
+}

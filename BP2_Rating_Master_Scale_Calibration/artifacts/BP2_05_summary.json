@@ -1,0 +1,118 @@
+{
+  "notebook": "BP2_05_executive_report",
+  "generated_at_utc": "2026-12-27T13:13:24+00:00",
+  "verdict": "BP2 COMPLETE - PACKAGED, ACCEPTED WITH CONDITIONS (4 open findings)",
+  "report_verdict": "BP2 COMPLETE - PACKAGED, ACCEPTED WITH CONDITIONS (4 open findings); 1 more raised later against this scale (F-BP6-007) - 5 open in total",
+  "scale_sha256": "79d35e4a2524802ccac02c7cec68803be4584251bc525a5f25986d3485aa12e8",
+  "outputs": {
+    "word": "BP2_Rating_Master_Scale_Calibration\\reports\\word\\BP2_Executive_Report.docx",
+    "excel": "BP2_Rating_Master_Scale_Calibration\\reports\\excel\\BP2_Executive_Report.xlsx",
+    "powerpoint": "BP2_Rating_Master_Scale_Calibration\\reports\\powerpoint\\BP2_Executive_Report.pptx",
+    "pdf": "BP2_Rating_Master_Scale_Calibration\\reports\\pdf\\BP2_Executive_Report.pdf",
+    "html": "BP2_Rating_Master_Scale_Calibration\\reports\\html\\BP2_Executive_Report.html",
+    "powerbi_pbix": "BP2_Rating_Master_Scale_Calibration\\reports\\powerbi\\BP2_Power_BI_Dashboard.pbix",
+    "powerbi_guide": "BP2_Rating_Master_Scale_Calibration\\reports\\powerbi\\BP2_PowerBI_build_guide.md"
+  },
+  "slides": 49,
+  "excel_sheets": 22,
+  "pdf_pages": 45,
+  "html_mb": 1.59,
+  "data_source": {
+    "repository": "https://github.com/sowide/bankruptcy_dataset",
+    "licence": "CC-BY-4.0",
+    "companies": 8971,
+    "company_years": 78682,
+    "years": [
+      1999,
+      2018
+    ]
+  },
+  "recommendations": [
+    {
+      "id": "R1",
+      "priority": "High",
+      "title": "Use the grades for approval authority and a watch list from G6",
+      "deadline": "Live within 6 months",
+      "owner": "Credit Policy with Credit Risk Management"
+    },
+    {
+      "id": "R2",
+      "priority": "High",
+      "title": "Recalibrate the grade PDs at the first annual review",
+      "deadline": "Within 12 months",
+      "owner": "Credit Risk Modelling; validated by Model Risk Management"
+    },
+    {
+      "id": "R3",
+      "priority": "Medium",
+      "title": "Split the crowded grade G2 into two sub-notches",
+      "deadline": "Within 12 months",
+      "owner": "Credit Risk Modelling"
+    },
+    {
+      "id": "R4",
+      "priority": "Medium",
+      "title": "Keep every grade PD inside its own band",
+      "deadline": "Within 12 months",
+      "owner": "Credit Risk Modelling"
+    },
+    {
+      "id": "R5",
+      "priority": "High",
+      "title": "Recalibrate on the institution's own portfolio before any lending use",
+      "deadline": "Before production use",
+      "owner": "Credit Risk Modelling; validated by Model Risk Management"
+    },
+    {
+      "id": "R6",
+      "priority": "Medium",
+      "title": "Adopt the risk-based pricing grid as the floor price by grade",
+      "deadline": "Within 6 months",
+      "owner": "Pricing / relationship management with Finance"
+    },
+    {
+      "id": "R7",
+      "priority": "Medium",
+      "title": "Monitor the scale every quarter",
+      "deadline": "Quarterly from go-live",
+      "owner": "Model Risk Management (model monitoring)"
+    },
+    {
+      "id": "R8",
+      "priority": "Medium",
+      "title": "Use regulatory grade PDs for capital only, best estimates everywhere else",
+      "deadline": "From go-live",
+      "owner": "Capital Management and Finance"
+    },
+    {
+      "id": "R9",
+      "priority": "Low",
+      "title": "Build and test the rating container in CI (continuous integration)",
+      "deadline": "Within 2 weeks",
+      "owner": "IT / MLOps (machine learning operations)"
+    }
+  ],
+  "timing_s": [
+    {
+      "section": "1 load results",
+      "seconds": 0.041
+    },
+    {
+      "section": "2 row data",
+      "seconds": 1.683
+    },
+    {
+      "section": "2b data source",
+      "seconds": 0.228
+    },
+    {
+      "section": "3 feed",
+      "seconds": 0.538
+    },
+    {
+      "section": "4 generate",
+      "seconds": 17.759
+    }
+  ],
+  "total_seconds": 21.91
+}

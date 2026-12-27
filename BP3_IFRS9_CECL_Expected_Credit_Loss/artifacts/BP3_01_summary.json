@@ -1,0 +1,176 @@
+{
+  "notebook": "BP3_01_business_understanding_policy",
+  "model_id": "CCR-BP3-ECL-001",
+  "verdict": "POLICY FROZEN - READY FOR ECL MODELLING",
+  "ready": true,
+  "generated_at_utc": "2026-12-20T10:49:58+00:00",
+  "data_version": "dv_e8e2f1a8a5bf",
+  "criteria_sha256": "b4c779f677e21a5d40d23ca0e363fab507a51441c5d76743b6a3fdec73b2be11",
+  "policy_version": "1.1.0",
+  "freeze_note": "already frozen - criteria unchanged",
+  "lock": {
+    "bp1_model_fingerprint": "cff7ac85256fc10e5715c1d24c164e124ac7f7003b9ccbb0db48ce01e79987c4",
+    "bp1_policy_sha256": "77ed8ed59a3d0ad3f6ece90a3b5927625272d9a0b9292b3251ad014d58f89c5a",
+    "bp2_policy_sha256": "55a334b061cc4173be6e0714171e11efbb06799270f16ebd7a0abb381f8d91bc",
+    "bp2_scale_sha256": "79d35e4a2524802ccac02c7cec68803be4584251bc525a5f25986d3485aa12e8",
+    "data_version": "dv_e8e2f1a8a5bf",
+    "locked_utc": "2026-12-20T10:49:55+00:00"
+  },
+  "lock_checks": {
+    "BP1 champion validated (BP1_03) on the frozen BP1 policy": true,
+    "BP1 champion built on the current Gold data version": true,
+    "BP2 policy locked to this BP1 champion": true,
+    "BP2 master scale = BP2_02 = BP2_03 = BP2_04": true,
+    "BP2 packaged (BP2_04 complete)": true,
+    "BP2 development and test grade files present": true
+  },
+  "backstop_grade": 6,
+  "lcr_max_grade": 3,
+  "baseline": {
+    "by_horizon": [
+      {
+        "horizon": 1,
+        "rows": 33185,
+        "defaults": 337,
+        "expected": 307.4590249999997,
+        "cum_dr_pct": 1.016,
+        "obs_over_exp": 1.096
+      },
+      {
+        "horizon": 2,
+        "rows": 33185,
+        "defaults": 649,
+        "expected": 598.0323158659453,
+        "cum_dr_pct": 1.956,
+        "obs_over_exp": 1.085
+      },
+      {
+        "horizon": 3,
+        "rows": 33185,
+        "defaults": 923,
+        "expected": 873.3374922274401,
+        "cum_dr_pct": 2.781,
+        "obs_over_exp": 1.057
+      }
+    ],
+    "migration": {
+      "pairs": 27290,
+      "same_grade_pct": 44.5,
+      "within_1_grade_pct": 81.1,
+      "to_default_pct": 1.23
+    }
+  },
+  "cycle": {
+    "rho": 0.19550823648202997,
+    "overdispersion": 4.953624644124892,
+    "scenario_z": {
+      "upside": -0.32110564150940796,
+      "baseline": -0.5425708429118207,
+      "downside": -0.7239763470416534,
+      "severe": -0.9286313045722582
+    },
+    "years": 13
+  },
+  "test_window_rows": {
+    "1": 9504,
+    "2": 6504,
+    "3": 3336
+  },
+  "gates": [
+    {
+      "gate": "BP1 model and BP2 scale locked (fingerprints)",
+      "pass": true,
+      "detail": "6/6"
+    },
+    {
+      "gate": "Development 3-year defaults >= 200",
+      "pass": true,
+      "detail": "923"
+    },
+    {
+      "gate": "Credit-cycle history >= 10 years",
+      "pass": true,
+      "detail": "13"
+    },
+    {
+      "gate": "Test rows with a closed 2-year window >= 5,000",
+      "pass": true,
+      "detail": "6,504"
+    },
+    {
+      "gate": "Test rows with a closed 3-year window >= 2,500",
+      "pass": true,
+      "detail": "3,336"
+    },
+    {
+      "gate": "Every grade has development rows",
+      "pass": true,
+      "detail": "10"
+    },
+    {
+      "gate": "Scenario factors ordered severe <= downside <= baseline <= upside",
+      "pass": true,
+      "detail": "-0.32, -0.54, -0.72, -0.93"
+    },
+    {
+      "gate": "Scenario weights sum to 1",
+      "pass": true,
+      "detail": "1.0"
+    },
+    {
+      "gate": "Success criteria frozen with SHA-256",
+      "pass": true,
+      "detail": "b4c779f677e21a5d"
+    }
+  ],
+  "timing_s": [
+    {
+      "section": "1 inputs",
+      "seconds": 0.906
+    },
+    {
+      "section": "2 charter",
+      "seconds": 0.001
+    },
+    {
+      "section": "3 inherited",
+      "seconds": 0.008
+    },
+    {
+      "section": "4 baseline",
+      "seconds": 1.506
+    },
+    {
+      "section": "5 candidates",
+      "seconds": 0.003
+    },
+    {
+      "section": "6 policy freeze",
+      "seconds": 0.005
+    },
+    {
+      "section": "7 regulatory map",
+      "seconds": 0.012
+    },
+    {
+      "section": "8 leakage register",
+      "seconds": 0.002
+    },
+    {
+      "section": "9 gates",
+      "seconds": 0.004
+    },
+    {
+      "section": "10 reports",
+      "seconds": 1.421
+    }
+  ],
+  "outputs": [
+    "BP3_IFRS9_CECL_Expected_Credit_Loss\\config\\bp3_policy.json",
+    "governance\\model_inventory.json",
+    "BP3_IFRS9_CECL_Expected_Credit_Loss\\reports\\excel\\BP3_01_Business_Understanding_Policy.xlsx",
+    "BP3_IFRS9_CECL_Expected_Credit_Loss\\reports\\word\\BP3_01_Model_Development_Plan.docx",
+    "BP3_IFRS9_CECL_Expected_Credit_Loss\\reports\\charts\\BP3_01_cumulative_default_by_grade.png",
+    "BP3_IFRS9_CECL_Expected_Credit_Loss\\reports\\charts\\BP3_01_credit_cycle.png"
+  ]
+}

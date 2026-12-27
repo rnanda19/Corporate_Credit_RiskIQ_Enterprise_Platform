@@ -1,0 +1,23 @@
+sector,loans,disbursed,charged_off,approved_usd_b,charged_off_pct_of_disbursed
+Retail trade,280036,242962,39185,86.04,16.13
+Accommodation and food,208756,178941,23560,96.63,13.17
+Unknown,203423,176488,22512,43.3,12.76
+Construction,183486,158920,20307,40.99,12.78
+Other services,178235,152844,19844,49.63,12.98
+Professional services,169550,146797,16422,41.66,11.19
+Health care,156335,133535,9345,60.32,7.0
+Manufacturing,142140,123551,14633,56.52,11.84
+Wholesale trade,98444,85591,12680,35.82,14.81
+Administrative services,86534,75410,9614,17.93,12.75
+Transportation,76772,66658,9093,15.94,13.64
+Arts and recreation,48265,40915,5078,18.13,12.41
+Real estate,37833,32636,4774,14.58,14.63
+Finance and insurance,27519,24156,2977,8.4,12.32
+Information,23409,20553,3307,5.64,16.09
+Agriculture,22159,19807,1432,10.59,7.23
+Education,21558,18585,2145,6.23,11.54
+Mining,4238,3668,285,1.92,7.77
+Utilities,1815,1538,150,0.59,9.75
+Management of companies,901,782,37,0.57,4.73
+Public administration,487,408,51,0.1,12.5
+All loans,1971895,1704745,217431,611.53,12.75

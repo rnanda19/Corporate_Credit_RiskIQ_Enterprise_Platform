@@ -1,0 +1,79 @@
+{
+  "notebook": "00_environment_setup_platform_check",
+  "generated_at_utc": "2026-12-11T07:31:19+00:00",
+  "platform_ready": true,
+  "hardware": {
+    "os": "Windows 11",
+    "python": "3.13.14",
+    "cpu_logical": 16,
+    "cpu_physical": 8,
+    "thread_cap": 14,
+    "ram_total_gb": 33.6,
+    "ram_available_gb": 17.1,
+    "ram_used_pct": 49.1,
+    "disk_free_gb": 495.0,
+    "hottest_sensor_c": null,
+    "sensors_readable": 0
+  },
+  "benchmark_s": {
+    "numpy_matmul_1500x1500_s": 0.0677115999860689,
+    "parquet_read_gold_s": 0.06490060000214726,
+    "pandas_groupby_gold_s": 0.002625699999043718,
+    "lightgbm_fit_20k_rows_100_trees_s": 0.1410191000031773
+  },
+  "packages_missing_critical": [],
+  "packages_missing_optional": [
+    "scikit-survival",
+    "transformers",
+    "torch"
+  ],
+  "packages_metadata_unreadable": [],
+  "folders_created": [],
+  "missing_files": [],
+  "raw_files_checked": 13,
+  "raw_files_matching": 13,
+  "gold_rows": 78682,
+  "data_version": "dv_e8e2f1a8a5bf",
+  "gates": [
+    {
+      "gate": "Required files present",
+      "pass": true,
+      "detail": "13/13"
+    },
+    {
+      "gate": "Critical packages installed",
+      "pass": true,
+      "detail": "all"
+    },
+    {
+      "gate": "WARP runtime active",
+      "pass": true,
+      "detail": "nb_runtime.start() called; temperature monitor launched"
+    },
+    {
+      "gate": "RAM headroom below 92% cap",
+      "pass": true,
+      "detail": "49.1% used"
+    },
+    {
+      "gate": "Raw files match fingerprints",
+      "pass": true,
+      "detail": "13/13"
+    },
+    {
+      "gate": "Gold rows match Notebook 01",
+      "pass": true,
+      "detail": "78682 vs 78682"
+    },
+    {
+      "gate": "Gold data version matches Notebook 01",
+      "pass": true,
+      "detail": "dv_e8e2f1a8a5bf"
+    },
+    {
+      "gate": "Notebook 01 GOLD CERTIFIED",
+      "pass": true,
+      "detail": "yes"
+    }
+  ]
+}

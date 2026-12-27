@@ -1,0 +1,9 @@
+indicator,value,note
+"IFRS 9 ECL, average reporting date",$441.9M,1.39% of $31.68B (probability-weighted; LGD 55.8%)
+"CECL ECL, average reporting date",$515.4M,1.63%; 1.17x IFRS 9 (lifetime on every exposure)
+Back-tests inside 95% interval,3 of 3,1-year 82 vs 86.4 (46.9-125.9); 2-year 108 vs 120.0 (74.5-165.4); 3-year 79 vs 95.2 (55.8-134.5)
+Stage-2 share,30.5%,frozen cap 25%
+Next-year defaults caught in stage 2,91.5%,floor 60%
+Stage-2 vs stage-1 default rate,24.5x,2.59% vs 0.106%; floor 3x
+Severe scenario at 100%,+27.3%,change in IFRS 9 ECL vs frozen weights 15/50/25/10
+Frozen criteria met,13 of 14,open findings: F-BP3-100

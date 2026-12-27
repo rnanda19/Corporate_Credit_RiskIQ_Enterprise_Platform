@@ -1,0 +1,2 @@
+latency_ms_p50,latency_ms_p95,latency_ms_p99,batch_ms_per_obligor,parity_risk_weight,parity_expected_loss_per_usd,parity_severe_pd,parity_max,invalid_inputs_rejected_422,obligors_calculated,health,own_pd_firb_risk_weight,scenarios_endpoint
+6.5940499771386385,8.186459820717573,11.220011976547537,0.3207452756529893,1.554312234475219e-14,4.3655745685100557e-17,1.700029006457271e-16,1.554312234475219e-14,True,9504,ok,1.0209264778511107,6

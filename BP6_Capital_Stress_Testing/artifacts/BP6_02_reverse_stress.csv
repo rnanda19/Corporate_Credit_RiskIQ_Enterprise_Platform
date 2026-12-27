@@ -1,0 +1,10 @@
+measure,value
+"Factor z* at which CET1 = 7.0% (frozen definition, full migration)",-1.458
+Annual probability Phi(z*) (frozen definition),7.24% (about 1 year in 14)
+"Annual probability against the BP3 factor history (mean -0.507, sd 0.285) - disclosure","0.04% (about 1 year in 2,317)"
+Book mean PD at z* vs through-the-cycle,2.49% vs 0.91% (2.74x)
+Expected loss at z* / RWA at z*,$473.5M / $41.39B
+Position vs scenarios,between severe (z -0.929) and the SBA replay (z -1.912)
+z* without rating migration of RWA (sensitivity),-2.826 (Phi 0.24%)
+Starting CET1 ratio needed to stay at 7.0% in the SBA replay,15.2% of baseline RWA (assumed 12%)
+Starting CET1 ratio needed to stay at 7.0% in the Basel 99.9% year,24.6% of baseline RWA

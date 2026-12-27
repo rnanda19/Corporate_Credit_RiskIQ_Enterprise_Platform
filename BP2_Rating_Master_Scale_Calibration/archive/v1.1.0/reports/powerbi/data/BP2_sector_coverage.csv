@@ -1,0 +1,14 @@
+sector (SIC division),companies,company_years,share_of_company_years_pct,defaulted_companies
+Manufacturing,4100,38384,48.78,270
+Services,2205,17148,21.79,83
+Transport & utilities,784,7203,9.15,67
+Retail,613,5695,7.24,70
+Mining,510,4181,5.31,83
+Wholesale,349,2939,3.74,17
+Finance & real estate,289,2060,2.62,14
+Construction,70,721,0.92,2
+Agriculture,47,338,0.43,2
+Public administration,4,13,0.02,1
+  of which: banks and savings institutions (SIC 60),8,56,0.07,0
+  of which: non-bank lenders (SIC 61),34,233,0.3,1
+All companies,8971,78682,100.0,609

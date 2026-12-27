@@ -1,0 +1,20 @@
+{
+  "rules_version": "1.0.0",
+  "dimensions_reference": "BCBS 239 (Basel Committee on Banking Supervision, Principles for effective risk data aggregation and risk reporting): accuracy, completeness, integrity, timeliness, validity",
+  "rules": [
+    {"id": "DQ01", "dimension": "integrity",    "severity": "critical", "type": "unique",   "fields": ["obligor_id", "fiscal_year"], "description": "One row per obligor-year"},
+    {"id": "DQ02", "dimension": "completeness", "severity": "critical", "type": "not_null", "fields": ["obligor_id", "fiscal_year", "total_assets", "total_liabilities", "net_sales", "net_income"]},
+    {"id": "DQ03", "dimension": "accuracy",     "severity": "critical", "type": "identity", "lhs": "ebitda", "rhs": [["+", "ebit"], ["+", "depreciation_and_amortization"]], "description": "EBITDA = EBIT + D&A"},
+    {"id": "DQ04", "dimension": "accuracy",     "severity": "critical", "type": "identity", "lhs": "gross_profit", "rhs": [["+", "net_sales"], ["-", "cost_of_goods_sold"]], "description": "Gross profit = net sales - COGS"},
+    {"id": "DQ05", "dimension": "accuracy",     "severity": "critical", "type": "bound", "greater": "total_assets", "lesser": "current_assets"},
+    {"id": "DQ06", "dimension": "accuracy",     "severity": "critical", "type": "bound", "greater": "total_liabilities", "lesser": "total_current_liabilities"},
+    {"id": "DQ07", "dimension": "accuracy",     "severity": "critical", "type": "bound", "greater": "current_assets", "lesser": "inventory"},
+    {"id": "DQ08", "dimension": "accuracy",     "severity": "critical", "type": "bound", "greater": "current_assets", "lesser": "total_receivables"},
+    {"id": "DQ09", "dimension": "validity",     "severity": "warning",  "type": "range", "field": "total_assets", "min": 0},
+    {"id": "DQ10", "dimension": "validity",     "severity": "warning",  "type": "range", "field": "total_long_term_debt", "min": 0},
+    {"id": "DQ11", "dimension": "validity",     "severity": "warning",  "type": "range", "field": "inventory", "min": 0},
+    {"id": "DQ12", "dimension": "validity",     "severity": "warning",  "type": "range", "field": "market_value_equity", "min": 0},
+    {"id": "DQ13", "dimension": "accuracy",     "severity": "warning",  "type": "bound", "greater": "total_liabilities", "lesser": "total_long_term_debt"},
+    {"id": "DQ14", "dimension": "timeliness",   "severity": "critical", "type": "timeliness", "description": "statement_available_date after fiscal_year_end"}
+  ]
+}

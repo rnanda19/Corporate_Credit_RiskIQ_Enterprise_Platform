@@ -1,0 +1,14 @@
+source,item,development_40pct_usd_m,central_usd_m,central_downturn_usd_m,whole_book_usd_m,whole_book_downturn_usd_m,change_central_usd_m
+BP3,Average IFRS 9 provision (2015-2017),316.9,441.9,475.9,565.5,600.8,125.0
+BP3,Average CECL provision (2015-2017),369.6,515.4,555.0,659.6,700.7,145.8
+BP3,"Probability-weighted IFRS 9 provision, 3 years",950.6,1325.8,1427.6,1696.6,1802.4,375.1
+BP3,"Severe-scenario IFRS 9 provision, 3 years",1210.4,1688.0,1817.7,2160.2,2294.8,477.6
+BP4,Loss in missed defaults - Next-year defaults - watch list,80.0,111.6,120.1,142.8,151.7,31.6
+BP4,Loss in missed defaults - Next-year defaults - alerts,72.0,100.4,108.1,128.5,136.5,28.4
+BP4,Loss in missed defaults - Next-year defaults - both lists,52.0,72.5,78.1,92.8,98.6,20.5
+BP4,Loss in missed defaults - Second-year defaults - watch list,76.0,106.0,114.1,135.6,144.1,30.0
+BP4,Loss in missed defaults - Second-year defaults - alerts,64.0,89.3,96.1,114.2,121.3,25.3
+BP4,Loss in missed defaults - Second-year defaults - both lists,48.0,66.9,72.1,85.7,91.0,18.9
+BP4,"Saving from extra defaults caught, 10% loss reduction",5.6,7.8,8.4,10.0,10.6,2.2
+BP4,"Saving from extra defaults caught, 20% loss reduction",11.2,15.6,16.8,20.0,21.2,4.4
+BP4,"Saving from extra defaults caught, 30% loss reduction",16.8,23.4,25.2,30.0,31.9,6.6

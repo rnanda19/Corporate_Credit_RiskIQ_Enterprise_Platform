@@ -1,0 +1,304 @@
+{
+  "notebook": "BP1_03_validation_deployment",
+  "verdict": "VALIDATED - ALL FROZEN CRITERIA MET ON THE TEST SPLIT",
+  "validated": true,
+  "generated_at_utc": "2026-12-11T13:19:40+00:00",
+  "policy_sha256": "77ed8ed59a3d0ad3f6ece90a3b5927625272d9a0b9292b3251ad014d58f89c5a",
+  "data_version": "dv_e8e2f1a8a5bf",
+  "champion": "LightGBM (monotone)",
+  "model_fingerprint": "cff7ac85256fc10e5715c1d24c164e124ac7f7003b9ccbb0db48ce01e79987c4",
+  "test_pd_sha256": "c237668899bdcab9f9ca95eddf7dfb02b8386be291a4289593bb35788d1cf47a",
+  "reproducibility": "first validation of this model - fingerprint recorded",
+  "test_reused": false,
+  "test": {
+    "rows": 9504,
+    "defaults": 82,
+    "auc": 0.9228181578143525,
+    "auc_ci95": [
+      0.8919618678880269,
+      0.9477181193112394
+    ],
+    "altman_auc": 0.7944121438667157,
+    "uplift": {
+      "diff": 0.12840601394763684,
+      "ci_low": 0.09060337792897927,
+      "ci_high": 0.16570290972361237,
+      "p_le_0": 0.0,
+      "reps": 1000
+    },
+    "expected_defaults": 83.81094304865836,
+    "interval95": [
+      66.66390233839984,
+      100.95798375891688
+    ],
+    "decile_inversions": 1,
+    "psi": 0.01228135667588915,
+    "mean_pd_best_estimate": 0.008818491482392504,
+    "mean_pd_regulatory": 0.009956909235140055
+  },
+  "criteria": [
+    {
+      "area": "Discrimination",
+      "criterion": "Test AUC >= 0.8",
+      "pass": true,
+      "result": "0.9228"
+    },
+    {
+      "area": "Discrimination",
+      "criterion": "Beats Altman by >= 0.03",
+      "pass": true,
+      "result": "+0.1284"
+    },
+    {
+      "area": "Discrimination",
+      "criterion": "Uplift 95% interval lower bound > 0 (paired bootstrap)",
+      "pass": true,
+      "result": "+0.0906"
+    },
+    {
+      "area": "Calibration",
+      "criterion": "Observed test defaults inside 95% interval of predicted",
+      "pass": true,
+      "result": "82 vs 66.7-101.0"
+    },
+    {
+      "area": "Calibration",
+      "criterion": "PD floor respected (>= 0.05%)",
+      "pass": true,
+      "result": "0.132%"
+    },
+    {
+      "area": "Rank ordering",
+      "criterion": "Test decile inversions <= 1",
+      "pass": true,
+      "result": "1"
+    },
+    {
+      "area": "Stability",
+      "criterion": "PSI train -> test <= 0.25",
+      "pass": true,
+      "result": "0.0123"
+    },
+    {
+      "area": "Segments",
+      "criterion": "AUC >= 0.7 in every assessable segment",
+      "pass": true,
+      "result": "4/4 assessable segments pass"
+    },
+    {
+      "area": "Explainability",
+      "criterion": "Features <= 30",
+      "pass": true,
+      "result": "30"
+    },
+    {
+      "area": "Explainability",
+      "criterion": "Reason codes for every score (up to 4 risk-increasing drivers)",
+      "pass": true,
+      "result": "100.0% rows with >= 1 code; mean 3.95"
+    },
+    {
+      "area": "Explainability",
+      "criterion": "Monotone constraints hold on test (perturbation)",
+      "pass": true,
+      "result": "0"
+    },
+    {
+      "area": "Operations",
+      "criterion": "Scoring latency p95 <= 50 ms",
+      "pass": true,
+      "result": "12.94 ms"
+    },
+    {
+      "area": "Operations",
+      "criterion": "Service PD = notebook PD (parity)",
+      "pass": true,
+      "result": "0.0e+00"
+    },
+    {
+      "area": "Operations",
+      "criterion": "Reproducible on re-run",
+      "pass": true,
+      "result": "first validation of this model - fingerprint recorded"
+    }
+  ],
+  "failed_criteria": [],
+  "segments": [
+    {
+      "segment_type": "SIC division",
+      "segment": "A",
+      "rows": 56,
+      "defaults": 0,
+      "auc": NaN,
+      "assessable": false,
+      "pass": null
+    },
+    {
+      "segment_type": "SIC division",
+      "segment": "B",
+      "rows": 516,
+      "defaults": 25,
+      "auc": 0.8903,
+      "assessable": true,
+      "pass": true
+    },
+    {
+      "segment_type": "SIC division",
+      "segment": "C",
+      "rows": 92,
+      "defaults": 0,
+      "auc": NaN,
+      "assessable": false,
+      "pass": null
+    },
+    {
+      "segment_type": "SIC division",
+      "segment": "D",
+      "rows": 4798,
+      "defaults": 28,
+      "auc": 0.9242,
+      "assessable": true,
+      "pass": true
+    },
+    {
+      "segment_type": "SIC division",
+      "segment": "E",
+      "rows": 792,
+      "defaults": 10,
+      "auc": 0.9514,
+      "assessable": false,
+      "pass": null
+    },
+    {
+      "segment_type": "SIC division",
+      "segment": "F",
+      "rows": 345,
+      "defaults": 5,
+      "auc": 0.8394,
+      "assessable": false,
+      "pass": null
+    },
+    {
+      "segment_type": "SIC division",
+      "segment": "G",
+      "rows": 700,
+      "defaults": 8,
+      "auc": 0.97,
+      "assessable": false,
+      "pass": null
+    },
+    {
+      "segment_type": "SIC division",
+      "segment": "H",
+      "rows": 227,
+      "defaults": 0,
+      "auc": NaN,
+      "assessable": false,
+      "pass": null
+    },
+    {
+      "segment_type": "SIC division",
+      "segment": "I",
+      "rows": 1978,
+      "defaults": 6,
+      "auc": 0.8361,
+      "assessable": false,
+      "pass": null
+    },
+    {
+      "segment_type": "Size band",
+      "segment": "Q1",
+      "rows": 1880,
+      "defaults": 17,
+      "auc": 0.7682,
+      "assessable": false,
+      "pass": null
+    },
+    {
+      "segment_type": "Size band",
+      "segment": "Q2",
+      "rows": 1523,
+      "defaults": 7,
+      "auc": 0.8778,
+      "assessable": false,
+      "pass": null
+    },
+    {
+      "segment_type": "Size band",
+      "segment": "Q3",
+      "rows": 1380,
+      "defaults": 14,
+      "auc": 0.938,
+      "assessable": false,
+      "pass": null
+    },
+    {
+      "segment_type": "Size band",
+      "segment": "Q4",
+      "rows": 1774,
+      "defaults": 20,
+      "auc": 0.929,
+      "assessable": true,
+      "pass": true
+    },
+    {
+      "segment_type": "Size band",
+      "segment": "Q5",
+      "rows": 2947,
+      "defaults": 24,
+      "auc": 0.9825,
+      "assessable": true,
+      "pass": true
+    }
+  ],
+  "sensitivity_years_in_panel": {
+    "auc_with": 0.9228181578143525,
+    "auc_without": 0.9137345910712344,
+    "delta": 0.009083566743118054,
+    "share_of_contribution_pct": 7.001696669153749
+  },
+  "service": {
+    "latency_ms_p50": 10.53279999177903,
+    "latency_ms_p95": 12.936654976510907,
+    "batch_ms_per_obligor": 0.1269758999987971,
+    "parity_max_abs_diff": 0.0
+  },
+  "open_findings": [
+    "F-BP1-002"
+  ],
+  "timing_s": [
+    {
+      "section": "1 entry checks",
+      "seconds": 2.277
+    },
+    {
+      "section": "2 open test split",
+      "seconds": 0.255
+    },
+    {
+      "section": "3 score",
+      "seconds": 0.186
+    },
+    {
+      "section": "4 criteria",
+      "seconds": 1.699
+    },
+    {
+      "section": "5 service self-test",
+      "seconds": 12.123
+    },
+    {
+      "section": "6 verdict",
+      "seconds": 0.009
+    },
+    {
+      "section": "7 additional evidence",
+      "seconds": 0.463
+    },
+    {
+      "section": "8 reports",
+      "seconds": 2.14
+    }
+  ],
+  "total_seconds": 19.15
+}

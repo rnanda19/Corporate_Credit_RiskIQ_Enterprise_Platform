@@ -1,0 +1,39 @@
+driver,level,charge_offs,predicted_pct,realised_pct
+processing_method,7A GENERAL,1745,62.07,56.12
+processing_method,CERTIFIED LENDERS PROGRAM,82,59.98,53.47
+processing_method,COMMUNITY ADVANTAGE INITIATIVE,106,64.47,63.96
+processing_method,COMMUNITY EXPRESS,1031,76.87,75.73
+processing_method,GULF OPPORTUNITY PILOT LOAN PROGRAM,155,68.77,70.42
+processing_method,INTERNATIONAL TRADE LOANS,34,58.09,59.33
+processing_method,OTHER,134,71.7,68.05
+processing_method,PATRIOT EXPRESS LOANS,733,76.04,72.38
+processing_method,PREFERRED LENDERS PROGRAM,3113,61.89,58.58
+processing_method,RURAL LOAN INITIATIVE,235,62.71,59.46
+processing_method,SBA EXPRESS PROGRAM,5992,77.55,74.87
+processing_method,SMALL LOAN ADVANTAGE INITIATIVE,889,65.98,62.95
+processing_method,WORKING CAPITAL CAPLINE,59,67.93,73.27
+revolver,0,10405,65.61,62.15
+revolver,1,3903,84.41,82.2
+collateral,N,5200,75.44,75.07
+collateral,Y,9108,68.05,63.37
+guarantee_band,50-75%,3364,62.21,56.42
+guarantee_band,75-85%,2482,71.13,68.71
+guarantee_band,<=50%,6056,77.45,74.79
+guarantee_band,>85%,2406,65.36,64.11
+sector,Accommodation and food,2104,68.24,64.53
+sector,Administrative services,602,72.61,69.95
+sector,Agriculture,199,63.32,62.95
+sector,Arts and recreation,416,69.91,65.87
+sector,Construction,1479,73.29,70.53
+sector,Education,174,71.67,66.28
+sector,Finance and insurance,118,75.26,72.21
+sector,Health care,983,69.72,66.66
+sector,Information,178,74.84,72.64
+sector,Manufacturing,1183,68.48,64.19
+sector,Mining,53,62.51,60.99
+sector,Other services,1170,71.16,69.15
+sector,Professional services,1260,75.33,71.97
+sector,Real estate,189,67.47,59.0
+sector,Retail trade,2574,70.2,67.88
+sector,Transportation,619,70.73,65.59
+sector,Wholesale trade,986,71.22,69.2

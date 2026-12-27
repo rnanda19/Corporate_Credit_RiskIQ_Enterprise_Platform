@@ -1,0 +1,67 @@
+[
+  {
+    "file": "raw_datasets\\american_bankruptcy_dataset.csv",
+    "bytes": 12395824,
+    "sha256": "d64ed85ae786d75113455ae238feb24015d19716c10ec1de3a90a52eddc7b04a"
+  },
+  {
+    "file": "raw_datasets\\dataset_paper\\financial_test.csv",
+    "bytes": 1289955,
+    "sha256": "ec1791d2ce7e0c925149d0eb2f706d8f6a9514f6cfb8ac3e2ff9a95dd8799e6d"
+  },
+  {
+    "file": "raw_datasets\\dataset_paper\\financial_train.csv",
+    "bytes": 1426712,
+    "sha256": "a4a952bee192b24afda0749d45873d02b86456836773b7e6d4cf3e6408a1fd78"
+  },
+  {
+    "file": "raw_datasets\\dataset_paper\\financial_validation.csv",
+    "bytes": 106499,
+    "sha256": "96ea45de1923c677c608e203332231dda9501f27ed8def473f1f4a76350856b9"
+  },
+  {
+    "file": "raw_datasets\\dataset_paper\\test_documents\\item_1.csv",
+    "bytes": 7625291,
+    "sha256": "52def89c54e3e71209f8a4b879c53591b189b35905bb20df397aaa4b9ee5fe12"
+  },
+  {
+    "file": "raw_datasets\\dataset_paper\\test_documents\\item_5.csv",
+    "bytes": 18406,
+    "sha256": "000a1fa81b70e2e6e70dc5eae11e82052e2c93b2e9acb868ed473ef900be75b3"
+  },
+  {
+    "file": "raw_datasets\\dataset_paper\\test_documents\\item_7.csv",
+    "bytes": 7508944,
+    "sha256": "3e410d08a3cd63561fcfa9c3b623d4f786442b70e4e47fbe255b37c667f78a5e"
+  },
+  {
+    "file": "raw_datasets\\dataset_paper\\train_documents\\item_1.csv",
+    "bytes": 7245962,
+    "sha256": "bf238cedff881a17ab444e92708b8234ebc333399b4092148dc0b19fd401d1d3"
+  },
+  {
+    "file": "raw_datasets\\dataset_paper\\train_documents\\item_5.csv",
+    "bytes": 71721,
+    "sha256": "4818dd3b14783f6257e30c30581b975e13cb78a0aceb2fa3cdbd1bf30710cef4"
+  },
+  {
+    "file": "raw_datasets\\dataset_paper\\train_documents\\item_7.csv",
+    "bytes": 12525093,
+    "sha256": "b9dfe9089f2f97035d9d7427fb7db4686ba17c1204331e6837214e273a5832c4"
+  },
+  {
+    "file": "raw_datasets\\dataset_paper\\validation_documents\\item_1.csv",
+    "bytes": 669263,
+    "sha256": "f475557942030b721151e246a34cbc9e881cc6225f35ebd2becaf73920122a27"
+  },
+  {
+    "file": "raw_datasets\\dataset_paper\\validation_documents\\item_5.csv",
+    "bytes": 2507,
+    "sha256": "d837b0a6de36971690865546ccdebca68dc2dce06ec85041efcd5b4250b232cc"
+  },
+  {
+    "file": "raw_datasets\\dataset_paper\\validation_documents\\item_7.csv",
+    "bytes": 753173,
+    "sha256": "3233c8a1b6f8ba8621ae44a24f82d5ec22c52e03cc706e981ca970efe0b31df2"
+  }
+]

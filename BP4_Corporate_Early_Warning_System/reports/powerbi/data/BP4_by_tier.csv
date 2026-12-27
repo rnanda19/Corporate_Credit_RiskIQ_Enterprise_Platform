@@ -1,0 +1,5 @@
+tier,company_years,defaults,share_pct,default_rate_pct,share_of_defaults_pct
+Red,261,32,2.75,12.261,39.0
+Amber,414,16,4.36,3.865,19.5
+Watch,594,16,6.25,2.694,19.5
+No alert,8235,18,86.65,0.219,22.0

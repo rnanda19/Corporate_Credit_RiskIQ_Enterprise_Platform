@@ -1,0 +1,70 @@
+{
+  "pipeline_name": "Corporate Credit RiskIQ - Gold Data Pipeline",
+  "pipeline_version": "1.1.0",
+  "random_seed": 42,
+  "reporting_currency": "USD",
+  "reporting_unit": "millions",
+  "point_in_time": {
+    "default_fiscal_year_end_month_day": "12-31",
+    "statement_availability_lag_days": 90,
+    "note": "10-K deadlines are 60/75/90 days after fiscal year-end by filer size; 90 is the conservative default. Set per source if the true filing date is known."
+  },
+  "default_definition": {
+    "regulatory_reference": "Basel framework definition of default (CRE36.69-36.71) / EU CRR Article 178: 90+ days past due OR unlikeliness to pay; bankruptcy filing is an unlikeliness-to-pay trigger",
+    "event_types_counted_as_default": [
+      "bankruptcy_chapter_7",
+      "bankruptcy_chapter_11",
+      "bankruptcy_unspecified",
+      "dpd_90_plus",
+      "unlikeliness_to_pay",
+      "distressed_restructuring"
+    ],
+    "horizons_years": [
+      1,
+      2,
+      3
+    ]
+  },
+  "splits": {
+    "method": "temporal",
+    "train_last_year": 2011,
+    "validation_last_year": 2014,
+    "data_end_year": 2018
+  },
+  "repairs": {
+    "identity_repair": true,
+    "neighbour_repair": true,
+    "neighbour_ratio_low": 300.0,
+    "neighbour_ratio_high": 3000.0,
+    "neighbour_min_abs": 0.5,
+    "identity_choice_margin_log10": 0.5,
+    "allow_divide": false,
+    "sign_crossing_fields": [
+      "ebit",
+      "ebitda",
+      "net_income",
+      "retained_earnings",
+      "gross_profit"
+    ],
+    "notes": "Applied chronologically (oldest year first) so production intake of a new year uses exactly the information the build used. Only scale-ambiguous cells move, only by x1000, only when every available neighbouring year sits ~1000x away (one neighbour suffices only for fields that cannot cross zero), and never if the move breaks an accounting rule that currently holds."
+  },
+  "tolerance": {
+    "relative": 0.001,
+    "absolute": 0.002
+  },
+  "gates": {
+    "critical_rule_pass_min": 0.995,
+    "referee_variable_agreement_min": 0.97,
+    "referee_min_matched_entities": 1000,
+    "label_agreement_min": 1.0,
+    "intake_rows_identical_min": 0.999
+  },
+  "drift_baseline": {
+    "split": "train",
+    "bins": 10,
+    "exclude": [
+      "years_in_panel"
+    ],
+    "note": "years_in_panel grows by construction over time, so it is excluded from drift monitoring."
+  }
+}

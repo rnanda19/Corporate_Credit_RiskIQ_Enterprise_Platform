@@ -1,0 +1,30 @@
+area,criterion,value
+structure,min_non_default_grades,7
+structure,defaulted_grades,1
+structure,min_populated_grades_dev,7
+structure,min_rows_per_populated_grade,20
+structure,max_grade_share,0.3
+structure,max_hhi,0.2
+structure,reference,"Basel CRE36 / EU CRR Article 170: at least 7 grades for non-defaulted and 1 for defaulted obligors; meaningful distribution without excessive concentration. Project limits: at least 7 grades each holding >= 20 development obligor-years (sparsely used tail grades allowed), max 30% in one grade, HHI <= 0.20"
+central_tendency,dev_mean_grade_pd_vs_lra_rel_tol,0.1
+central_tendency,note,grade PD averaged over the development grade mix within 10% of the BP1 long-run average
+calibration,grade_test_confidence,0.99
+calibration,tests,one-sided exact binomial and Jeffreys (ECB) - under-estimation
+calibration,max_grades_rejected,0
+calibration,portfolio_defaults_inside_95pct_interval,True
+calibration,slope_min,0.8
+calibration,slope_max,1.2
+calibration,slope_method,"logistic regression of the default flag on logit(grade PD), test split"
+calibration,hosmer_lemeshow_p_monitoring,0.01
+calibration,traffic_light,"{'green_p_at_least': 0.05, 'red_p_below': 0.01}"
+rank_ordering,max_adjacent_grade_inversions,1
+rank_ordering,min_rows_per_grade_for_check,30
+discrimination,max_auc_loss_vs_continuous_pd,0.02
+stability,grade_psi_dev_to_test_max,0.25
+stability,grade_psi_target,0.1
+stability,migration_within_1_grade_watch,0.6
+regulatory_pd,rule,"regulatory grade PD = best-estimate grade PD x (regulatory LRA / best-estimate LRA) from the BP1 policy, floored, capped at 99.9%; used for capital only"
+regulatory_pd,must_be_at_least_best_estimate,True
+operations,rating_latency_p95_ms_max,50
+operations,service_parity,True
+operations,reproduce_bp1_oof_auc_tolerance,0.002

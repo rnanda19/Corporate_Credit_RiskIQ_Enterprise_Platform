@@ -1,0 +1,101 @@
+# early-warning alerts service
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bp4-alerts
+  labels:
+    app.kubernetes.io/name: bp4-alerts
+    app.kubernetes.io/part-of: corporate-credit-riskiq
+spec:
+  replicas: 2
+  revisionHistoryLimit: 5
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: bp4-alerts
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: bp4-alerts
+        app.kubernetes.io/part-of: corporate-credit-riskiq
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8004"
+        prometheus.io/path: /metrics
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: bp4-alerts
+          image: ghcr.io/rnanda19/ccr-bp4-alerts:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - {name: http, containerPort: 8004}
+          env:
+            - name: CCR_API_KEY
+              valueFrom:
+                secretKeyRef: {name: ccr-api-key, key: CCR_API_KEY, optional: true}
+          resources:
+            requests: {cpu: 250m, memory: 384Mi}
+            limits: {cpu: "1", memory: 1Gi}
+          readinessProbe:
+            httpGet: {path: /health, port: http}
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: {path: /health, port: http}
+            initialDelaySeconds: 20
+            periodSeconds: 20
+          startupProbe:
+            httpGet: {path: /health, port: http}
+            failureThreshold: 30
+            periodSeconds: 2
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          volumeMounts:
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - {name: tmp, emptyDir: {}}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: bp4-alerts
+  labels:
+    app.kubernetes.io/name: bp4-alerts
+spec:
+  selector:
+    app.kubernetes.io/name: bp4-alerts
+  ports:
+    - {name: http, port: 8004, targetPort: http}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: bp4-alerts
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: bp4-alerts}
+  minReplicas: 2
+  maxReplicas: 10
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: {type: Utilization, averageUtilization: 65}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: bp4-alerts
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: bp4-alerts

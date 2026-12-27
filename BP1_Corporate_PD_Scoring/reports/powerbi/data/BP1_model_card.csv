@@ -1,0 +1,12 @@
+item,value
+Model,CCR-BP1-PD-001 - LightGBM (monotone)
+Purpose,1-year PD for US listed companies
+Data,"Lombardo et al. (2022) public US listed-company bankruptcy dataset (https://github.com/sowide/bankruptcy_dataset, CC-BY-4.0), Gold dv_e8e2f1a8a5bf; train 1999-2011, validation 2012-2014, test 2015-2017"
+Data limitations,"Not bank data: accounting figures of listed companies; default = Chapter 7/11 filing, not the Basel definition; vendor not disclosed; exposures illustrative - recalibrate on the institution's own book"
+Policy,v1.2.0 frozen before training (77ed8ed59a3d0ad3...)
+Features,30 (15 with enforced risk direction)
+Long-run average PD,0.927% best estimate; 1.045% with Margin of Conservatism
+Calibration,platt slope with period fixed effects plus central tendency intercept
+Validation,VALIDATED - ALL FROZEN CRITERIA MET ON THE TEST SPLIT
+Service,FastAPI; p95 12.9 ms
+Limits,listed companies only; replace years_in_panel in production

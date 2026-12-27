@@ -1,0 +1,46 @@
+recalibration,candidate,estimator,grades,max_share,hhi,grades_rejected_99,grades_outside_band,auc_loss,holdout_deviance,eligible,failed_checks,champion
+none,C1 Doubling 10-grade,empirical_jeffreys,10,0.3693,0.2532,0,4,0.0024,0.035482,False,"concentration, band coherence",True
+none,C1 Doubling 10-grade,model_mean,10,0.3693,0.2532,3,0,0.0024,0.03535,False,"concentration, grade tests",False
+none,C1 Doubling 10-grade,scale_midpoint,10,0.3693,0.2532,3,0,0.0024,0.035285,False,"concentration, grade tests",False
+none,C2 Tripling 7-grade,empirical_jeffreys,7,0.5779,0.3878,0,2,0.0182,0.035977,False,"concentration, band coherence",False
+none,C2 Tripling 7-grade,model_mean,7,0.5779,0.3878,2,0,0.0182,0.036011,False,"concentration, grade tests",False
+none,C2 Tripling 7-grade,scale_midpoint,7,0.5779,0.3878,2,0,0.0182,0.036016,False,"concentration, grade tests",False
+none,C3 Root-2 16-grade,empirical_jeffreys,16,0.3016,0.1566,0,11,0.001,0.035795,False,"concentration, band coherence",False
+none,C3 Root-2 16-grade,model_mean,16,0.3016,0.1566,3,0,0.001,0.035809,False,"concentration, grade tests",False
+none,C3 Root-2 16-grade,scale_midpoint,16,0.3016,0.1566,3,0,0.001,0.03585,False,"concentration, grade tests",False
+none,C4 Data-driven 10-grade,empirical_jeffreys,10,0.4128,0.2473,1,4,0.004,0.03578,False,"concentration, grade tests, band coherence",False
+none,C4 Data-driven 10-grade,model_mean,10,0.4128,0.2473,3,0,0.004,0.035915,False,"concentration, grade tests",False
+none,C4 Data-driven 10-grade,scale_midpoint,10,0.4128,0.2473,3,0,0.004,0.035924,False,"concentration, grade tests",False
+none,"C5 Doubling 12-grade, notched low end",empirical_jeffreys,12,0.3017,0.2124,0,4,0.0046,0.035505,False,"concentration, band coherence",False
+none,"C5 Doubling 12-grade, notched low end",model_mean,12,0.3017,0.2124,3,0,0.0046,0.035572,False,"concentration, grade tests",False
+none,"C5 Doubling 12-grade, notched low end",scale_midpoint,12,0.3017,0.2124,3,0,0.0046,0.035569,False,"concentration, grade tests",False
+logit_linear,C1 Doubling 10-grade,empirical_jeffreys,10,0.4216,0.2632,0,4,0.0059,0.035543,False,"concentration, band coherence",False
+logit_linear,C1 Doubling 10-grade,model_mean,10,0.4216,0.2632,3,0,0.0059,0.036041,False,"concentration, grade tests",False
+logit_linear,C1 Doubling 10-grade,scale_midpoint,10,0.4216,0.2632,3,0,0.0059,0.036022,False,"concentration, grade tests",False
+logit_linear,C2 Tripling 7-grade,empirical_jeffreys,7,0.6366,0.4557,1,1,0.0153,0.035973,False,"structure, concentration, grade tests, band coherence",False
+logit_linear,C2 Tripling 7-grade,model_mean,7,0.6366,0.4557,4,0,0.0153,0.036648,False,"structure, concentration, grade tests",False
+logit_linear,C2 Tripling 7-grade,scale_midpoint,7,0.6366,0.4557,4,0,0.0153,0.036498,False,"structure, concentration, grade tests",False
+logit_linear,C3 Root-2 16-grade,empirical_jeffreys,16,0.2684,0.1518,1,10,0.0017,0.03583,False,"grade tests, rank ordering, band coherence",False
+logit_linear,C3 Root-2 16-grade,model_mean,16,0.2684,0.1518,4,0,0.0017,0.036187,False,"grade tests, rank ordering",False
+logit_linear,C3 Root-2 16-grade,scale_midpoint,16,0.2684,0.1518,3,0,0.0017,0.036339,False,"grade tests, rank ordering",False
+logit_linear,C4 Data-driven 10-grade,empirical_jeffreys,10,0.4133,0.2477,1,4,0.0047,0.03561,False,"concentration, grade tests, band coherence",False
+logit_linear,C4 Data-driven 10-grade,model_mean,10,0.4133,0.2477,3,0,0.0047,0.036363,False,"concentration, grade tests",False
+logit_linear,C4 Data-driven 10-grade,scale_midpoint,10,0.4133,0.2477,4,0,0.0047,0.036406,False,"concentration, grade tests",False
+logit_linear,"C5 Doubling 12-grade, notched low end",empirical_jeffreys,12,0.4216,0.2537,1,4,0.0071,0.035566,False,"concentration, grade tests, band coherence",False
+logit_linear,"C5 Doubling 12-grade, notched low end",model_mean,12,0.4216,0.2537,4,0,0.0071,0.03611,False,"concentration, grade tests",False
+logit_linear,"C5 Doubling 12-grade, notched low end",scale_midpoint,12,0.4216,0.2537,4,0,0.0071,0.036183,False,"concentration, grade tests",False
+isotonic_binned,C1 Doubling 10-grade,empirical_jeffreys,10,0.5416,0.3322,1,2,0.0052,0.035624,False,"concentration, grade tests, rank ordering, band coherence",False
+isotonic_binned,C1 Doubling 10-grade,model_mean,10,0.5416,0.3322,3,0,0.0052,0.035717,False,"concentration, grade tests, rank ordering",False
+isotonic_binned,C1 Doubling 10-grade,scale_midpoint,10,0.5416,0.3322,2,0,0.0052,0.035543,False,"concentration, grade tests, rank ordering",False
+isotonic_binned,C2 Tripling 7-grade,empirical_jeffreys,7,0.5151,0.334,0,1,0.0026,0.035897,False,"concentration, band coherence",False
+isotonic_binned,C2 Tripling 7-grade,model_mean,7,0.5151,0.334,1,0,0.0026,0.035931,False,"concentration, grade tests",False
+isotonic_binned,C2 Tripling 7-grade,scale_midpoint,7,0.5151,0.334,1,0,0.0026,0.03611,False,"concentration, grade tests",False
+isotonic_binned,C3 Root-2 16-grade,empirical_jeffreys,16,0.4263,0.2163,1,5,0.0011,0.035683,False,"concentration, grade tests, rank ordering, band coherence",False
+isotonic_binned,C3 Root-2 16-grade,model_mean,16,0.4263,0.2163,3,0,0.0011,0.035689,False,"concentration, grade tests, rank ordering",False
+isotonic_binned,C3 Root-2 16-grade,scale_midpoint,16,0.4263,0.2163,3,0,0.0011,0.03586,False,"concentration, grade tests, rank ordering",False
+isotonic_binned,C4 Data-driven 10-grade,empirical_jeffreys,10,0.5155,0.3008,1,1,0.0032,0.035725,False,"concentration, grade tests, band coherence",False
+isotonic_binned,C4 Data-driven 10-grade,model_mean,10,0.5155,0.3008,1,0,0.0032,0.035814,False,"concentration, grade tests",False
+isotonic_binned,C4 Data-driven 10-grade,scale_midpoint,10,0.5155,0.3008,1,0,0.0032,0.035782,False,"concentration, grade tests",False
+isotonic_binned,"C5 Doubling 12-grade, notched low end",empirical_jeffreys,12,0.4262,0.2337,1,3,0.0037,0.035652,False,"concentration, grade tests, band coherence",False
+isotonic_binned,"C5 Doubling 12-grade, notched low end",model_mean,12,0.4262,0.2337,3,0,0.0037,0.035788,False,"concentration, grade tests",False
+isotonic_binned,"C5 Doubling 12-grade, notched low end",scale_midpoint,12,0.4262,0.2337,2,0,0.0037,0.035839,False,"concentration, grade tests",False

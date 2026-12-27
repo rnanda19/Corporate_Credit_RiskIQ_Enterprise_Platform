@@ -1,0 +1,9 @@
+indicator,value,note
+Business problems delivered,6 of 6,3 validated on every frozen criterion; 3 accepted with conditions
+"Frozen criteria met, platform-wide",66 of 73,thresholds frozen before modelling and never lowered
+PD model discrimination (BP1),0.923,test AUC vs 0.794 for Altman Z
+Real-loan LGD (BP5),55.8%,"adopted in BP1, BP3 and BP4 (was 40%); downturn 60.1% in BP6 capital"
+"IFRS 9 provision (BP3, real-loan LGD)",$441.9M,average reporting date; $316.9M at the 40% development LGD
+"Capital, advanced IRB (BP6)",$2.14B,severe-scenario CET1 9.67%
+Real-loan downturn: CET1 with the capital plan,7.00%,plan: run down half of G6-G10 and add $376.8M of CET1; without it CET1 is 5.31% (gap $843.1M)
+Open findings,10,High 1 · Medium 9 · Low 0 - all with owners and due dates

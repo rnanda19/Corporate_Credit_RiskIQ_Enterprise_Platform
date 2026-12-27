@@ -1,0 +1,29 @@
+raw_datasets/
+data/bronze/
+*american_bankruptcy*.csv
+dataset_paper/
+.ipynb_checkpoints/
+__pycache__/
+
+# BP5 certified SBA splits (large; rebuilt by BP5_01 from raw_datasets/sba)
+data/gold/sba/*.parquet
+
+# derived data (rebuilt by the notebooks from raw_datasets)
+data/gold/
+data/features/
+data/silver/
+
+# local MLOps / orchestration outputs (rebuilt by mlops/register_models.py and orchestration/pipeline_flow.py)
+mlops/mlflow.db
+mlops/mlruns/
+mlartifacts/
+orchestration/runs/
+.prefect/
+
+# secrets and local environments
+.env
+*.env.local
+.venv/
+venv/
+site/_build/
+_site/

@@ -1,0 +1,248 @@
+{
+  "notebook": "BP6_02_modelling",
+  "model_id": "CCR-BP6-CAP-001",
+  "verdict": "CAPITAL AND STRESS MODEL BUILT - READY FOR VALIDATION (BP6_03)",
+  "generated_at_utc": "2026-12-27T07:36:12+00:00",
+  "policy_sha256": "12450d4309f0178919516b5aeffd155b09ef6ddaf3e811f24a42e5f3c2403a9e",
+  "model_content_sha256": "1db0c1f68254aaab1c823851ce3f3ad378c5f0a39cd291ede437d2e80bb31137",
+  "reproducibility": "first build",
+  "average_book": {
+    "companies": 3168.0,
+    "exposure_usd": 31680000000.0,
+    "el_ttc_usd": 160676827.26601598,
+    "rwa_sa_usd": 31680000000.0,
+    "rwa_firb_usd": 17813959479.13998,
+    "rwa_firb_floored_usd": 22968000000.0,
+    "rwa_airb_usd": 26751692663.01649,
+    "rwa_airb_floored_usd": 26751692663.01649,
+    "cet1_start_usd": 3210203119.561979,
+    "capital_k_airb_usd": 2140135413.0413191
+  },
+  "monte_carlo": [
+    {
+      "fiscal_year": 2015,
+      "companies": 3336,
+      "expected_loss_usd": 227106336.14646852,
+      "closed_form_ul_usd": 1794010667.7908254,
+      "mc_infinite_ul_usd": 1802342923.5571175,
+      "mc_bernoulli_ul_usd": 1785206996.57549,
+      "infinite_vs_closed_form_rel": 0.004644485072406335,
+      "bernoulli_vs_closed_form_rel": -0.004907256892834666,
+      "mc_mean_vs_el_rel": -0.001494592687346974,
+      "mc_99_9_loss_usd": 2012313332.7219586,
+      "seconds": 2.92
+    },
+    {
+      "fiscal_year": 2016,
+      "companies": 3168,
+      "expected_loss_usd": 189951504.10773587,
+      "closed_form_ul_usd": 1642645102.6363895,
+      "mc_infinite_ul_usd": 1650440878.165086,
+      "mc_bernoulli_ul_usd": 1636147759.0190563,
+      "infinite_vs_closed_form_rel": 0.004745867209042576,
+      "bernoulli_vs_closed_form_rel": -0.003955415327939749,
+      "mc_mean_vs_el_rel": -0.001177548647232185,
+      "mc_99_9_loss_usd": 1826099263.1267922,
+      "seconds": 2.01
+    },
+    {
+      "fiscal_year": 2017,
+      "companies": 3000,
+      "expected_loss_usd": 168272497.0524933,
+      "closed_form_ul_usd": 1509559423.0713642,
+      "mc_infinite_ul_usd": 1516841441.8940153,
+      "mc_bernoulli_ul_usd": 1519667940.2456272,
+      "infinite_vs_closed_form_rel": 0.004823936515089278,
+      "bernoulli_vs_closed_form_rel": 0.006696336043331197,
+      "mc_mean_vs_el_rel": -0.00028449045874956447,
+      "mc_99_9_loss_usd": 1687940437.2981205,
+      "seconds": 1.95
+    }
+  ],
+  "stress_average": [
+    {
+      "scenario": "upside",
+      "z": -0.321,
+      "lgd_expected_loss": 0.5578430237182523,
+      "mean_pd_pct": 0.7853121218691385,
+      "defaults_expected": 24.97852032054117,
+      "expected_loss_usd": 139340933.03618497,
+      "loss_above_ttc_el_usd": 0.0,
+      "rwa_usd": 23146048662.385822,
+      "rwa_firb_floored_usd": 22968000000.0,
+      "cet1_end_usd": 3210203119.561979,
+      "cet1_ratio": 0.13869335394506516,
+      "cet1_ratio_no_migration": 0.12,
+      "cet1_ratio_min_year": 0.13605781649497037,
+      "rwa_change_vs_baseline_capital": -0.13478190131929024,
+      "breaches_trigger": false
+    },
+    {
+      "scenario": "baseline",
+      "z": -0.543,
+      "lgd_expected_loss": 0.5578430237182523,
+      "mean_pd_pct": 0.9973606095364377,
+      "defaults_expected": 31.717134216656746,
+      "expected_loss_usd": 176931820.5509744,
+      "loss_above_ttc_el_usd": 16254993.284958443,
+      "rwa_usd": 25852237772.942005,
+      "rwa_firb_floored_usd": 22968000000.0,
+      "cet1_end_usd": 3193948126.27702,
+      "cet1_ratio": 0.12354629236854442,
+      "cet1_ratio_no_migration": 0.11939833591018263,
+      "cet1_ratio_min_year": 0.12294885433335953,
+      "rwa_change_vs_baseline_capital": -0.03362235434612171,
+      "breaches_trigger": false
+    },
+    {
+      "scenario": "downside",
+      "z": -0.7239999999999999,
+      "lgd_expected_loss": 0.6006905470811816,
+      "mean_pd_pct": 1.2055599241170036,
+      "defaults_expected": 38.33217578405755,
+      "expected_loss_usd": 230257756.42537555,
+      "loss_above_ttc_el_usd": 69580929.15935956,
+      "rwa_usd": 28607982578.76996,
+      "rwa_firb_floored_usd": 22968000000.0,
+      "cet1_end_usd": 3140622190.402619,
+      "cet1_ratio": 0.10978132350840011,
+      "cet1_ratio_no_migration": 0.11741159279543334,
+      "cet1_ratio_min_year": 0.10936273380663086,
+      "rwa_change_vs_baseline_capital": 0.06938962476642607,
+      "breaches_trigger": false
+    },
+    {
+      "scenario": "severe",
+      "z": -0.9289999999999999,
+      "lgd_expected_loss": 0.6006905470811816,
+      "mean_pd_pct": 1.48589278916102,
+      "defaults_expected": 47.23748107619816,
+      "expected_loss_usd": 283751083.5039844,
+      "loss_above_ttc_el_usd": 123074256.23796844,
+      "rwa_usd": 31937210758.51103,
+      "rwa_firb_floored_usd": 22968000000.0,
+      "cet1_end_usd": 3087128863.3240104,
+      "cet1_ratio": 0.09666244452801231,
+      "cet1_ratio_no_migration": 0.11541738041388978,
+      "cet1_ratio_min_year": 0.0964332966625832,
+      "rwa_change_vs_baseline_capital": 0.19383887819043988,
+      "breaches_trigger": false
+    },
+    {
+      "scenario": "sba_replay",
+      "z": -1.9124206312536733,
+      "lgd_expected_loss": 0.6006905470811816,
+      "mean_pd_pct": 3.7372687827691364,
+      "defaults_expected": 118.71490687262114,
+      "expected_loss_usd": 713109223.5600632,
+      "loss_above_ttc_el_usd": 552432396.2940472,
+      "rwa_usd": 50012636555.107704,
+      "rwa_firb_floored_usd": 33303428394.619724,
+      "cet1_end_usd": 2657770723.267931,
+      "cet1_ratio": 0.05314198383321381,
+      "cet1_ratio_no_migration": 0.09939691544403984,
+      "cet1_ratio_min_year": 0.05302304990541387,
+      "rwa_change_vs_baseline_capital": 0.8695129756872864,
+      "breaches_trigger": true
+    },
+    {
+      "scenario": "basel_99_9",
+      "z": -3.090232306167813,
+      "lgd_expected_loss": 0.6006905470811816,
+      "mean_pd_pct": 9.548124434376684,
+      "defaults_expected": 303.04051932690544,
+      "expected_loss_usd": 1820335753.4224427,
+      "loss_above_ttc_el_usd": 1659658926.1564267,
+      "rwa_usd": 70124161350.89569,
+      "rwa_firb_floored_usd": 46695698270.35657,
+      "cet1_end_usd": 1550544193.405552,
+      "cet1_ratio": 0.02211141158104912,
+      "cet1_ratio_no_migration": 0.058029560413235676,
+      "cet1_ratio_min_year": 0.02206201704172791,
+      "rwa_change_vs_baseline_capital": 1.6212981075339763,
+      "breaches_trigger": true
+    }
+  ],
+  "reverse_stress": {
+    "z_star": -1.4580941858,
+    "probability_phi": 0.0724072919,
+    "probability_history": 0.0004315606,
+    "z_star_no_migration": -2.8263547833,
+    "required_cet1_start": {
+      "upside": 0.0605652669,
+      "baseline": 0.06825406,
+      "downside": 0.0774582654,
+      "severe": 0.0881693371,
+      "sba_replay": 0.15151628,
+      "basel_99_9": 0.2455302662
+    },
+    "history_mean": -0.5069230102272553,
+    "history_sd": 0.28548982800656963
+  },
+  "sba_headroom": [
+    {
+      "fiscal_year": 2015,
+      "capital_k_airb_usd": 2313691168.0683856,
+      "sba_loss_above_el_usd": 623631830.7249877,
+      "headroom_usd": 1690059337.3433979,
+      "coverage_x": 3.710027381666297
+    },
+    {
+      "fiscal_year": 2016,
+      "capital_k_airb_usd": 2133876731.8785012,
+      "sba_loss_above_el_usd": 545638311.7181044,
+      "headroom_usd": 1588238420.1603968,
+      "coverage_x": 3.9107897778646743
+    },
+    {
+      "fiscal_year": 2017,
+      "capital_k_airb_usd": 1972838339.1770704,
+      "sba_loss_above_el_usd": 488027046.4390498,
+      "headroom_usd": 1484811292.7380207,
+      "coverage_x": 4.042477468353714
+    }
+  ],
+  "timing_s": [
+    {
+      "section": "1 policy",
+      "seconds": 0.127
+    },
+    {
+      "section": "2 capital engine",
+      "seconds": 0.056
+    },
+    {
+      "section": "3 baseline",
+      "seconds": 0.055
+    },
+    {
+      "section": "4 monte carlo",
+      "seconds": 6.916
+    },
+    {
+      "section": "5 stress engine",
+      "seconds": 0.127
+    },
+    {
+      "section": "6 reverse stress",
+      "seconds": 4.453
+    },
+    {
+      "section": "7 headroom",
+      "seconds": 0.021
+    },
+    {
+      "section": "8 model",
+      "seconds": 0.039
+    }
+  ],
+  "outputs": [
+    "BP6_Capital_Stress_Testing\\models\\capital_model.json",
+    "BP6_Capital_Stress_Testing\\reports\\excel\\BP6_02_Modelling.xlsx",
+    "BP6_Capital_Stress_Testing\\reports\\word\\BP6_02_Modelling_Report.docx",
+    "BP6_Capital_Stress_Testing\\reports\\charts\\BP6_02_monte_carlo_loss_distribution.png",
+    "BP6_Capital_Stress_Testing\\reports\\charts\\BP6_02_stress_loss_rwa.png",
+    "BP6_Capital_Stress_Testing\\reports\\charts\\BP6_02_reverse_stress_curve.png",
+    "BP6_Capital_Stress_Testing\\reports\\charts\\BP6_02_capital_per_grade.png"
+  ]
+}

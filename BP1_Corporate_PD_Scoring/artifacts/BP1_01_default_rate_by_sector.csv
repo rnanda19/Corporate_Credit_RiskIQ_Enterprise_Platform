@@ -1,0 +1,11 @@
+industry_sic_division,sector,rows,defaults,default_rate_pct
+J,Public administration,13,1,7.692
+B,Mining,4018,75,1.867
+G,Retail trade,5481,64,1.168
+E,"Transportation, communications, utilities",6925,63,0.91
+H,"Finance, insurance, real estate",1997,14,0.701
+D,Manufacturing,36809,256,0.695
+A,"Agriculture, forestry, fishing",313,2,0.639
+F,Wholesale trade,2834,16,0.565
+I,Services,16571,78,0.471
+C,Construction,692,2,0.289

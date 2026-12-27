@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: corporate-credit-riskiq
+    folder: Corporate Credit Risk IQ
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards

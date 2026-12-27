@@ -1,0 +1,277 @@
+{
+  "notebook": "BP3_04_impact_reporting_packaging",
+  "verdict": "BP3 COMPLETE - PACKAGED, ACCEPTED WITH CONDITIONS (1 open finding)",
+  "generated_at_utc": "2026-12-20T11:22:41+00:00",
+  "model_sha256": "49f0e0bdab61c855f012fa7ddb8b146a6e7fb06384d25adf941b6a6b70310f08",
+  "policy_sha256": "b4c779f677e21a5d40d23ca0e363fab507a51441c5d76743b6a3fdec73b2be11",
+  "governance_decision": {
+    "date": "2026-12-20",
+    "by": "Model developer (decision delegated by the project owner, 2026-12-11)",
+    "decision": "Accept the ECL model with conditions",
+    "basis": "BP3_03 (policy v1.1.0): 13 of 14 frozen criteria met; failed: Stage-2 share <= 25%; 1-, 2- and 3-year back-tests inside their intervals; the test split may not be used to re-fit"
+  },
+  "findings_accepted_with_conditions": [
+    "F-BP3-100"
+  ],
+  "open_findings": [
+    "F-BP3-100"
+  ],
+  "average": {
+    "exposure": 31680000000.0,
+    "ecl_ifrs9": 316882355.5257671,
+    "cecl": 369578250.01778865
+  },
+  "by_year": [
+    {
+      "fiscal_year": 2015,
+      "company_years": 3336,
+      "exposure": 33360000000.0,
+      "stage2": 1049,
+      "ecl_ifrs9": 371765486.78455347,
+      "cecl": 430188263.59844804,
+      "defaults_12m": 32,
+      "stage2_share_pct": 31.44,
+      "coverage_ifrs9_pct": 1.114,
+      "coverage_cecl_pct": 1.29
+    },
+    {
+      "fiscal_year": 2016,
+      "company_years": 3168,
+      "exposure": 31680000000.0,
+      "stage2": 972,
+      "ecl_ifrs9": 308724480.65021646,
+      "cecl": 360538185.5533338,
+      "defaults_12m": 29,
+      "stage2_share_pct": 30.68,
+      "coverage_ifrs9_pct": 0.975,
+      "coverage_cecl_pct": 1.138
+    },
+    {
+      "fiscal_year": 2017,
+      "company_years": 3000,
+      "exposure": 30000000000.0,
+      "stage2": 873,
+      "ecl_ifrs9": 270157099.1425314,
+      "cecl": 318008300.9015842,
+      "defaults_12m": 21,
+      "stage2_share_pct": 29.1,
+      "coverage_ifrs9_pct": 0.901,
+      "coverage_cecl_pct": 1.06
+    }
+  ],
+  "by_stage": [
+    {
+      "stage": 1,
+      "company_years": 6610,
+      "exposure": 66100000000.0,
+      "stage2": 0,
+      "ecl_ifrs9": 37119479.556399554,
+      "cecl": 117437265.4460828,
+      "defaults_12m": 7,
+      "stage2_share_pct": 0.0,
+      "coverage_ifrs9_pct": 0.056,
+      "coverage_cecl_pct": 0.178
+    },
+    {
+      "stage": 2,
+      "company_years": 2894,
+      "exposure": 28940000000.0,
+      "stage2": 2894,
+      "ecl_ifrs9": 913527587.0209018,
+      "cecl": 991297484.6072834,
+      "defaults_12m": 75,
+      "stage2_share_pct": 100.0,
+      "coverage_ifrs9_pct": 3.157,
+      "coverage_cecl_pct": 3.425
+    }
+  ],
+  "cecl_vs_ifrs9": [
+    {
+      "fiscal_year": 2015,
+      "ecl_ifrs9": 371765486.78455347,
+      "cecl": 430188263.59844804,
+      "reg_el": 151230171.50844276,
+      "cecl_over_ifrs9": 1.157,
+      "ifrs9_minus_reg_el": 220535315.2761107
+    },
+    {
+      "fiscal_year": 2016,
+      "ecl_ifrs9": 308724480.65021646,
+      "cecl": 360538185.5533338,
+      "reg_el": 126488758.66665801,
+      "cecl_over_ifrs9": 1.168,
+      "ifrs9_minus_reg_el": 182235721.98355845
+    },
+    {
+      "fiscal_year": 2017,
+      "ecl_ifrs9": 270157099.1425314,
+      "cecl": 318008300.9015842,
+      "reg_el": 112052701.92457464,
+      "cecl_over_ifrs9": 1.177,
+      "ifrs9_minus_reg_el": 158104397.21795675
+    }
+  ],
+  "sensitivities": [
+    {
+      "sensitivity": "frozen weights 15/50/25/10",
+      "ecl_ifrs9": 950647066.5773013,
+      "cecl": 1108734750.0533662,
+      "change_vs_frozen_pct": 0.0
+    },
+    {
+      "sensitivity": "100% upside",
+      "ecl_ifrs9": 771787419.0178103,
+      "cecl": 895678436.786904,
+      "change_vs_frozen_pct": -18.8
+    },
+    {
+      "sensitivity": "100% baseline",
+      "ecl_ifrs9": 908169117.6655273,
+      "cecl": 1057033763.9115801,
+      "change_vs_frozen_pct": -4.5
+    },
+    {
+      "sensitivity": "100% downside",
+      "ecl_ifrs9": 1039025598.9815592,
+      "cecl": 1214173350.9759202,
+      "change_vs_frozen_pct": 9.3
+    },
+    {
+      "sensitivity": "100% severe",
+      "ecl_ifrs9": 1210379951.4647627,
+      "cecl": 1423227648.3556042,
+      "change_vs_frozen_pct": 27.3
+    },
+    {
+      "sensitivity": "severe weight 0% (others rescaled)",
+      "ecl_ifrs9": 921787857.1453612,
+      "cecl": 1073791094.686451,
+      "change_vs_frozen_pct": -3.0
+    },
+    {
+      "sensitivity": "severe weight 20% (others rescaled)",
+      "ecl_ifrs9": 979506276.0092415,
+      "cecl": 1143678405.4202814,
+      "change_vs_frozen_pct": 3.0
+    },
+    {
+      "sensitivity": "severe weight 30% (others rescaled)",
+      "ecl_ifrs9": 1008365485.4411815,
+      "cecl": 1178622060.7871966,
+      "change_vs_frozen_pct": 6.1
+    },
+    {
+      "sensitivity": "LGD 30% (frozen 40%)",
+      "ecl_ifrs9": 712985299.9329759,
+      "cecl": 831551062.5400246,
+      "change_vs_frozen_pct": -25.0
+    },
+    {
+      "sensitivity": "LGD 45% (frozen 40%)",
+      "ecl_ifrs9": 1069477949.8994639,
+      "cecl": 1247326593.810037,
+      "change_vs_frozen_pct": 12.5
+    },
+    {
+      "sensitivity": "LGD 50% (frozen 40%)",
+      "ecl_ifrs9": 1188308833.2216265,
+      "cecl": 1385918437.5667076,
+      "change_vs_frozen_pct": 25.0
+    },
+    {
+      "sensitivity": "EIR 3% (frozen 6%)",
+      "ecl_ifrs9": 988446319.1585399,
+      "cecl": 1108734750.0533662,
+      "change_vs_frozen_pct": 4.0
+    },
+    {
+      "sensitivity": "EIR 9% (frozen 6%)",
+      "ecl_ifrs9": 915759711.1722413,
+      "cecl": 1108734750.0533662,
+      "change_vs_frozen_pct": -3.7
+    }
+  ],
+  "sicr_sensitivity": [
+    {
+      "sicr_rule": "relative_x2",
+      "champion": true,
+      "stage2_share_pct": 30.45,
+      "defaults_caught_pct": 91.5,
+      "ecl_ifrs9": 950647066.5773013,
+      "change_vs_champion_pct": 0.0
+    },
+    {
+      "sicr_rule": "relative_x3",
+      "champion": false,
+      "stage2_share_pct": 29.06,
+      "defaults_caught_pct": 87.8,
+      "ecl_ifrs9": 932921908.542881,
+      "change_vs_champion_pct": -1.9
+    },
+    {
+      "sicr_rule": "notches_2",
+      "champion": false,
+      "stage2_share_pct": 24.39,
+      "defaults_caught_pct": 86.6,
+      "ecl_ifrs9": 907117941.5049831,
+      "change_vs_champion_pct": -4.6
+    },
+    {
+      "sicr_rule": "notches_3",
+      "champion": false,
+      "stage2_share_pct": 14.47,
+      "defaults_caught_pct": 79.3,
+      "ecl_ifrs9": 830073548.5151665,
+      "change_vs_champion_pct": -12.7
+    },
+    {
+      "sicr_rule": "backstop_only",
+      "champion": false,
+      "stage2_share_pct": 9.74,
+      "defaults_caught_pct": 75.6,
+      "ecl_ifrs9": 775721982.5739294,
+      "change_vs_champion_pct": -18.4
+    }
+  ],
+  "cliff_effect": {
+    "transfers": 532,
+    "usd": 62497803.72356954
+  },
+  "timing_s": [
+    {
+      "section": "1 entry checks",
+      "seconds": 1.107
+    },
+    {
+      "section": "2 governance",
+      "seconds": 0.018
+    },
+    {
+      "section": "3 provision",
+      "seconds": 0.059
+    },
+    {
+      "section": "4 ifrs9 cecl basel",
+      "seconds": 0.012
+    },
+    {
+      "section": "5 sensitivities",
+      "seconds": 0.09
+    },
+    {
+      "section": "6 model card",
+      "seconds": 0.014
+    }
+  ],
+  "outputs": [
+    "BP3_IFRS9_CECL_Expected_Credit_Loss\\reports\\excel\\BP3_04_Impact_and_Executive_Summary.xlsx",
+    "BP3_IFRS9_CECL_Expected_Credit_Loss\\reports\\word\\BP3_04_Executive_Summary.docx",
+    "BP3_IFRS9_CECL_Expected_Credit_Loss\\docs\\BP3_model_card.md",
+    "BP3_IFRS9_CECL_Expected_Credit_Loss\\docs\\BP3_change_log.md",
+    "BP3_IFRS9_CECL_Expected_Credit_Loss\\artifacts\\BP3_package_manifest.csv",
+    "99_Executive_Rollup\\artifacts\\BP3_rollup.json",
+    "BP3_IFRS9_CECL_Expected_Credit_Loss\\reports\\charts\\BP3_04_provision_by_year.png",
+    "BP3_IFRS9_CECL_Expected_Credit_Loss\\reports\\charts\\BP3_04_ecl_by_grade.png",
+    "BP3_IFRS9_CECL_Expected_Credit_Loss\\reports\\charts\\BP3_04_sensitivities.png"
+  ]
+}

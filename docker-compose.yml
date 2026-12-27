@@ -1,0 +1,63 @@
+# Corporate Credit Risk IQ - the five scoring services with Prometheus and Grafana.
+#   docker compose up --build          (set CCR_API_KEY in a .env file to require the X-API-Key header)
+#   Grafana: http://localhost:3000 (admin / admin, change on first login)   Prometheus: http://localhost:9090
+name: corporate-credit-riskiq
+
+x-service: &service
+  restart: unless-stopped
+  environment:
+    CCR_API_KEY: ${CCR_API_KEY:-}
+  read_only: true
+  tmpfs: [/tmp]
+  security_opt: ["no-new-privileges:true"]
+  deploy:
+    resources:
+      limits: {cpus: "1.0", memory: 1g}
+
+services:
+  bp1-scoring:
+    <<: *service
+    build: {context: ., dockerfile: services/bp1_scoring/Dockerfile}
+    image: ccr-bp1-scoring:1.0.0
+    ports: ["8000:8000"]
+  bp2-rating:
+    <<: *service
+    build: {context: ., dockerfile: services/bp2_rating/Dockerfile}
+    image: ccr-bp2-rating:1.0.0
+    ports: ["8001:8001"]
+  bp4-alerts:
+    <<: *service
+    build: {context: ., dockerfile: services/bp4_alerts/Dockerfile}
+    image: ccr-bp4-alerts:1.0.0
+    ports: ["8004:8004"]
+  bp5-lgd:
+    <<: *service
+    build: {context: ., dockerfile: services/bp5_lgd/Dockerfile}
+    image: ccr-bp5-lgd:1.0.0
+    ports: ["8005:8005"]
+  bp6-capital:
+    <<: *service
+    build: {context: ., dockerfile: services/bp6_capital/Dockerfile}
+    image: ccr-bp6-capital:1.0.0
+    ports: ["8006:8006"]
+
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    restart: unless-stopped
+    volumes:
+      - ./deploy/observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./deploy/observability/alerts.yml:/etc/prometheus/alerts.yml:ro
+    ports: ["9090:9090"]
+    depends_on: [bp1-scoring, bp2-rating, bp4-alerts, bp5-lgd, bp6-capital]
+
+  grafana:
+    image: grafana/grafana:12.1.0
+    restart: unless-stopped
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./deploy/observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./deploy/observability/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ["3000:3000"]
+    depends_on: [prometheus]

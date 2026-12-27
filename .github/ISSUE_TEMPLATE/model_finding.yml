@@ -1,0 +1,36 @@
+name: Model risk finding
+description: Raise a validation or monitoring finding against one of the six models (SR 26-2 style).
+title: "finding: "
+labels: [model-risk, finding]
+body:
+  - type: dropdown
+    id: model
+    attributes:
+      label: Model
+      options: [CCR-BP1-PD-001, CCR-BP2-MS-001, CCR-BP3-ECL-001, CCR-BP4-EWS-001, CCR-BP5-LGD-001, CCR-BP6-CAP-001]
+    validations: {required: true}
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options: [High - limits use of the model, Medium - fix before next validation, Low - improvement]
+    validations: {required: true}
+  - type: dropdown
+    id: type
+    attributes:
+      label: Finding type
+      options: [Conceptual soundness, Data quality, Performance / back-test, Stability / drift, Implementation, Use / limitation, Documentation]
+    validations: {required: true}
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Criterion, threshold, observed value, and the notebook or report it comes from.
+    validations: {required: true}
+  - type: textarea
+    id: remediation
+    attributes:
+      label: Proposed remediation, owner and due date
+  - type: markdown
+    attributes:
+      value: "Thresholds are frozen before modelling and are never lowered to close a finding."

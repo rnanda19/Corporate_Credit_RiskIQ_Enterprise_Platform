@@ -1,0 +1,314 @@
+{
+  "notebook": "BP4_01_business_understanding_policy",
+  "model_id": "CCR-BP4-EWS-001",
+  "verdict": "POLICY FROZEN - READY FOR EARLY-WARNING MODELLING",
+  "ready": true,
+  "generated_at_utc": "2026-12-21T06:07:09+00:00",
+  "data_version": "dv_e8e2f1a8a5bf",
+  "criteria_sha256": "a1afaf00a2a339d5d443e5b5644d6c19f892304b66c57b2cfa1d891971feda10",
+  "policy_version": "1.0.0",
+  "freeze_note": "already frozen - criteria unchanged",
+  "lock": {
+    "bp1_model_fingerprint": "cff7ac85256fc10e5715c1d24c164e124ac7f7003b9ccbb0db48ce01e79987c4",
+    "bp1_policy_sha256": "77ed8ed59a3d0ad3f6ece90a3b5927625272d9a0b9292b3251ad014d58f89c5a",
+    "bp2_policy_sha256": "55a334b061cc4173be6e0714171e11efbb06799270f16ebd7a0abb381f8d91bc",
+    "bp2_scale_sha256": "79d35e4a2524802ccac02c7cec68803be4584251bc525a5f25986d3485aa12e8",
+    "data_version": "dv_e8e2f1a8a5bf",
+    "locked_utc": "2026-12-21T06:07:04+00:00"
+  },
+  "lock_checks": {
+    "BP1 champion validated (BP1_03) on the frozen BP1 policy": true,
+    "BP1 champion built on the current Gold data version": true,
+    "BP2 policy locked to this BP1 champion": true,
+    "BP2 master scale = BP2_02 = BP2_03 = BP2_04": true,
+    "BP2 packaged (BP2_04 complete)": true,
+    "BP2 development and test grade files present": true
+  },
+  "watch_entry_grade": 6,
+  "development": {
+    "rows": 33185,
+    "companies": 5943,
+    "defaults_1y": 337,
+    "validation_defaults": 146,
+    "prior_pd_available_pct": 81.2
+  },
+  "benchmark": {
+    "watch_entry_grade": "G6",
+    "alert_share_pct": 10.02,
+    "capture_next_year_pct": 64.4,
+    "lift_next_year": 16.25,
+    "lift_ci95": [
+      13.02,
+      20.53
+    ],
+    "capture_second_year_pct": 37.2,
+    "lift_second_year": 5.32,
+    "lift_second_year_ci95": [
+      4.14,
+      6.67
+    ],
+    "pd_rank_same_volume_capture_pct": 64.4
+  },
+  "lead": {
+    "next_year_defaults": 337,
+    "on_watch_list_now_pct": 64.4,
+    "on_watch_list_a_year_earlier_pct": 31.8,
+    "prior_grade_known_pct": 83.1
+  },
+  "signal_screen": [
+    {
+      "signal": "pd_level",
+      "bad_direction": "higher is worse",
+      "available_pct": 100.0,
+      "auc_alone": 0.8777,
+      "median_defaulters": 0.0295,
+      "median_others": 0.0024
+    },
+    {
+      "signal": "mv_growth",
+      "bad_direction": "lower is worse",
+      "available_pct": 93.0,
+      "auc_alone": 0.7747,
+      "median_defaulters": -0.5031,
+      "median_others": 0.044
+    },
+    {
+      "signal": "drift_tl_to_ta",
+      "bad_direction": "higher is worse",
+      "available_pct": 87.0,
+      "auc_alone": 0.7615,
+      "median_defaulters": 0.1845,
+      "median_others": 0.0037
+    },
+    {
+      "signal": "d_re_to_ta",
+      "bad_direction": "lower is worse",
+      "available_pct": 93.0,
+      "auc_alone": 0.7544,
+      "median_defaulters": -0.3386,
+      "median_others": 0.0066
+    },
+    {
+      "signal": "pd_change_pp",
+      "bad_direction": "higher is worse",
+      "available_pct": 81.2,
+      "auc_alone": 0.7492,
+      "median_defaulters": 1.3677,
+      "median_others": 0.007
+    },
+    {
+      "signal": "d_tl_to_ta",
+      "bad_direction": "higher is worse",
+      "available_pct": 93.0,
+      "auc_alone": 0.7457,
+      "median_defaulters": 0.1453,
+      "median_others": 0.0024
+    },
+    {
+      "signal": "pd_log_ratio",
+      "bad_direction": "higher is worse",
+      "available_pct": 81.2,
+      "auc_alone": 0.7351,
+      "median_defaulters": 1.0114,
+      "median_others": 0.0382
+    },
+    {
+      "signal": "notches_down",
+      "bad_direction": "higher is worse",
+      "available_pct": 81.2,
+      "auc_alone": 0.7259,
+      "median_defaulters": 1.0,
+      "median_others": 0.0
+    },
+    {
+      "signal": "asset_growth",
+      "bad_direction": "lower is worse",
+      "available_pct": 93.0,
+      "auc_alone": 0.7233,
+      "median_defaulters": -0.1455,
+      "median_others": 0.042
+    },
+    {
+      "signal": "d_wc_to_ta",
+      "bad_direction": "lower is worse",
+      "available_pct": 93.0,
+      "auc_alone": 0.6915,
+      "median_defaulters": -0.0978,
+      "median_others": -0.0006
+    },
+    {
+      "signal": "liabilities_exceed_assets",
+      "bad_direction": "higher is worse",
+      "available_pct": 100.0,
+      "auc_alone": 0.6646,
+      "median_defaulters": 0.0,
+      "median_others": 0.0
+    },
+    {
+      "signal": "drift_roa",
+      "bad_direction": "lower is worse",
+      "available_pct": 87.0,
+      "auc_alone": 0.6436,
+      "median_defaulters": -0.0879,
+      "median_others": -0.0009
+    },
+    {
+      "signal": "negative_ebitda",
+      "bad_direction": "higher is worse",
+      "available_pct": 100.0,
+      "auc_alone": 0.637,
+      "median_defaulters": 1.0,
+      "median_others": 0.0
+    },
+    {
+      "signal": "d_current_ratio",
+      "bad_direction": "lower is worse",
+      "available_pct": 93.0,
+      "auc_alone": 0.6368,
+      "median_defaulters": -0.2428,
+      "median_others": -0.0081
+    },
+    {
+      "signal": "d_roa",
+      "bad_direction": "lower is worse",
+      "available_pct": 93.0,
+      "auc_alone": 0.6321,
+      "median_defaulters": -0.0812,
+      "median_others": -0.0013
+    },
+    {
+      "signal": "drift_mv_to_tl",
+      "bad_direction": "lower is worse",
+      "available_pct": 87.0,
+      "auc_alone": 0.6317,
+      "median_defaulters": -0.5091,
+      "median_others": -0.123
+    },
+    {
+      "signal": "d_ebit_to_ta",
+      "bad_direction": "lower is worse",
+      "available_pct": 93.0,
+      "auc_alone": 0.6175,
+      "median_defaulters": -0.0373,
+      "median_others": -0.0008
+    },
+    {
+      "signal": "sales_growth",
+      "bad_direction": "lower is worse",
+      "available_pct": 93.0,
+      "auc_alone": 0.5948,
+      "median_defaulters": -0.0248,
+      "median_others": 0.064
+    },
+    {
+      "signal": "d_net_margin",
+      "bad_direction": "lower is worse",
+      "available_pct": 93.0,
+      "auc_alone": 0.5846,
+      "median_defaulters": -0.0434,
+      "median_others": 0.0006
+    }
+  ],
+  "test_rows": {
+    "rows": 9504,
+    "companies": 3640,
+    "rows_closed_2y_window": 6504
+  },
+  "gates": [
+    {
+      "gate": "BP1 model and BP2 scale locked (fingerprints)",
+      "pass": true,
+      "detail": "6/6"
+    },
+    {
+      "gate": "Development next-year defaults >= 200",
+      "pass": true,
+      "detail": "337"
+    },
+    {
+      "gate": "Validation-fold defaults 2010-2014 >= 100",
+      "pass": true,
+      "detail": "146"
+    },
+    {
+      "gate": "Prior-year PD available for >= 60% of development rows",
+      "pass": true,
+      "detail": "81.2%"
+    },
+    {
+      "gate": "Test company-years >= 3,000",
+      "pass": true,
+      "detail": "9,504"
+    },
+    {
+      "gate": "Test companies >= 1,000 (clustered bootstrap)",
+      "pass": true,
+      "detail": "3,640"
+    },
+    {
+      "gate": "At least one signal separates defaulters on its own (AUC >= 0.60)",
+      "pass": true,
+      "detail": "best 0.878"
+    },
+    {
+      "gate": "Tier shares sum to the 10% review capacity",
+      "pass": true,
+      "detail": "0.1"
+    },
+    {
+      "gate": "Success criteria frozen with SHA-256",
+      "pass": true,
+      "detail": "a1afaf00a2a339d5"
+    }
+  ],
+  "timing_s": [
+    {
+      "section": "1 inputs",
+      "seconds": 20.421
+    },
+    {
+      "section": "2 charter",
+      "seconds": 0.0
+    },
+    {
+      "section": "3 development frame",
+      "seconds": 0.386
+    },
+    {
+      "section": "4 baseline",
+      "seconds": 2.091
+    },
+    {
+      "section": "5 candidates",
+      "seconds": 0.004
+    },
+    {
+      "section": "6 policy freeze",
+      "seconds": 0.005
+    },
+    {
+      "section": "7 regulatory map",
+      "seconds": 0.059
+    },
+    {
+      "section": "8 leakage register",
+      "seconds": 0.004
+    },
+    {
+      "section": "9 gates",
+      "seconds": 0.009
+    },
+    {
+      "section": "10 reports",
+      "seconds": 3.288
+    }
+  ],
+  "outputs": [
+    "BP4_Corporate_Early_Warning_System\\config\\bp4_policy.json",
+    "governance\\model_inventory.json",
+    "BP4_Corporate_Early_Warning_System\\reports\\excel\\BP4_01_Business_Understanding_Policy.xlsx",
+    "BP4_Corporate_Early_Warning_System\\reports\\word\\BP4_01_Model_Development_Plan.docx",
+    "BP4_Corporate_Early_Warning_System\\reports\\charts\\BP4_01_signal_screen.png",
+    "BP4_Corporate_Early_Warning_System\\reports\\charts\\BP4_01_development_years.png"
+  ]
+}

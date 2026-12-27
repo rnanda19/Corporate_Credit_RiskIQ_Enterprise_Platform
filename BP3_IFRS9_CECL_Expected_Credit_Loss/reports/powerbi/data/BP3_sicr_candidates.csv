@@ -1,0 +1,6 @@
+sicr_rule,stage2_share,default_capture,stage2_dr_pct,stage1_dr_pct,dr_ratio,metric,eligible,n_failed,failed_checks,pref,champion
+relative_x2,0.2436,0.8973,3.072,0.113,27.11,0.6536,True,0,none,0,Yes
+relative_x3,0.2298,0.8699,3.158,0.141,22.41,0.6401,True,0,none,1,
+notches_2,0.1879,0.8425,3.74,0.162,23.11,0.6545,True,0,none,2,
+notches_3,0.1147,0.7466,5.431,0.239,22.74,0.6319,True,0,none,3,
+backstop_only,0.0785,0.6712,7.132,0.298,23.96,0.5927,True,0,none,4,

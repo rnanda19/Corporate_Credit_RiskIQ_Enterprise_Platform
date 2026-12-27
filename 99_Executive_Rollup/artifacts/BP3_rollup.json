@@ -1,0 +1,158 @@
+{
+  "bp": "BP3",
+  "title": "IFRS 9 / CECL Expected Credit Loss",
+  "model_id": "CCR-BP3-ECL-001",
+  "generated_at_utc": "2026-12-20T11:22:40+00:00",
+  "verdict": "BP3 COMPLETE - PACKAGED, ACCEPTED WITH CONDITIONS (1 open finding)",
+  "validated": false,
+  "policy_version": "1.1.0",
+  "policy_sha256": "b4c779f677e21a5d40d23ca0e363fab507a51441c5d76743b6a3fdec73b2be11",
+  "model_sha256": "49f0e0bdab61c855f012fa7ddb8b146a6e7fb06384d25adf941b6a6b70310f08",
+  "term_structure": "constant_hazard",
+  "sicr_rule": "relative_x2",
+  "criteria_met": "13 of 14",
+  "backtest": [
+    {
+      "horizon": 1,
+      "cohorts": "2015-2017",
+      "rows": 9504,
+      "defaults": 82,
+      "expected_ttc": 86.4,
+      "interval95": "46.9-125.9",
+      "inside": true,
+      "obs_over_exp": 0.949,
+      "expected_weighted_scenarios": 100.9
+    },
+    {
+      "horizon": 2,
+      "cohorts": "2015-2016",
+      "rows": 6504,
+      "defaults": 108,
+      "expected_ttc": 120.0,
+      "interval95": "74.5-165.4",
+      "inside": true,
+      "obs_over_exp": 0.9,
+      "expected_weighted_scenarios": 139.3
+    },
+    {
+      "horizon": 3,
+      "cohorts": "2015-2015",
+      "rows": 3336,
+      "defaults": 79,
+      "expected_ttc": 95.2,
+      "interval95": "55.8-134.5",
+      "inside": true,
+      "obs_over_exp": 0.83,
+      "expected_weighted_scenarios": 107.5
+    }
+  ],
+  "staging": {
+    "stage2_share": 0.304503367003367,
+    "capture": 0.9146341463414634,
+    "ratio": 24.471813604501925
+  },
+  "provision": {
+    "average_exposure": 31680000000.0,
+    "average_ecl_ifrs9": 316882355.5257671,
+    "average_cecl": 369578250.01778865,
+    "by_year": [
+      {
+        "fiscal_year": 2015,
+        "exposure": 33360000000.0,
+        "ecl_ifrs9": 371765486.78455347,
+        "cecl": 430188263.59844804,
+        "stage2_share_pct": 31.44
+      },
+      {
+        "fiscal_year": 2016,
+        "exposure": 31680000000.0,
+        "ecl_ifrs9": 308724480.65021646,
+        "cecl": 360538185.5533338,
+        "stage2_share_pct": 30.68
+      },
+      {
+        "fiscal_year": 2017,
+        "exposure": 30000000000.0,
+        "ecl_ifrs9": 270157099.1425314,
+        "cecl": 318008300.9015842,
+        "stage2_share_pct": 29.1
+      }
+    ],
+    "by_scenario_total": {
+      "upside": 771787419.0178103,
+      "baseline": 908169117.6655273,
+      "downside": 1039025598.9815592,
+      "severe": 1210379951.4647627
+    },
+    "weighted_total": 950647066.5773013
+  },
+  "governance_decision": {
+    "date": "2026-12-20",
+    "by": "Model developer (decision delegated by the project owner, 2026-12-11)",
+    "decision": "Accept the ECL model with conditions",
+    "basis": "BP3_03 (policy v1.1.0): 13 of 14 frozen criteria met; failed: Stage-2 share <= 25%; 1-, 2- and 3-year back-tests inside their intervals; the test split may not be used to re-fit"
+  },
+  "open_findings": [
+    "F-BP3-100"
+  ],
+  "reports": {
+    "word": "BP3_IFRS9_CECL_Expected_Credit_Loss\\reports\\word\\BP3_Executive_Report.docx",
+    "excel": "BP3_IFRS9_CECL_Expected_Credit_Loss\\reports\\excel\\BP3_Executive_Report.xlsx",
+    "powerpoint": "BP3_IFRS9_CECL_Expected_Credit_Loss\\reports\\powerpoint\\BP3_Executive_Report.pptx",
+    "pdf": "BP3_IFRS9_CECL_Expected_Credit_Loss\\reports\\pdf\\BP3_Executive_Report.pdf",
+    "html": "BP3_IFRS9_CECL_Expected_Credit_Loss\\reports\\html\\BP3_Executive_Report.html",
+    "powerbi_pbix": "BP3_IFRS9_CECL_Expected_Credit_Loss\\reports\\powerbi\\BP3_Power_BI_Dashboard.pbix",
+    "powerbi_guide": "BP3_IFRS9_CECL_Expected_Credit_Loss\\reports\\powerbi\\BP3_PowerBI_build_guide.md"
+  },
+  "recommendations": [
+    {
+      "id": "R1",
+      "priority": "High",
+      "title": "Book the probability-weighted IFRS 9 provision",
+      "deadline": "Live within 6 months",
+      "owner": "Finance (provisioning) with Credit Risk Management"
+    },
+    {
+      "id": "R2",
+      "priority": "High",
+      "title": "Bring the stage-2 share inside the 25% cap",
+      "deadline": "Within 12 months",
+      "owner": "Credit Risk Modelling; validated by Model Risk Management"
+    },
+    {
+      "id": "R3",
+      "priority": "Medium",
+      "title": "Re-run the cumulative-default back-test every year",
+      "deadline": "Yearly, within 3 months of year-end",
+      "owner": "Model Risk Management"
+    },
+    {
+      "id": "R4",
+      "priority": "Medium",
+      "title": "Refresh the scenarios and weights every year",
+      "deadline": "Yearly, before year-end",
+      "owner": "ECL Committee (Finance, Risk, Economics)"
+    },
+    {
+      "id": "R5",
+      "priority": "Medium",
+      "title": "Monitor provisions against Basel regulatory expected loss",
+      "deadline": "First live quarter-end",
+      "owner": "Capital Management"
+    },
+    {
+      "id": "R6",
+      "priority": "Medium",
+      "title": "Replace the SBA-based LGD and the illustrative exposure and life with own data",
+      "deadline": "Within 9 months",
+      "owner": "Credit Risk Modelling with Finance Data"
+    },
+    {
+      "id": "R7",
+      "priority": "Low",
+      "title": "Disclose and manage the stage-transfer cliff effect",
+      "deadline": "First live quarter-end",
+      "owner": "Finance (financial reporting)"
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "notebook": "BP5_01_business_understanding_policy",
+  "model_id": "CCR-BP5-LGD-001",
+  "verdict": "SBA DATA CERTIFIED, POLICY FROZEN - READY FOR LGD MODELLING",
+  "ready": true,
+  "certified": true,
+  "generated_at_utc": "2026-12-27T05:53:21+00:00",
+  "criteria_sha256": "42108a939bba98d540bccfbab3e533cafdc9c24856591144a0e7a80fa65c312d",
+  "policy_version": "1.1.0",
+  "freeze_note": "re-frozen as version 1.1.0 (approved change, logged)",
+  "data_lock": {
+    "as_of": "2026-09-30",
+    "files": {
+      "FOIA_7a_FY1991_FY1999_asof_260930.csv": "d28df8e5d78a7aedcfb03693c5d42f0f0a38557470b5c8201cafce326e5c567d",
+      "FOIA_7a_FY2000_FY2009_asof_260930.csv": "e0122bce7e468fc1c4bb6f0a24100bfa0ead8c6065332a2b28cb01671ba5273e",
+      "FOIA_7a_FY2010_FY2019_asof_260930.csv": "39aa32b71fb5dbb4bfb178c9b3d597c92bb6903622027c2f8360d13e57d0abb2",
+      "FOIA_7a_FY2020_Present_asof_260930.csv": "b56194df6da2c22c318fcfc9f8f087152bc54e2be391c4cc70316514c37ef8e6"
+    },
+    "development_sha256": "8f12abd921e4d5fbc74c2d1033df31163b37ce2c94d4f5c8900444b8562f69d1",
+    "test_sha256": "b521b1479e995465e8f0a5d9d5b8c7630d293884a67bebd847b1baaaa18f6d3c",
+    "recent_sha256": "8adb3157ac72b892ec9749505001f01161d3b624dbe84c27df33f4d17f98800f",
+    "locked_utc": "2026-12-27T05:53:18+00:00"
+  },
+  "download_mode": "verified local copy (every SHA-256 matches the manifest; no download)",
+  "loans_read": 1976761,
+  "excluded_rows": 4866,
+  "resolved_excluded_pct": 0.3448,
+  "splits": {
+    "development": {
+      "loans": 1023562,
+      "disbursed": 897620,
+      "fiscal_years": [
+        1991,
+        2009
+      ]
+    },
+    "test": {
+      "loans": 243210,
+      "disbursed": 210493,
+      "fiscal_years": [
+        2010,
+        2014
+      ]
+    },
+    "recent": {
+      "loans": 705123,
+      "disbursed": 596632,
+      "fiscal_years": [
+        2015,
+        2026
+      ]
+    }
+  },
+  "baseline": {
+    "disbursed_loans": 897620,
+    "charge_offs": 175737,
+    "charge_off_usd": 17242147709.9,
+    "cdr5_pct": 12.071,
+    "lgd_long_run_default_weighted": 0.7139,
+    "lgd_median": 0.7833,
+    "lgd_dollar_weighted": 0.6114,
+    "lgd_downturn": 0.7763,
+    "downturn_charge_offs": 66485,
+    "lender_share_of_loss_after_guarantee": 0.2889,
+    "lgd_capped_pct": 0.49,
+    "lgd_upper_bound_amortised": 0.9115,
+    "amortised_floor_binds_pct": 58.12,
+    "charged_off_after_scheduled_maturity_pct": 46.6,
+    "median_months_first_disbursement_to_chargeoff": 48.2,
+    "interest_rate_fill_pct": 6.01
+  },
+  "bp3_bp4_lgd": 0.4,
+  "gap_long_run_pp": 31.39,
+  "segments_ok": 15,
+  "gates": [
+    {
+      "gate": "Four SBA 7(a) decade files, releases within 6 months, SHA-256 recorded",
+      "pass": true,
+      "detail": "4 files, as of 2026-09-30"
+    },
+    {
+      "gate": "Required columns in every file",
+      "pass": true,
+      "detail": "8 required"
+    },
+    {
+      "gate": "Certified + excluded = raw (rows exact, dollars within 0.01%)",
+      "pass": true,
+      "detail": "max diff 0.00000%"
+    },
+    {
+      "gate": "Resolved loans excluded by data-quality rules <= 1.0%",
+      "pass": true,
+      "detail": "0.345%"
+    },
+    {
+      "gate": "Malformed lines skipped while reading <= 0.01%",
+      "pass": true,
+      "detail": "0 (0.0000%)"
+    },
+    {
+      "gate": "Development charge-offs >= 5,000",
+      "pass": true,
+      "detail": "175,737"
+    },
+    {
+      "gate": "Downturn (2009-2011) development charge-offs >= 1,000",
+      "pass": true,
+      "detail": "66,485"
+    },
+    {
+      "gate": "Evaluation segments with >= 30 development charge-offs >= 8 of 15",
+      "pass": true,
+      "detail": "15"
+    },
+    {
+      "gate": "Test split disbursed loans >= 20,000",
+      "pass": true,
+      "detail": "210,493"
+    },
+    {
+      "gate": "Loss above the approved amount (LGD capped at 100%) for <= 25% of development charge-offs",
+      "pass": true,
+      "detail": "0.49%"
+    },
+    {
+      "gate": "Success criteria and data lock frozen with SHA-256",
+      "pass": true,
+      "detail": "42108a939bba98d5"
+    }
+  ],
+  "timing_s": [
+    {
+      "section": "1 charter",
+      "seconds": 0.898
+    },
+    {
+      "section": "2 download",
+      "seconds": 2.091
+    },
+    {
+      "section": "3 schema",
+      "seconds": 0.518
+    },
+    {
+      "section": "4 clean and certify",
+      "seconds": 43.334
+    },
+    {
+      "section": "5 splits",
+      "seconds": 11.913
+    },
+    {
+      "section": "6 baseline",
+      "seconds": 3.136
+    },
+    {
+      "section": "7 policy freeze",
+      "seconds": 0.059
+    },
+    {
+      "section": "8 governance",
+      "seconds": 0.06
+    },
+    {
+      "section": "9 leakage register",
+      "seconds": 0.003
+    },
+    {
+      "section": "10 gates",
+      "seconds": 0.019
+    },
+    {
+      "section": "11 reports",
+      "seconds": 2.072
+    }
+  ],
+  "outputs": [
+    "BP5_SBA_Loss_Calibration\\config\\bp5_policy.json",
+    "data\\gold\\sba\\sba_7a_certificate.json",
+    "data\\gold\\sba\\sba_7a_dq_exclusions.csv",
+    "governance\\model_inventory.json",
+    "BP5_SBA_Loss_Calibration\\reports\\excel\\BP5_01_Business_Understanding_Policy.xlsx",
+    "BP5_SBA_Loss_Calibration\\reports\\word\\BP5_01_Model_Development_Plan.docx",
+    "BP5_SBA_Loss_Calibration\\reports\\charts\\BP5_01_chargeoffs_lgd_by_year.png",
+    "BP5_SBA_Loss_Calibration\\reports\\charts\\BP5_01_cdr5_by_cohort.png",
+    "BP5_SBA_Loss_Calibration\\reports\\charts\\BP5_01_lgd_distribution.png",
+    "BP5_SBA_Loss_Calibration\\reports\\charts\\BP5_01_lgd_by_segment.png"
+  ]
+}

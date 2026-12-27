@@ -1,0 +1,176 @@
+{
+  "notebook": "BP6_01_business_understanding_policy",
+  "model_id": "CCR-BP6-CAP-001",
+  "verdict": "POLICY FROZEN - READY FOR CAPITAL AND STRESS MODELLING",
+  "ready": true,
+  "generated_at_utc": "2026-12-27T07:28:15+00:00",
+  "criteria_sha256": "12450d4309f0178919516b5aeffd155b09ef6ddaf3e811f24a42e5f3c2403a9e",
+  "policy_version": "1.0.0",
+  "freeze_note": "frozen now (first freeze)",
+  "inputs_lock": {
+    "book_sha256": "9d054ebecc62c6cbdb7742b2e4fc599ffaa736df69538ef763fd82714d713c3f",
+    "bp2_scale_sha256": "79d35e4a2524802ccac02c7cec68803be4584251bc525a5f25986d3485aa12e8",
+    "bp3_rho": 0.19550823648202997,
+    "bp3_scenario_z": {
+      "upside": -0.321,
+      "baseline": -0.543,
+      "downside": -0.724,
+      "severe": -0.929
+    },
+    "bp5_content_sha256": "0ec54b090d09af2801c12fc8f0c5061a5574a4209ff56e91e31b80ea88ae8008",
+    "lgd_long_run": 0.5578430237182523,
+    "lgd_downturn": 0.6006905470811816,
+    "sba_ratio": 4.121582666093664,
+    "sba_peak_year": 2010,
+    "z_sba_replay": -1.9124206312536733
+  },
+  "baseline": [
+    {
+      "approach": "Standardised (unrated corporate 100%)",
+      "exposure_usd": 31680000000.0,
+      "rwa_usd": 31680000000.0,
+      "average_rw_pct": 100.0,
+      "rwa_after_output_floor_usd": 31680000000.0,
+      "capital_8pct_usd": 2534400000.0,
+      "floor_binds": false
+    },
+    {
+      "approach": "Foundation IRB (LGD 40%)",
+      "exposure_usd": 31680000000.0,
+      "rwa_usd": 17813959479.13998,
+      "average_rw_pct": 56.178052040747396,
+      "rwa_after_output_floor_usd": 22968000000.0,
+      "capital_8pct_usd": 1837440000.0,
+      "floor_binds": true
+    },
+    {
+      "approach": "Advanced IRB (BP5 downturn LGD 60.1%)",
+      "exposure_usd": 31680000000.0,
+      "rwa_usd": 26751692663.01649,
+      "average_rw_pct": 84.3640620357791,
+      "rwa_after_output_floor_usd": 26751692663.01649,
+      "capital_8pct_usd": 2140135413.0413191,
+      "floor_binds": false
+    }
+  ],
+  "el_ttc_usd": 160676827.26601598,
+  "scenarios": [
+    {
+      "scenario": "upside",
+      "source": "BP3 (p80 of the 2002-2014 factor history)",
+      "z": -0.321,
+      "annual_probability": 0.37410519545209975,
+      "book_mean_pd_pct": 0.7884633939564764
+    },
+    {
+      "scenario": "baseline",
+      "source": "BP3 (p50 of the 2002-2014 factor history)",
+      "z": -0.543,
+      "annual_probability": 0.29356490121663137,
+      "book_mean_pd_pct": 1.0011721659298214
+    },
+    {
+      "scenario": "downside",
+      "source": "BP3 (p20 of the 2002-2014 factor history)",
+      "z": -0.724,
+      "annual_probability": 0.23453286753621688,
+      "book_mean_pd_pct": 1.209980296213938
+    },
+    {
+      "scenario": "severe",
+      "source": "BP3 (min of the 2002-2014 factor history)",
+      "z": -0.929,
+      "annual_probability": 0.17644454316559272,
+      "book_mean_pd_pct": 1.4910821046779725
+    },
+    {
+      "scenario": "sba_replay",
+      "source": "SBA 7(a) 2010 charge-off peak (4.12x the 1995-2025 mean)",
+      "z": -1.9124206312536733,
+      "annual_probability": 0.02791113191382876,
+      "book_mean_pd_pct": 3.747313979565061
+    },
+    {
+      "scenario": "basel_99_9",
+      "source": "Basel IRB confidence level (1-in-1,000-year factor)",
+      "z": -3.090232306167813,
+      "annual_probability": 0.0009999999999999998,
+      "book_mean_pd_pct": 9.565672958551309
+    }
+  ],
+  "gates": [
+    {
+      "gate": "IRB formula reproduces the 19 BCBS reference risk weights",
+      "pass": true,
+      "detail": "max 0.0066 pp"
+    },
+    {
+      "gate": "Book grade PDs = BP2 master scale",
+      "pass": true,
+      "detail": "9 grades"
+    },
+    {
+      "gate": "BP5 LGD validated (10 of 10) and downturn >= long-run",
+      "pass": true,
+      "detail": "55.8% / 60.1%"
+    },
+    {
+      "gate": "Performing book >= 1,000 company-years per year",
+      "pass": true,
+      "detail": "min 3,000"
+    },
+    {
+      "gate": "BP3 scenarios ordered upside > baseline > downside > severe (z)",
+      "pass": true,
+      "detail": "-0.321, -0.543, -0.724, -0.929"
+    },
+    {
+      "gate": "SBA replay factor found",
+      "pass": true,
+      "detail": "z -1.912"
+    },
+    {
+      "gate": "Criteria frozen with SHA-256",
+      "pass": true,
+      "detail": "12450d4309f01789"
+    }
+  ],
+  "timing_s": [
+    {
+      "section": "1 charter",
+      "seconds": 3.303
+    },
+    {
+      "section": "2 inputs",
+      "seconds": 0.202
+    },
+    {
+      "section": "3 irb check",
+      "seconds": 0.009
+    },
+    {
+      "section": "4 baseline capital",
+      "seconds": 0.041
+    },
+    {
+      "section": "5 scenarios",
+      "seconds": 1.604
+    },
+    {
+      "section": "6 policy freeze",
+      "seconds": 0.012
+    },
+    {
+      "section": "7 governance",
+      "seconds": 0.037
+    }
+  ],
+  "outputs": [
+    "BP6_Capital_Stress_Testing\\config\\bp6_policy.json",
+    "BP6_Capital_Stress_Testing\\reports\\excel\\BP6_01_Business_Understanding_Policy.xlsx",
+    "BP6_Capital_Stress_Testing\\reports\\word\\BP6_01_Model_Development_Plan.docx",
+    "BP6_Capital_Stress_Testing\\reports\\charts\\BP6_01_risk_weight_by_grade.png",
+    "BP6_Capital_Stress_Testing\\reports\\charts\\BP6_01_sba_annual_chargeoff_rate.png",
+    "BP6_Capital_Stress_Testing\\reports\\charts\\BP6_01_credit_cycle_scenarios.png"
+  ]
+}

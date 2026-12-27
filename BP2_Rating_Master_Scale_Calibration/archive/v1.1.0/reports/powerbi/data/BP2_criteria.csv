@@ -1,0 +1,15 @@
+area,criterion,pass,result
+Structure,>= 7 non-default grades + 1 default grade,True,10 + D
+Concentration,Max grade share <= 30%,False,36.2% (G2)
+Concentration,HHI <= 0.2,False,0.255
+Calibration,No grade rejected at 99% (one-sided binomial and Jeffreys),True,none
+Calibration,Observed test defaults inside 95% interval of grade-PD expected defaults,True,82 vs 68.7-104.2
+Calibration,Calibration slope 0.8-1.2,False,1.320 (95% 1.121-1.519)
+Rank ordering,Adjacent-grade inversions <= 1 (grades with >= 30 rows),True,0
+Discrimination,AUC loss from grading <= 0.02,True,"0.0021 (continuous 0.9228, grade 0.9207)"
+Stability,Grade-distribution PSI development -> test <= 0.25,True,0.1676
+PD levels,Every grade PD >= floor 0.05% and non-decreasing,True,min 0.098%
+PD levels,Regulatory grade PD >= best-estimate grade PD,True,factor 1.1277
+Operations,Rating latency p95 <= 50 ms,True,14.34 ms
+Operations,Service grade and grade PD = notebook (parity),True,"0 mismatches, 0.0e+00"
+Operations,Reproducible on re-run,True,first validation of this scale - fingerprint recorded

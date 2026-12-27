@@ -1,0 +1,4 @@
+split,rows_scored,coverage_pct,defaults,auc,auc_ci95_low,auc_ci95_high,gini,ks
+train,55744,100.0,403,0.7449,0.7197,0.7693,0.4899,0.408
+validation,10405,100.0,86,0.8138,0.785,0.8392,0.6275,0.592
+test,9504,100.0,82,0.7944,0.7487,0.8325,0.5888,0.5771

@@ -1,0 +1,4 @@
+split,rows,obligors,defaults,first_year,last_year,default_rate_pct
+train,55744,7709,403,1999,2011,0.723
+validation,10405,4066,86,2012,2014,0.827
+test,9504,3640,82,2015,2017,0.863

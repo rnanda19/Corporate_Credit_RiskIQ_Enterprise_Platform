@@ -1,0 +1,4 @@
+fiscal_year,companies,exposure_usd_m,el_ttc_usd_m,rwa_sa_usd_m,rwa_firb_usd_m,rwa_firb_floored_usd_m,rwa_airb_usd_m,rwa_airb_floored_usd_m,airb_floor_binds,cet1_start_usd_m,capital_k_airb_usd_m
+2015,3336,33360.0,187.0,33360.0,19258.6,24186.0,28921.1,28921.1,No,3470.5,2313.7
+2016,3168,31680.0,156.4,31680.0,17761.9,22968.0,26673.5,26673.5,No,3200.8,2133.9
+2017,3000,30000.0,138.6,30000.0,16421.4,21750.0,24660.5,24660.5,No,2959.3,1972.8

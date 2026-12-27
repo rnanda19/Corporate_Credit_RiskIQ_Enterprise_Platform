@@ -1,0 +1,120 @@
+{
+  "project": "Corporate Credit Risk IQ",
+  "data_version": "dv_e8e2f1a8a5bf",
+  "business_problems": [
+    {
+      "id": "BP1",
+      "folder": "BP1_Corporate_PD_Scoring",
+      "notebooks": [
+        "BP1_01_business_understanding_policy.ipynb",
+        "BP1_02_modelling.ipynb",
+        "BP1_03_validation_deployment.ipynb",
+        "BP1_04_impact_reporting_packaging.ipynb",
+        "BP1_05_executive_report.ipynb"
+      ],
+      "status": "COMPLETE - VALIDATED AND PACKAGED",
+      "policy_version": "1.2.0",
+      "policy_sha256": "77ed8ed59a3d0ad3",
+      "model_id": "CCR-BP1-PD-001",
+      "model_fingerprint": "cff7ac85256fc10e",
+      "updated": "2026-12-11"
+    },
+    {
+      "id": "BP2",
+      "folder": "BP2_Rating_Master_Scale_Calibration",
+      "notebooks": [
+        "BP2_01_business_understanding_policy.ipynb",
+        "BP2_02_modelling.ipynb",
+        "BP2_03_validation_deployment.ipynb",
+        "BP2_04_impact_reporting_packaging.ipynb",
+        "BP2_05_executive_report.ipynb"
+      ],
+      "status": "BP2 COMPLETE - PACKAGED, ACCEPTED WITH CONDITIONS (4 open findings) - executive report generated",
+      "policy_version": "1.2.0",
+      "policy_sha256": "55a334b061cc4173",
+      "model_id": "CCR-BP2-MS-001",
+      "depends_on": "CCR-BP1-PD-001",
+      "updated": "2026-12-27",
+      "scale_sha256": "79d35e4a2524802c"
+    },
+    {
+      "id": "BP3",
+      "folder": "BP3_IFRS9_CECL_Expected_Credit_Loss",
+      "notebooks": [
+        "BP3_01_business_understanding_policy.ipynb",
+        "BP3_02_modelling.ipynb",
+        "BP3_03_validation_deployment.ipynb",
+        "BP3_04_impact_reporting_packaging.ipynb",
+        "BP3_05_executive_report.ipynb"
+      ],
+      "status": "BP3 COMPLETE - PACKAGED, ACCEPTED WITH CONDITIONS (1 open finding) - executive report generated",
+      "policy_version": "1.1.0",
+      "policy_sha256": "b4c779f677e21a5d",
+      "updated": "2026-12-27",
+      "model_sha256": "49f0e0bdab61c855"
+    },
+    {
+      "id": "BP4",
+      "folder": "BP4_Corporate_Early_Warning_System",
+      "notebooks": [
+        "BP4_01_business_understanding_policy.ipynb",
+        "BP4_02_modelling.ipynb",
+        "BP4_03_validation_deployment.ipynb",
+        "BP4_04_impact_reporting_packaging.ipynb",
+        "BP4_05_executive_report.ipynb"
+      ],
+      "status": "BP4 COMPLETE - PACKAGED, ACCEPTED WITH CONDITIONS (2 open findings) - executive report generated",
+      "policy_version": "1.0.0",
+      "policy_sha256": "a1afaf00a2a339d5",
+      "updated": "2026-12-27",
+      "model_sha256": "44c9fcce10eca6ef"
+    },
+    {
+      "id": "BP5",
+      "folder": "BP5_SBA_Loss_Calibration",
+      "notebooks": [
+        "BP5_01_business_understanding_policy.ipynb",
+        "BP5_02_modelling.ipynb",
+        "BP5_03_validation_deployment.ipynb",
+        "BP5_04_impact_reporting_packaging.ipynb",
+        "BP5_05_executive_report.ipynb"
+      ],
+      "status": "BP5 COMPLETE - VALIDATED AND PACKAGED (1 open finding, accepted with conditions) - executive report generated",
+      "title": "Real-Loan Loss Calibration (SBA 7(a))",
+      "data_source": "SBA 7(a) FOIA as of 2026-09-30 (data.sba.gov, public domain)",
+      "policy_version": "1.1.0",
+      "policy_sha256": "42108a939bba98d5",
+      "model_id": "CCR-BP5-LGD-001",
+      "updated": "2026-12-27",
+      "model_sha256": "0ec54b090d09af28"
+    },
+    {
+      "id": "BP6",
+      "folder": "BP6_Capital_Stress_Testing",
+      "notebooks": [
+        "BP6_01_business_understanding_policy.ipynb",
+        "BP6_02_modelling.ipynb",
+        "BP6_03_validation_deployment.ipynb",
+        "BP6_04_impact_reporting_packaging.ipynb",
+        "BP6_05_executive_report.ipynb"
+      ],
+      "status": "BP6 COMPLETE - VALIDATED AND PACKAGED (2 open findings, accepted with conditions / monitoring) - executive report generated",
+      "policy_version": "1.0.0",
+      "policy_sha256": "12450d4309f01789",
+      "model_id": "CCR-BP6-CAP-001",
+      "updated": "2026-12-27"
+    }
+  ],
+  "total_notebooks": 33,
+  "platform_notebooks": [
+    "notebooks/00_Platform/00_environment_setup_platform_check.ipynb",
+    "notebooks/00_Platform/01_gold_dataset_build.ipynb"
+  ],
+  "rollup_notebook": "99_Executive_Rollup/notebooks (final executive rollup - to be built after BP6)",
+  "total_notebooks_note": "2 platform + 6 business problems x 5 notebooks (4 build + executive report) + 1 executive rollup",
+  "executive_rollup": {
+    "status": "GENERATED - 6 of 6 BPs, 66 of 73 criteria, 10 open findings",
+    "updated": "2026-12-27",
+    "notebook": "99_Executive_Rollup/notebooks/99_Executive_Rollup.ipynb"
+  }
+}

@@ -1,0 +1,32 @@
+[project]
+name = "corporate-credit-risk-iq"
+version = "1.1.0"
+description = "Corporate Credit Risk IQ - enterprise corporate PD (Probability of Default) platform"
+requires-python = ">=3.11"
+
+[tool.black]
+line-length = 110
+target-version = ["py311", "py312", "py313"]
+
+[tool.isort]
+profile = "black"
+line_length = 110
+known_first_party = ["ccr_data", "ccr_model", "reporting", "runtime"]
+src_paths = ["src", "tests"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+warn_unused_ignores = true
+no_implicit_optional = true
+files = ["src/ccr_data", "src/ccr_model", "src/reporting"]
+
+# Known type-checking debt (documented in README "Known limitations"): the pandas-heavy model modules of BP2-BP6
+# reuse variables across types. Their behaviour is covered by the 95 tests; type annotations are the next clean-up.
+[[tool.mypy.overrides]]
+module = ["ccr_model.bp2", "ccr_model.bp3", "ccr_model.bp4", "ccr_model.bp5", "ccr_model.bp6"]
+ignore_errors = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

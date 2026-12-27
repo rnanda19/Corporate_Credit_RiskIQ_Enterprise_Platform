@@ -1,0 +1,11 @@
+item,detail
+Dataset,"US public-company bankruptcy dataset (Lombardo et al., 2022)"
+Primary citation,"Lombardo, G., Pellegrino, M., Adosoglou, G., Cagnoni, S., Pardalos, P. M., & Poggi, A. (2022). Machine Learning for Bankruptcy Prediction in the American Stock Market: Dataset and Benchmarks. Future Internet, 14(8), 244. DOI (Digital Object Identifier) 10.3390/fi14080244"
+Repository and licence,https://github.com/sowide/bankruptcy_dataset - CC-BY-4.0 (Creative Commons Attribution 4.0): free to use with credit to the authors.
+Created by,"Academic researchers at the University of Parma (Italy) and the University of Florida (US). Not created, supplied or owned by any bank or financial institution."
+Coverage in this project,"Gold data version dv_e8e2f1a8a5bf: 8,971 companies, 78,682 company-years, 1999-2018, 609 defaulted companies. Scale built on out-of-fold PDs 2006-2014 (33,185 company-years, 337 defaults); tested on 2015-2017 (9,504 company-years, 82 defaults)."
+Files used,american_bankruptcy_dataset.csv (SHA-256 d64ed85ae786d751...) via the certified Gold dataset; grades from the BP1 champion's PDs.
+Default definition,Chapter 7 or Chapter 11 filing under the US Bankruptcy Code - not the Basel definition used by banks.
+Bank loan data?,"No. Yearly accounting figures of listed companies - no loans, limits, collateral, ratings or repayment history."
+Effect on results,"Fewer defaults than a bank would record, so grade PD levels are not directly transferable: recalibrate the grade PDs on the institution's own portfolio and default definition before any use."
+"Exposure, capital and pricing","Illustrative ASSUMPTIONS ($10.0M per company-year, supervisory foundation-IRB LGD 40%, 12% return-on-equity hurdle, 50 bp cost)."

@@ -1,0 +1,194 @@
+{
+  "notebook": "BP5_05_executive_report",
+  "generated_at_utc": "2026-12-27T13:20:18+00:00",
+  "verdict": "BP5 COMPLETE - VALIDATED AND PACKAGED (1 open finding, accepted with conditions)",
+  "content_sha256": "0ec54b090d09af2801c12fc8f0c5061a5574a4209ff56e91e31b80ea88ae8008",
+  "policy_sha256": "42108a939bba98d540bccfbab3e533cafdc9c24856591144a0e7a80fa65c312d",
+  "outputs": {
+    "word": "BP5_SBA_Loss_Calibration\\reports\\word\\BP5_Executive_Report.docx",
+    "excel": "BP5_SBA_Loss_Calibration\\reports\\excel\\BP5_Executive_Report.xlsx",
+    "powerpoint": "BP5_SBA_Loss_Calibration\\reports\\powerpoint\\BP5_Executive_Report.pptx",
+    "pdf": "BP5_SBA_Loss_Calibration\\reports\\pdf\\BP5_Executive_Report.pdf",
+    "html": "BP5_SBA_Loss_Calibration\\reports\\html\\BP5_Executive_Report.html",
+    "powerbi_pbix": "BP5_SBA_Loss_Calibration\\reports\\powerbi\\BP5_Power_BI_Dashboard.pbix",
+    "powerbi_guide": "BP5_SBA_Loss_Calibration\\reports\\powerbi\\BP5_PowerBI_build_guide.md"
+  },
+  "slides": 59,
+  "excel_sheets": 29,
+  "pdf_pages": 55,
+  "kpis": [
+    {
+      "label": "Real-loan LGD for the corporate book",
+      "value": "55.8%",
+      "note": "central (SBA loans over $1M); adopted in BP1, BP3 and BP4 (development 40%)",
+      "tone": "good"
+    },
+    {
+      "label": "BP3 average IFRS 9 provision at real-loan LGD",
+      "value": "$441.9M",
+      "note": "as now published in BP3; development $316.9M at 40% LGD (+39.5%)"
+    },
+    {
+      "label": "Test LGD: predicted vs realised",
+      "value": "+3.12 pp",
+      "note": "70.7% vs 67.6% on 14,308 FY2010-2014 charge-offs (limit +/-10 pp)",
+      "tone": "good"
+    },
+    {
+      "label": "Segments ranked correctly",
+      "value": "0.876",
+      "note": "Spearman, 16 size x term segments (limit 0.60)",
+      "tone": "good"
+    },
+    {
+      "label": "Downturn LGD at or above realised",
+      "value": "100%",
+      "note": "of segments on the test split (limit 80%)",
+      "tone": "good"
+    },
+    {
+      "label": "Better than the simple average",
+      "value": "25.2%",
+      "note": "loan-level error 0.164 vs 0.219"
+    },
+    {
+      "label": "Lender's share after the SBA guarantee",
+      "value": "24.5%",
+      "note": "of test losses; the SBA guarantee covers the rest"
+    },
+    {
+      "label": "Frozen criteria met",
+      "value": "10 of 10",
+      "note": "open findings: F-BP5-005 (monitoring)",
+      "tone": "good"
+    }
+  ],
+  "recommendations": [
+    {
+      "id": "R1",
+      "priority": "High",
+      "title": "Keep the real-loan LGD in the provision models and refresh it yearly",
+      "specific": "Keep the central real-loan LGD (55.8%) - adopted in place of 40% in the BP3 IFRS 9 and CECL provisions on 2026-12-27 - with the whole-book 71.4% as the conservative alternative, and re-estimate it each year.",
+      "measurable": "Average IFRS 9 provision $316.9M -> $441.9M; average CECL $369.6M -> $515.4M; report the change and its driver to the provision committee.",
+      "achievable": "Done once already: BP3 takes LGD as a single parameter and its provisions are exactly proportional to LGD.",
+      "relevant": "Closes F-BP5-001: the 40% assumption understated loss severity by about 16 points even against the largest SBA loans.",
+      "time_bound": "Each year, with the BP5 model refresh (first refresh with the next SBA release).",
+      "deadline": "Annual BP5 refresh",
+      "owner": "Finance (IFRS 9 / CECL) with Credit Risk Management",
+      "evidence": "BP5_04 re-statement"
+    },
+    {
+      "id": "R2",
+      "priority": "High",
+      "title": "Use the downturn LGD for stress testing and capital",
+      "specific": "Feed the downturn LGD (long-run plus the segment add-on) into the BP6 capital and stress-testing work; keep the long-run LGD for provisions.",
+      "measurable": "Downturn LGD 60.1% (loans over $1M) and 75.8% (whole book); at or above realised LGD in 100% of test segments.",
+      "achievable": "The LGD service returns the downturn LGD for every loan.",
+      "relevant": "Basel CRE36 and EBA guidance require a downturn LGD for capital.",
+      "time_bound": "In BP6 (next business problem).",
+      "deadline": "BP6",
+      "owner": "Capital Management with Credit Risk Modelling",
+      "evidence": "BP5_02 downturn add-on; BP5_03 C6"
+    },
+    {
+      "id": "R3",
+      "priority": "High",
+      "title": "Start recording the bank's own loss data",
+      "specific": "Record balance at default, every recovery and its date, workout costs and collateral sold for every defaulted corporate loan.",
+      "measurable": "Replace the two disclosed proxies (EAD = approved amount; gross losses without recoveries) with measured values; first internal LGD estimate once 100 defaults are resolved.",
+      "achievable": "Fields come from the workout system; one structured record per default.",
+      "relevant": "Real-loan SBA evidence is the best public proxy, but regulators expect LGD from the institution's own experience.",
+      "time_bound": "Data capture live within 6 months; first internal estimate within 24 months.",
+      "deadline": "6 months (capture)",
+      "owner": "Credit Risk Management (workout) with Data Engineering",
+      "evidence": "F-BP5-003; BP5_01 definitions"
+    },
+    {
+      "id": "R4",
+      "priority": "Medium",
+      "title": "Monitor the shifted recent book every quarter",
+      "specific": "Report the segment-mix PSI, predicted-LGD PSI and realised LGD of seasoned cohorts each quarter.",
+      "measurable": "Recent book segment-mix PSI 0.91 against the 0.25 limit (test split 0.20); trigger re-development if realised LGD of seasoned cohorts moves more than 5 pp from prediction.",
+      "achievable": "BP5_03 computes every figure from the certified SBA files in seconds.",
+      "relevant": "Condition on F-BP5-005; SR 26-2 / PRA SS1/23 ongoing monitoring.",
+      "time_bound": "First report at the end of the first full quarter; re-development at the first annual review.",
+      "deadline": "Quarterly",
+      "owner": "Model Risk Management (model monitoring)",
+      "evidence": "BP5_03 monitoring view"
+    },
+    {
+      "id": "R5",
+      "priority": "Medium",
+      "title": "Price and secure by what drives the loss",
+      "specific": "Reflect segment LGD in pricing and collateral policy: revolving lines and express programmes lose most; collateral and longer terms lower the loss.",
+      "measurable": "Test realised LGD: revolving 82.2% vs term 62.2%; collateral 63.4% vs none 75.1%; track risk-adjusted margin by segment.",
+      "achievable": "Segment LGD comes from the LGD service at origination.",
+      "relevant": "Expected loss = PD x LGD x EAD: the same PD carries very different losses by structure.",
+      "time_bound": "Pricing grid updated within 6 months.",
+      "deadline": "Within 6 months",
+      "owner": "Business lending with Credit Risk Management",
+      "evidence": "BP5_03 drivers"
+    },
+    {
+      "id": "R6",
+      "priority": "Medium",
+      "title": "Re-state the early-warning business case",
+      "specific": "Use the real-loan LGD in the BP4 early-warning business case and review-capacity decision.",
+      "measurable": "Loss in next-year defaults missed by both lists $52.0M -> $72.5M; saving at a 20% loss cut $11.2M -> $15.6M.",
+      "achievable": "Every BP4 dollar figure is proportional to LGD; the re-stated table is in this report.",
+      "relevant": "A higher LGD makes each default caught early worth more.",
+      "time_bound": "At the BP4 go-live decision.",
+      "deadline": "BP4 go-live",
+      "owner": "Credit Risk Management (watch-list committee)",
+      "evidence": "BP5_04 re-statement"
+    },
+    {
+      "id": "R7",
+      "priority": "Low",
+      "title": "Harden the LGD service for single-loan calls",
+      "specific": "Build services/bp5_lgd in CI (continuous integration); route origination through the batch endpoint or pre-built feature rows to cut per-call overhead.",
+      "measurable": "Single-loan p95 44.2 ms on the development laptop against a 50 ms limit (BP5_03 47.3 ms); target at most 25 ms in the container; parity 0; invalid input rejected (HTTP 422).",
+      "achievable": "Dockerfile and requirements are in the repository; batch scoring already runs at well under 1 ms per loan.",
+      "relevant": "The single-loan margin is thin; most time is fixed per-call overhead, not the model.",
+      "time_bound": "Within 4 weeks.",
+      "deadline": "Within 4 weeks",
+      "owner": "IT / MLOps (machine learning operations)",
+      "evidence": "BP5_03 service self-test; BP5_04 service"
+    },
+    {
+      "id": "R8",
+      "priority": "Low",
+      "title": "Refresh on each new SBA release once a year",
+      "specific": "Download the latest SBA release, certify it and re-run BP5_01-BP5_05 under a logged re-freeze.",
+      "measurable": "Data lock updated with new SHA-256 fingerprints; all 10 criteria re-tested; change logged in governance/policy_change_log.csv.",
+      "achievable": "BP5_01 downloads, verifies and certifies the files in about 4 minutes.",
+      "relevant": "SBA publishes quarterly; newer cohorts season and address F-BP5-005.",
+      "time_bound": "Annually, at the first annual review.",
+      "deadline": "Annually",
+      "owner": "Credit Risk Modelling; validated by Model Risk Management",
+      "evidence": "BP5_01 data lock"
+    }
+  ],
+  "timing_s": [
+    {
+      "section": "1 load results",
+      "seconds": 0.062
+    },
+    {
+      "section": "2 row data",
+      "seconds": 0.09
+    },
+    {
+      "section": "2b data source",
+      "seconds": 0.647
+    },
+    {
+      "section": "3 feed",
+      "seconds": 1.934
+    },
+    {
+      "section": "4 generate",
+      "seconds": 19.589
+    }
+  ]
+}

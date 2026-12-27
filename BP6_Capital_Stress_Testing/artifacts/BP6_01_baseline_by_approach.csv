@@ -1,0 +1,4 @@
+approach,exposure_usd,rwa_usd,average_rw_pct,rwa_after_output_floor_usd,capital_8pct_usd,floor_binds
+Standardised (unrated corporate 100%),31680000000.0,31680000000.0,100.0,31680000000.0,2534400000.0,False
+Foundation IRB (LGD 40%),31680000000.0,17813959479.13998,56.178052040747396,22968000000.0,1837440000.0,True
+Advanced IRB (BP5 downturn LGD 60.1%),31680000000.0,26751692663.01649,84.3640620357791,26751692663.01649,2140135413.0413191,False

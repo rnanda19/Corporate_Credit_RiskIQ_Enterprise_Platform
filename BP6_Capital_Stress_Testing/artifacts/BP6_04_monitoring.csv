@@ -1,0 +1,9 @@
+indicator,measure,amber,red,frequency
+Yearly default count vs model,realised defaults vs 99% interval and 99.9% capital quantile,outside 99% interval,above 99.9% quantile,yearly
+Severe-scenario CET1 ratio,stress engine on the current book,< 9.0%,< 7.0%,quarterly
+Reverse-stress probability Phi(z*),stress engine on the current book,> 5%,> 10%,quarterly
+SBA-replay CET1 ratio,stress engine; capital plan,< 7.0%,< 5.0%,quarterly
+G9-G10 realised vs expected defaults,grade-level back-test (F-BP6-007),realised > 1.5x expected,realised > 2x expected two years running,yearly
+Output floor,IRB RWA / 72.5% of standardised RWA,headroom < 10%,floor binds,quarterly
+Inputs lock,"BP2 scale, BP3 rho, BP5 LGD fingerprints",any input re-run,fingerprint mismatch,each run
+Capital service,p95 latency and parity,p95 > 25 ms,p95 > 50 ms or parity > 1e-9,each release

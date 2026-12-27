@@ -1,0 +1,139 @@
+{
+  "name": "C1 Doubling 10-grade",
+  "edges": [
+    0.001,
+    0.002,
+    0.004,
+    0.008,
+    0.016,
+    0.032,
+    0.064,
+    0.128,
+    0.256
+  ],
+  "n_grades": 10,
+  "floor": 0.0005,
+  "reg_factor": 1.1276848354020508,
+  "grades": [
+    {
+      "grade": 1,
+      "label": "G1",
+      "pd_band": "< 0.10%",
+      "lower": 0.0,
+      "upper": 0.001,
+      "pd_best_estimate": 0.0009834510007370758,
+      "pd_regulatory": 0.0011090227798921713
+    },
+    {
+      "grade": 2,
+      "label": "G2",
+      "pd_band": "0.10%-0.20%",
+      "lower": 0.001,
+      "upper": 0.002,
+      "pd_best_estimate": 0.0009834510007370758,
+      "pd_regulatory": 0.0011090227798921713
+    },
+    {
+      "grade": 3,
+      "label": "G3",
+      "pd_band": "0.20%-0.40%",
+      "lower": 0.002,
+      "upper": 0.004,
+      "pd_best_estimate": 0.0016918815001212462,
+      "pd_regulatory": 0.0019079091109840023
+    },
+    {
+      "grade": 4,
+      "label": "G4",
+      "pd_band": "0.40%-0.80%",
+      "lower": 0.004,
+      "upper": 0.008,
+      "pd_best_estimate": 0.007929570384077014,
+      "pd_regulatory": 0.008942056273376863
+    },
+    {
+      "grade": 5,
+      "label": "G5",
+      "pd_band": "0.80%-1.60%",
+      "lower": 0.008,
+      "upper": 0.016,
+      "pd_best_estimate": 0.017116787683908178,
+      "pd_regulatory": 0.019302341901939843
+    },
+    {
+      "grade": 6,
+      "label": "G6",
+      "pd_band": "1.60%-3.20%",
+      "lower": 0.016,
+      "upper": 0.032,
+      "pd_best_estimate": 0.031663399490783076,
+      "pd_regulatory": 0.03570633544303309
+    },
+    {
+      "grade": 7,
+      "label": "G7",
+      "pd_band": "3.20%-6.40%",
+      "lower": 0.032,
+      "upper": 0.064,
+      "pd_best_estimate": 0.05328376653669992,
+      "pd_regulatory": 0.060087295496539746
+    },
+    {
+      "grade": 8,
+      "label": "G8",
+      "pd_band": "6.40%-12.80%",
+      "lower": 0.064,
+      "upper": 0.128,
+      "pd_best_estimate": 0.09155662123190415,
+      "pd_regulatory": 0.10324701334386774
+    },
+    {
+      "grade": 9,
+      "label": "G9",
+      "pd_band": "12.80%-25.60%",
+      "lower": 0.128,
+      "upper": 0.256,
+      "pd_best_estimate": 0.1311801949509719,
+      "pd_regulatory": 0.1479299165512957
+    },
+    {
+      "grade": 10,
+      "label": "G10",
+      "pd_band": ">= 25.60%",
+      "lower": 0.256,
+      "upper": 1.0,
+      "pd_best_estimate": 0.1560180047516143,
+      "pd_regulatory": 0.17593913800808053
+    },
+    {
+      "grade": 11,
+      "label": "D",
+      "pd_band": "defaulted",
+      "lower": 1.0,
+      "upper": 1.0,
+      "pd_best_estimate": 1.0,
+      "pd_regulatory": 1.0
+    }
+  ],
+  "model_id": "CCR-BP2-MS-001",
+  "estimator": "empirical_jeffreys",
+  "recalibration_method": "none",
+  "policy_sha256": "55a334b061cc4173be6e0714171e11efbb06799270f16ebd7a0abb381f8d91bc",
+  "bp1_model_fingerprint": "cff7ac85256fc10e5715c1d24c164e124ac7f7003b9ccbb0db48ce01e79987c4",
+  "bp1_model_id": "CCR-BP1-PD-001",
+  "data_version": "dv_e8e2f1a8a5bf",
+  "development": {
+    "years": [
+      2006,
+      2014
+    ],
+    "rows": 33185,
+    "defaults": 337
+  },
+  "long_run_avg_1y_dr": 0.009265,
+  "regulatory_lra_with_moc": 0.010448,
+  "created_utc": "2026-12-20T09:36:24+00:00",
+  "assignment": "grade = band [lower, upper) containing the recalibrated PD (recalibration layer applied to the BP1 best-estimate PD; method 'none' = BP1 PD unchanged); D = defaulted",
+  "library": "src/ccr_model/bp2.py (assign_grade, apply_scale)",
+  "scale_sha256": "79d35e4a2524802ccac02c7cec68803be4584251bc525a5f25986d3485aa12e8"
+}

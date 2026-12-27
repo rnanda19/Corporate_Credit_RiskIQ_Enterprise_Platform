@@ -1,0 +1,3 @@
+horizon,rows,realised_loss,ecl,realised_over_ecl,note
+1,9504,328000000.00000006,392187658.1152011,0.836,12-month ECL (discounted) vs 1-year realised
+3,3336,316000000.0,396321184.61253965,0.797,lifetime ECL (discounted) vs 3-year realised

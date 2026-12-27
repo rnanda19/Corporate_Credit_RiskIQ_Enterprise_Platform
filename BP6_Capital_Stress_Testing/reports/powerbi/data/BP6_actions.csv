@@ -1,0 +1,6 @@
+action,exposure_change_usd_m,rwa_usd_m,start_ratio_pct,severe_cet1_pct,sba_replay_cet1_pct,z_star,probability_phi_pct,extra_cet1_vs_current_usd_m,annual_cost_usd_m,el_change_usd_m
+A0 Current position,0.0,26751.7,12.0,9.666,5.314,-1.4580941857966567,7.241,0.0,0.0,0.0
+A1 Raise CET1 to the SBA-replay requirement,0.0,26751.7,15.152,12.306,7.0,-1.9124206316915608,2.791,843.1,101.2,0.0
+A2 Run down 50% of G7-G10 exposure,-785.0,24842.5,12.922,10.491,5.784,-1.5927023921444443,5.561,0.0,0.0,-35.2
+A3 Run down 50% of G6-G10 exposure,-1543.3,23476.5,13.674,11.135,6.168,-1.6962430296632838,4.492,0.0,0.0,-48.6
+A4 A3 plus the remaining capital top-up,-1543.3,23476.5,15.279,12.477,7.0,-1.9124206313000005,2.791,376.8,45.2,-48.6

@@ -1,0 +1,147 @@
+{
+  "notebook": "BP1_04_impact_reporting_packaging",
+  "verdict": "BP1 COMPLETE - VALIDATED AND PACKAGED",
+  "generated_at_utc": "2026-12-11T13:30:35+00:00",
+  "champion": "LightGBM (monotone)",
+  "model_fingerprint": "cff7ac85256fc10e5715c1d24c164e124ac7f7003b9ccbb0db48ce01e79987c4",
+  "decision_value": [
+    {
+      "decline_rate_pct": 1,
+      "declined": 95,
+      "model_defaults_caught": 21,
+      "model_share_caught_pct": 25.6,
+      "altman_defaults_caught": 3,
+      "altman_share_caught_pct": 3.7,
+      "extra_defaults_caught": 18,
+      "model_good_declined": 74,
+      "altman_good_declined": 92,
+      "model_loss_avoided_usd": 84000000.0,
+      "model_margin_forgone_usd": 14800000.0,
+      "model_net_value_usd": 69200000.0,
+      "altman_net_value_usd": -6400000.0,
+      "benefit_vs_altman_usd": 75600000.0
+    },
+    {
+      "decline_rate_pct": 2,
+      "declined": 190,
+      "model_defaults_caught": 29,
+      "model_share_caught_pct": 35.4,
+      "altman_defaults_caught": 4,
+      "altman_share_caught_pct": 4.9,
+      "extra_defaults_caught": 25,
+      "model_good_declined": 161,
+      "altman_good_declined": 186,
+      "model_loss_avoided_usd": 116000000.0,
+      "model_margin_forgone_usd": 32200000.0,
+      "model_net_value_usd": 83800000.0,
+      "altman_net_value_usd": -21200000.0,
+      "benefit_vs_altman_usd": 105000000.0
+    },
+    {
+      "decline_rate_pct": 5,
+      "declined": 475,
+      "model_defaults_caught": 48,
+      "model_share_caught_pct": 58.5,
+      "altman_defaults_caught": 9,
+      "altman_share_caught_pct": 11.0,
+      "extra_defaults_caught": 39,
+      "model_good_declined": 427,
+      "altman_good_declined": 466,
+      "model_loss_avoided_usd": 192000000.0,
+      "model_margin_forgone_usd": 85400000.0,
+      "model_net_value_usd": 106600000.0,
+      "altman_net_value_usd": -57200000.0,
+      "benefit_vs_altman_usd": 163800000.0
+    },
+    {
+      "decline_rate_pct": 10,
+      "declined": 950,
+      "model_defaults_caught": 62,
+      "model_share_caught_pct": 75.6,
+      "altman_defaults_caught": 22,
+      "altman_share_caught_pct": 26.8,
+      "extra_defaults_caught": 40,
+      "model_good_declined": 888,
+      "altman_good_declined": 928,
+      "model_loss_avoided_usd": 248000000.0,
+      "model_margin_forgone_usd": 177600000.0,
+      "model_net_value_usd": 70400000.0,
+      "altman_net_value_usd": -97600000.0,
+      "benefit_vs_altman_usd": 168000000.0
+    },
+    {
+      "decline_rate_pct": 15,
+      "declined": 1426,
+      "model_defaults_caught": 71,
+      "model_share_caught_pct": 86.6,
+      "altman_defaults_caught": 38,
+      "altman_share_caught_pct": 46.3,
+      "extra_defaults_caught": 33,
+      "model_good_declined": 1355,
+      "altman_good_declined": 1388,
+      "model_loss_avoided_usd": 284000000.0,
+      "model_margin_forgone_usd": 271000000.0,
+      "model_net_value_usd": 13000000.0,
+      "altman_net_value_usd": -125600000.0,
+      "benefit_vs_altman_usd": 138600000.0
+    },
+    {
+      "decline_rate_pct": 20,
+      "declined": 1901,
+      "model_defaults_caught": 74,
+      "model_share_caught_pct": 90.2,
+      "altman_defaults_caught": 53,
+      "altman_share_caught_pct": 64.6,
+      "extra_defaults_caught": 21,
+      "model_good_declined": 1827,
+      "altman_good_declined": 1848,
+      "model_loss_avoided_usd": 296000000.0,
+      "model_margin_forgone_usd": 365400000.0,
+      "model_net_value_usd": -69400000.0,
+      "altman_net_value_usd": -157600000.0,
+      "benefit_vs_altman_usd": 88200000.0
+    }
+  ],
+  "capital": {
+    "avg_irb_rw": 0.5945846785076307,
+    "capital_irb_usd": 4520746227.629219,
+    "capital_sa_usd": 7603200000.0
+  },
+  "portfolio_scale": {
+    "liabilities_of_flagged_usd": 536613848000.0,
+    "liabilities_of_flagged_defaulters_usd": 87063621999.99998,
+    "liabilities_all_defaulters_usd": 95531935000.0
+  },
+  "manifest_files": 61,
+  "timing_s": [
+    {
+      "section": "1 entry checks",
+      "seconds": 2.417
+    },
+    {
+      "section": "2 data",
+      "seconds": 0.153
+    },
+    {
+      "section": "3 decision value",
+      "seconds": 0.042
+    },
+    {
+      "section": "4 capital",
+      "seconds": 0.024
+    },
+    {
+      "section": "5 reason codes + scale",
+      "seconds": 0.018
+    },
+    {
+      "section": "6 model card",
+      "seconds": 0.004
+    },
+    {
+      "section": "7 executive outputs",
+      "seconds": 2.519
+    }
+  ],
+  "total_seconds": 5.55
+}

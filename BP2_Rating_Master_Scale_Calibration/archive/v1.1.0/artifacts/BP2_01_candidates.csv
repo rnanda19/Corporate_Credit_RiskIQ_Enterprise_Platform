@@ -1,0 +1,5 @@
+candidate,grades,first_boundary_pct,last_boundary_pct,ratio,boundaries_pct,note
+C1 Doubling 10-grade,10,0.1,25.6,2.0,"0.1, 0.2, 0.4, 0.8, 1.6, 3.2, 6.4, 12.8, 25.6",PD band doubles from grade to grade; industry-familiar bank-wide scale
+C2 Tripling 7-grade,7,0.15,36.45,3.0,"0.15, 0.45, 1.35, 4.05, 12.2, 36.4",Basel minimum of 7 non-default grades; most statistical power per grade
+C3 Root-2 16-grade,16,0.1,12.8,1.4142,"0.1, 0.141, 0.2, 0.283, 0.4, 0.566, 0.8, 1.13, 1.6, 2.26, 3.2, 4.53, 6.4, 9.05, 12.8",notch-style granularity (two notches per doubling); least power per grade
+C4 Data-driven 10-grade,10,,,,set in BP2_02 from development PDs (5th-99th percentile),geometric between the 5th and 99th percentile of development PDs (portfolio-specific)

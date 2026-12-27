@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+:root{
+  color-scheme: light;
+  --page:#f4f6fa; --surface:#ffffff; --surface-2:#f8f9fb; --ink:#191919; --ink-2:#5f6672; --grid:#e7e7e7; --axis:#c2c2c2;
+  --border:rgba(11,11,11,.09); --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06);
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --muted:#9aa1ab;
+  --good:#0aac23; --warning:#fbb315; --serious:#f18a59; --critical:#dc3c3d; --good-text:#006c10;
+  --hero-a:#0e3d7e; --hero-b:#1757ac; --hero-c:#257de0; --accent:#257de0;
+  --radius:14px;
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --page:#0b0b0b; --surface:#191919; --surface-2:#202124; --ink:#efefef; --ink-2:#9c9c9c; --grid:#303030; --axis:#474747;
+  --border:rgba(255,255,255,.10); --shadow:0 1px 2px rgba(0,0,0,.5),0 8px 24px rgba(0,0,0,.35);
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --muted:#6f747c; --good-text:#53c556;
+  --hero-a:#07152c; --hero-b:#0e3d7e; --hero-c:#1b64be;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--page);color:var(--ink);line-height:1.45}
+.hero{position:relative;overflow:hidden;color:#fff;padding:34px 40px 30px;
+  background:linear-gradient(120deg,var(--hero-a),var(--hero-b),var(--hero-c),var(--hero-b));background-size:300% 300%;animation:flow 18s ease infinite}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes flow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.14),transparent 45%);pointer-events:none}
+.hero h1{margin:0 0 6px;font-size:30px;font-weight:700;letter-spacing:-.01em}
+.hero p{margin:0;opacity:.88;max-width:980px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:12.5px;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.22)}
+.verdict{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:8px 14px;border-radius:10px;font-weight:650;font-size:14px;background:#fff;color:#111;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.verdict .dot{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px}
+.topbtns{position:absolute;right:28px;top:24px;display:flex;gap:8px;z-index:2}
+.btn{cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--ink);padding:7px 12px;border-radius:9px;font:inherit;font-size:13px}
+.hero .btn{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.3)}
+.btn:hover{filter:brightness(1.06)}
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--border);display:flex;gap:2px;padding:0 28px;overflow-x:auto}
+nav.tabs a{padding:13px 14px;color:var(--ink-2);text-decoration:none;font-size:14px;border-bottom:2px solid transparent;white-space:nowrap}
+nav.tabs a.active,nav.tabs a:hover{color:var(--ink);border-bottom-color:var(--accent)}
+.filters{position:sticky;top:46px;z-index:19;background:color-mix(in srgb,var(--page) 88%,transparent);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--border);padding:10px 28px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.fgroup{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fgroup label.t{font-size:12px;color:var(--ink-2);text-transform:uppercase;letter-spacing:.04em;margin-right:2px}
+.pill{cursor:pointer;user-select:none;font-size:12.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--ink-2);transition:all .15s}
+.pill.on{background:var(--accent);border-color:var(--accent);color:#fff}
+select.sel{font:inherit;font-size:13px;padding:5px 8px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--ink)}
+input[type=range]{accent-color:var(--accent);width:150px}
+.inview{margin-left:auto;font-size:13px;color:var(--ink-2)}
+main{padding:22px 28px 60px;max-width:1500px;margin:0 auto}
+section{scroll-margin-top:110px;margin-bottom:34px}
+section>h2{font-size:19px;margin:0 0 4px}
+section>p.lead{margin:0 0 14px;color:var(--ink-2);max-width:1100px}
+.grid{display:grid;gap:14px}
+.k4{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.c2{grid-template-columns:repeat(auto-fit,minmax(480px,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px}
+.card h3{margin:0 0 2px;font-size:14.5px}
+.card .sub{font-size:12.5px;color:var(--ink-2);margin-bottom:8px}
+.kpi .lab{font-size:12.5px;color:var(--ink-2)}
+.kpi .val{font-size:30px;font-weight:700;letter-spacing:-.02em;margin:4px 0 2px}
+.kpi .note{font-size:12px;color:var(--ink-2)}
+.status{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600}
+.status i{font-style:normal;width:16px;height:16px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-size:10px}
+.chart{width:100%;height:330px}
+.chart.tall{height:400px}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.reveal.shown{opacity:1;transform:none}
+table.dt{width:100%;border-collapse:collapse;font-size:13px}
+table.dt th{position:sticky;top:0;background:var(--surface-2);text-align:left;font-weight:600;color:var(--ink-2);padding:8px 10px;border-bottom:1px solid var(--border);cursor:pointer;white-space:nowrap}
+table.dt th:hover{color:var(--ink)}
+table.dt td{padding:7px 10px;border-bottom:1px solid var(--border);vertical-align:top;font-variant-numeric:tabular-nums}
+table.dt tr:hover td{background:var(--surface-2)}
+.tablewrap{max-height:420px;overflow:auto;border-radius:10px;border:1px solid var(--border)}
+.tools{display:flex;gap:8px;align-items:center;margin:0 0 8px}
+.tools input{font:inherit;font-size:13px;padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--ink);min-width:240px}
+.whatif{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:13px;margin-bottom:10px}
+.whatif input{width:110px;font:inherit;padding:5px 8px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--ink)}
+.tag{font-size:11px;padding:2px 7px;border-radius:6px;background:var(--surface-2);border:1px solid var(--border);color:var(--ink-2)}
+footer{padding:22px 28px;color:var(--ink-2);font-size:12.5px;border-top:1px solid var(--border);background:var(--surface)}
+.srcline{margin-top:14px;font-size:12.5px;opacity:.9;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.srcline b{font-weight:650}
+.callout{border-left:5px solid var(--s2);background:color-mix(in srgb,var(--s2) 7%,var(--surface));margin:0 0 14px}
+.callout h3{display:flex;align-items:center;gap:8px;font-size:15px}
+.callout p{margin:6px 0 10px;max-width:1250px}
+.facts{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.fact{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:9px 12px}
+.fact .l{font-size:11.5px;color:var(--ink-2);text-transform:uppercase;letter-spacing:.03em}
+.fact .v{font-size:15px;font-weight:650;margin-top:2px}
+.linkbtn{cursor:pointer;background:none;border:0;color:var(--accent);font:inherit;font-size:13px;padding:0;text-decoration:underline}
+.srcbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:10px;align-items:center;padding:6px 28px;font-size:12px;
+  color:var(--ink-2);background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--border)}
+.srcbar span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body{padding-bottom:34px}
+dialog#aboutDlg{max-width:820px;width:92vw;border:1px solid var(--border);border-radius:16px;padding:22px 24px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+dialog#aboutDlg::backdrop{background:rgba(10,20,40,.45);backdrop-filter:blur(2px)}
+dialog#aboutDlg h3{margin:0 0 8px}
+table.kv td:first-child{font-weight:600;white-space:nowrap;width:220px;color:var(--ink)}
+.recgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(520px,1fr))}
+.rec{position:relative;overflow:hidden}
+.rec .top{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px}
+.rec .rid{font-weight:700;color:var(--ink-2);font-size:13px;min-width:34px}
+.rec h4{margin:0;font-size:15px;flex:1}
+.prio{font-size:11.5px;font-weight:650;padding:3px 9px;border-radius:999px;color:#fff;white-space:nowrap}
+.smart{display:grid;grid-template-columns:30px 104px 1fr;gap:6px 10px;align-items:start;font-size:13px}
+.smart .ltr{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:var(--hero-b)}
+.smart .nm{font-weight:600;padding-top:3px}
+.smart .tx{padding-top:3px}
+.rec .foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:12px;color:var(--ink-2)}
+.rec::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--pc)}
+.recbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+ul.tight{margin:6px 0 0 18px;padding:0}
+@media (max-width:700px){.c2{grid-template-columns:1fr}.hero{padding:24px}}
+@media print{nav.tabs,.filters,.topbtns,.srcbar{display:none}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="topbtns"><button class="btn" id="aboutBtn" title="Where the data comes from">&#9432; About the data</button><button class="btn" id="themeBtn" title="Switch light or dark theme">Dark theme</button><button class="btn" onclick="window.print()">Print / PDF</button></div>
+  <h1 id="title"></h1>
+  <p id="subtitle"></p>
+  <div class="verdict" id="verdict"></div>
+  <div class="meta" id="meta"></div>
+  <div class="srcline" id="srcLine"></div>
+</header>
+<nav class="tabs" id="tabs">
+  <a href="#overview" class="active">Overview</a><a href="#recommendations">Recommendations</a><a href="#tiers">Alert tiers</a><a href="#lists">Watch list vs alerts</a>
+  <a href="#workload">Review workload</a><a href="#loss">Loss view</a><a href="#segments">Sectors and reasons</a><a href="#tradeoff">Alert share trade-off</a>
+  <a href="#built">How it was built</a><a href="#governance">Governance</a><a href="#source">Data source</a><a href="#data">Data explorer</a>
+</nav>
+<div class="filters" id="filters">
+  <div class="fgroup"><label class="t">Year</label><span id="fYear"></span></div>
+  <div class="fgroup"><label class="t">Tier</label><span id="fTier"></span></div>
+  <div class="fgroup"><label class="t">BP2 watch list</label><span id="fWL"></span></div>
+  <div class="fgroup"><label class="t">Size band</label><span id="fSize"></span></div>
+  <div class="fgroup"><label class="t">Sector</label><select class="sel" id="fSector"></select></div>
+  <button class="btn" id="resetBtn">Reset filters</button>
+  <span class="inview" id="inview"></span>
+</div>
+<main>
+  <section id="overview">
+    <h2>Overview</h2><p class="lead" id="headline"></p>
+    <div class="card callout reveal" id="aboutCard" hidden></div>
+    <div class="grid k4" id="kpis"></div>
+  </section>
+  <section id="recommendations">
+    <h2>SMART recommendations</h2>
+    <p class="lead">Specific, Measurable, Achievable, Relevant and Time-bound. Targets come from the results in this report; dates are proposed and start from model approval.</p>
+    <div class="recbar"><label class="t" style="font-size:12px;color:var(--ink-2);text-transform:uppercase">Priority</label><span id="fPrio"></span>
+      <select class="sel" id="fOwner"><option value="">All owners</option></select><span class="tag" id="recCount"></span></div>
+    <div class="recgrid" id="recGrid"></div>
+  </section>
+  <section id="tiers">
+    <h2>Alert tiers: who is flagged, and do they default?</h2>
+    <p class="lead" id="tierLead"></p>
+    <div class="grid c2">
+      <div class="card reveal"><h3>Next-year default rate by tier (filtered)</h3><div class="sub">Bars: default rate; labels: defaults / company-years</div><div class="chart" id="chTier"></div></div>
+      <div class="card reveal"><h3>Alert share by year</h3><div class="sub">Bars: alerted; line: on the BP2 watch list; dashed: frozen 12% ceiling</div><div class="chart" id="chVol"></div></div>
+    </div>
+    <div class="card reveal" style="margin-top:14px"><h3>Tier actions</h3><div id="tActions"></div></div>
+  </section>
+  <section id="lists">
+    <h2>The BP2 watch list, the alerts and both together</h2>
+    <p class="lead" id="listLead"></p>
+    <div class="grid k4" id="listKpis"></div>
+    <div class="card reveal" style="margin-top:14px"><h3>Defaults caught by each list (filtered)</h3><div class="sub">Next-year defaults and defaults in the second year only (2015-2016, closed 2-year window)</div><div class="chart" id="chLists"></div></div>
+  </section>
+  <section id="workload">
+    <h2>Credit-review workload</h2>
+    <p class="lead">Review hours per tier are ASSUMPTIONS - change them to size the team. Watch-list companies that are not alerted are reviewed as usual.</p>
+    <div class="whatif card reveal">
+      <span><b>What-if</b> <span class="tag">ASSUMPTION</span></span>
+      <label>Red (h) <input type="number" id="hRed" min="0" step="1"></label>
+      <label>Amber (h) <input type="number" id="hAmber" min="0" step="1"></label>
+      <label>Watch (h) <input type="number" id="hWatch" min="0" step="0.5"></label>
+      <label>Watch list only (h) <input type="number" id="hWL" min="0" step="0.5"></label>
+      <label>Analyst hours / year <input type="number" id="hFTE" min="100" step="50"></label>
+    </div>
+    <div class="grid c2" style="margin-top:14px">
+      <div class="card reveal"><h3>Review hours by year and tier (filtered)</h3><div class="sub">Line: analysts needed (FTE)</div><div class="chart" id="chWork"></div></div>
+      <div class="card reveal"><h3>Workload table</h3><div id="tWork"></div></div>
+    </div>
+  </section>
+  <section id="loss">
+    <h2>Defaults caught and missed in dollar terms</h2>
+    <p class="lead" id="capLead"></p>
+    <div class="whatif card reveal">
+      <span><b>What-if</b> <span class="tag">ASSUMPTION</span></span>
+      <label>Exposure per company-year ($M) <input type="number" id="wExp" min="0.1" step="0.5"></label>
+      <label>LGD (%) <input type="number" id="wLgd" min="1" max="100" step="0.1"></label>
+      <label>Loss cut by an early review (%) <input type="number" id="wCut" min="0" max="100" step="5"></label>
+    </div>
+    <div class="grid k4" id="lossKpis" style="margin-top:14px"></div>
+    <div class="card reveal" style="margin-top:14px"><h3>Loss in defaults caught vs missed (filtered)</h3><div class="chart" id="chLoss"></div></div>
+  </section>
+  <section id="segments">
+    <h2>Sectors, size and the signals behind the alerts</h2>
+    <div class="grid c2">
+      <div class="card reveal"><h3>Most frequent reasons among alerted defaulters (filtered)</h3><div class="sub">Top-3 signal reasons per alert</div><div class="chart tall" id="chReasons"></div></div>
+      <div class="card reveal"><h3>By sector (filtered)</h3><div id="tSector"></div></div>
+    </div>
+  </section>
+  <section id="tradeoff">
+    <h2>Alert share vs defaults caught</h2>
+    <p class="lead">A governance view for capacity planning. The frozen 10% development share is circled; choosing another share on the test years would be tuning on the test, so any change goes through the first annual review on development data.</p>
+    <div class="grid c2">
+      <div class="card reveal"><h3>Trade-off on 2015-2017</h3><div class="chart" id="chTrade"></div></div>
+      <div class="card reveal"><h3>Trade-off table</h3><div id="tTrade"></div></div>
+    </div>
+  </section>
+  <section id="built">
+    <h2>How the model was built</h2>
+    <p class="lead" id="builtLead"></p>
+    <div class="grid c2">
+      <div class="card reveal"><h3>Candidates on expanding time folds (development)</h3><div class="sub">Next-year defaults caught by alerts in each validation year</div><div class="chart" id="chFolds"></div></div>
+      <div class="card reveal"><h3>What drives the score</h3><div class="sub">Mean absolute contribution on development; colour = signal group</div><div class="chart tall" id="chImp"></div></div>
+    </div>
+    <div class="card reveal" style="margin-top:14px"><h3>Candidate eligibility (frozen BP4_01 rules)</h3><div id="tCand"></div></div>
+  </section>
+  <section id="governance">
+    <h2>Governance</h2>
+    <p class="lead" id="govLead"></p>
+    <div class="card reveal"><h3>Frozen criteria on the test split</h3><div id="tCrit"></div></div>
+    <div class="grid c2" style="margin-top:14px">
+      <div class="card reveal"><h3>Findings register</h3><div id="tFind"></div></div>
+      <div class="card reveal"><h3>Model card</h3><div id="tCard"></div></div>
+    </div>
+    <div class="card reveal" style="margin-top:14px"><h3>Regulatory map</h3><div id="tReg"></div></div>
+  </section>
+  <section id="source">
+    <h2>Data source, definitions and limitations</h2>
+    <p class="lead" id="srcLead"></p>
+    <div class="card reveal"><h3 id="srcTitle"></h3><div id="tSource"></div></div>
+    <div class="grid c2" style="margin-top:14px" id="covGrid">
+      <div class="card reveal"><h3 id="covTitle"></h3><div class="sub" id="covNote"></div><div class="chart tall" id="chCov"></div></div>
+      <div class="card reveal"><h3>Coverage table</h3><div class="sub">Gold dataset, all years; click a column to sort</div><div id="tCov"></div></div>
+    </div>
+  </section>
+  <section id="data">
+    <h2>Data explorer</h2>
+    <p class="lead">Filtered 2015-2017 company-years, highest early-warning score first. Click a column to sort; search any text.</p>
+    <div class="card"><div class="tools"><input id="search" placeholder="Search sector, tier, reason..."><span class="tag" id="dataCount"></span></div><div id="tData"></div></div>
+  </section>
+</main>
+<footer id="footer"></footer>
+<div class="srcbar" id="srcBar" hidden><span id="srcBarTxt"></span><button class="linkbtn" id="srcBarBtn">Details</button></div>
+<dialog id="aboutDlg"><h3 id="dlgTitle"></h3><p id="dlgText"></p><div class="facts" id="dlgFacts"></div><p style="margin-top:14px"><button class="linkbtn" id="dlgGo">Open the full data-source section</button></p><form method="dialog" style="text-align:right"><button class="btn">Close</button></form></dialog>
+<script>/*__ECHARTS__*/</script>
+<script>
+const D = /*__DATA__*/;
+const $ = s => document.querySelector(s);
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const fmtPct = (x, d=1) => (x==null||isNaN(x)) ? "n/a" : (100*x).toFixed(d)+"%";
+const money = usd => { if(usd==null||isNaN(usd)) return "n/a"; const a=Math.abs(usd), s=usd<0?"-":""; return a>=1e9? s+"$"+(a/1e9).toFixed(2)+"B" : a>=1e6? s+"$"+(a/1e6).toFixed(1)+"M" : s+"$"+Math.round(a).toLocaleString(); };
+const R = D.rows, N = R.year.length, TIERS = ["Red","Amber","Watch","No alert"], TIDX = {0:"No alert",1:"Watch",2:"Amber",3:"Red"};
+const IDX = Array.from({length:N}, (_,i)=>i);
+const A0 = D.assumptions;
+const state = {year:new Set(D.domains.year), tier:new Set(TIERS), wl:new Set(["On","Off"]), size:new Set(D.domains.size), sector:"",
+               h:{Red:A0.hours.Red, Amber:A0.hours.Amber, Watch:A0.hours.Watch, WL:A0.watch_list_hours}, fte:A0.analyst_hours,
+               exp:A0.exposure/1e6, lgd:100*A0.lgd, cut:20};
+const tierOf = i => TIDX[R.t[i]];
+function filtered(){ return IDX.filter(i => state.year.has(R.year[i]) && state.tier.has(tierOf(i)) && state.wl.has(R.wl[i]?"On":"Off")
+  && state.size.has(R.size[i]) && (!state.sector || R.sector[i]===state.sector)); }
+const charts = {};
+function mk(id){ const el=document.getElementById(id); if(charts[id]) charts[id].dispose(); charts[id]=echarts.init(el, null, {renderer:"canvas"}); return charts[id]; }
+function base(){ return {animationDuration:900, animationEasing:"cubicOut", textStyle:{fontFamily:'system-ui,-apple-system,"Segoe UI",sans-serif', color:css("--ink")},
+  grid:{left:64, right:52, top:40, bottom:48}, tooltip:{trigger:"axis", backgroundColor:css("--surface"), borderColor:css("--border"), textStyle:{color:css("--ink")}},
+  legend:{top:4, textStyle:{color:css("--ink-2")}}}; }
+const one = o => Object.assign(o, {legend:{show:false}});
+function ax(name, extra={}){ return Object.assign({name, nameLocation:"middle", nameGap:30, nameTextStyle:{color:css("--ink-2")}, axisLine:{lineStyle:{color:css("--axis")}},
+  axisLabel:{color:css("--ink-2")}, splitLine:{lineStyle:{color:css("--grid")}}}, extra); }
+const bar = (name, data, color, extra={}) => Object.assign({name, type:"bar", data, barMaxWidth:30, itemStyle:{color, borderRadius:[4,4,0,0]}}, extra);
+const line = (name, data, color, extra={}) => Object.assign({name, type:"line", data, smooth:false, symbol:"circle", symbolSize:6, lineStyle:{width:2, color}, itemStyle:{color}}, extra);
+const TCOL = () => ({Red:css("--critical"), Amber:"#dd6b20", Watch:css("--warning"), "No alert":css("--muted"), WL:"#a0aec0"});
+function tile(el, lab, val, note, fmt, tone){ const d=document.createElement("div"); d.className="card kpi reveal shown";
+  d.innerHTML=`<div class="lab">${lab}</div><div class="val" data-v="${val}">0</div><div class="note">${note||""}</div>`; el.appendChild(d);
+  const v=d.querySelector(".val"), t0=performance.now(), dur=900; const step=t=>{ const p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,3); v.textContent=fmt(isNaN(val)?NaN:val*e); if(p<1) requestAnimationFrame(step); else v.textContent=fmt(val); }; requestAnimationFrame(step);
+  if(tone){ v.insertAdjacentHTML("afterend", statusTag(tone)); } }
+function statusTag(t){ const m={good:["var(--good)","✓","Pass"],warning:["var(--warning)","!","Watch"],critical:["var(--critical)","✕","Fail"]}[t]; return m?`<span class="status"><i style="background:${m[0]}">${m[1]}</i>${m[2]}</span>`:""; }
+// ---------- tables
+function table(el, cols, rows, opts={}){ let sortK=null, asc=true; const q=opts.search?opts.search():"";
+  const render=()=>{ let rs=rows.filter(r=>!q || cols.some(c=>String(r[c.k]??"").toLowerCase().includes(q)));
+    if(sortK!=null) rs=[...rs].sort((a,b)=>{const x=a[sortK],y=b[sortK]; return (x>y?1:x<y?-1:0)*(asc?1:-1);});
+    if(opts.limit) rs=rs.slice(0,opts.limit);
+    el.innerHTML=`<div class="tablewrap"><table class="dt"><thead><tr>${cols.map(c=>`<th data-k="${c.k}">${c.t}${sortK===c.k?(asc?" ▲":" ▼"):""}</th>`).join("")}</tr></thead><tbody>${
+      rs.map(r=>`<tr>${cols.map(c=>`<td>${c.f?c.f(r[c.k],r):(r[c.k]??"")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    el.querySelectorAll("th").forEach(th=>th.onclick=()=>{ const k=th.dataset.k; asc = sortK===k ? !asc : false; sortK=k; render(); }); };
+  render(); }
+const passCell = v => v===true||v==="True" ? statusTag("good") : (v===false||v==="False" ? statusTag("critical") : String(v));
+// ---------- header + static content
+function header(){ $("#title").textContent=D.title; $("#subtitle").textContent=D.subtitle;
+  const t=D.verdict_tone, col={good:"var(--good)",warning:"var(--warning)",critical:"var(--critical)"}[t]||"var(--muted)";
+  $("#verdict").innerHTML=`<span class="dot" style="background:${col}">${t==="good"?"✓":t==="critical"?"✕":"!"}</span>${D.verdict}`;
+  $("#meta").innerHTML=D.meta.map(m=>`<span class="chip">${m}</span>`).join(""); $("#headline").textContent=D.headline;
+  $("#capLead").textContent=D.capital_note;
+  $("#footer").innerHTML=D.footer.map(x=>`<div>${x}</div>`).join(""); dataSource(); recommendations(); }
+const esc = t => String(t??"").replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function recommendations(){ const RS=D.recommendations; if(!RS||!RS.length){ const s=document.getElementById("recommendations"); if(s) s.style.display="none"; const a=document.querySelector('nav.tabs a[href="#recommendations"]'); if(a) a.remove(); return; }
+  const PC={High:"var(--critical)",Medium:"var(--warning)",Low:"var(--s1)"}, SM=[["specific","S","Specific"],["measurable","M","Measurable"],["achievable","A","Achievable"],["relevant","R","Relevant"],["time_bound","T","Time-bound"]];
+  const prios=[...new Set(RS.map(r=>r.priority))], st=new Set(prios); const owners=[...new Set(RS.map(r=>r.owner).filter(Boolean))];
+  owners.forEach(o=>$("#fOwner").insertAdjacentHTML("beforeend",`<option>${esc(o)}</option>`));
+  const draw=()=>{ const ow=$("#fOwner").value, rs=RS.filter(r=>st.has(r.priority)&&(!ow||r.owner===ow));
+    $("#recCount").textContent=`${rs.length} of ${RS.length} shown`;
+    $("#recGrid").innerHTML=rs.map((r,i)=>`<div class="card rec" style="--pc:${PC[r.priority]||"var(--muted)"};animation:rise .5s ease ${i*0.06}s both">
+      <div class="top"><span class="rid">${esc(r.id)}</span><h4>${esc(r.title)}</h4><span class="prio" style="background:${PC[r.priority]||"var(--muted)"}">${esc(r.priority)}</span></div>
+      <div class="smart">${SM.map(([k,l,n])=>`<span class="ltr">${l}</span><span class="nm">${n}</span><span class="tx">${esc(r[k])}</span>`).join("")}</div>
+      <div class="foot">${r.owner?`<span class="chip" style="background:var(--surface-2);border-color:var(--border)">Owner: ${esc(r.owner)}</span>`:""}${r.deadline?`<span class="chip" style="background:var(--surface-2);border-color:var(--border)">Deadline: ${esc(r.deadline)}</span>`:""}${r.evidence?`<span>Evidence: ${esc(r.evidence)}</span>`:""}</div></div>`).join(""); };
+  const fp=$("#fPrio"); fp.innerHTML=prios.map(p=>`<span class="pill on" data-p="${esc(p)}">${esc(p)}</span>`).join("");
+  fp.querySelectorAll(".pill").forEach(el=>el.onclick=()=>{ const p=el.dataset.p; if(st.has(p)&&st.size>1){st.delete(p);el.classList.remove("on");} else {st.add(p);el.classList.add("on");} draw(); });
+  $("#fOwner").onchange=draw; draw(); }
+function dataSource(){ const S=D.data_source; if(!S){ ["#aboutBtn","#source"].forEach(q=>{const e=$(q); if(e) e.style.display="none";}); const a=document.querySelector('nav.tabs a[href="#source"]'); if(a) a.remove(); return; }
+  const facts=S.facts.map(f=>`<div class="fact"><div class="l">${esc(f.label)}</div><div class="v">${esc(f.value)}</div></div>`).join("");
+  $("#srcLine").innerHTML=`<span class="chip">&#9432;&nbsp;${esc(S.footer)}</span>`;
+  const ac=$("#aboutCard"); ac.hidden=false; ac.innerHTML=`<h3>&#9432; ${esc(S.about_title)}</h3><p>${esc(S.about)}</p><div class="facts">${facts}</div><p style="margin:10px 0 0"><a class="linkbtn" href="#source">Full source, definitions and limitations &rarr;</a></p>`;
+  $("#srcBarTxt").textContent=S.footer; $("#srcBar").hidden=false;
+  $("#dlgTitle").textContent=S.about_title; $("#dlgText").textContent=S.about; $("#dlgFacts").innerHTML=facts;
+  const dlg=$("#aboutDlg"), open=()=>dlg.showModal?dlg.showModal():dlg.setAttribute("open",""); $("#aboutBtn").onclick=open; $("#srcBarBtn").onclick=open;
+  $("#dlgGo").onclick=()=>{ dlg.close(); location.hash="#source"; document.getElementById("source").scrollIntoView({behavior:"smooth"}); };
+  $("#srcTitle").textContent=S.appendix_title; $("#srcLead").textContent=S.about;
+  table($("#tSource"), [{k:S.table.cols[0],t:"Item"},{k:S.table.cols[1],t:"Detail",f:v=>esc(v)}], S.table.rows);
+  $("#tSource").querySelector("table").classList.add("kv"); $("#tSource").querySelector(".tablewrap").style.maxHeight="none";
+  if(S.coverage){ $("#covTitle").textContent=S.coverage_title; $("#covNote").textContent=S.coverage_note;
+    table($("#tCov"), S.coverage.cols.map(c=>({k:c,t:c})), S.coverage.rows); } else $("#covGrid").style.display="none"; }
+
+const cap = (ix, inList, ykey) => { const yy=ix.filter(i=>ykey==="y2"? R.y2[i]>=0 : true); const ev=yy.filter(i=>R[ykey][i]===1); return ev.length? ev.filter(inList).length/ev.length : NaN; };
+const isAlert = i => R.t[i]>0, isWL = i => R.wl[i]===1;
+function staticTables(){
+  table($("#tCrit"), D.tables.criteria.cols.map(c=>({k:c,t:c,f:c==="pass"?passCell:null})), D.tables.criteria.rows);
+  table($("#tFind"), D.tables.findings.cols.map(c=>({k:c,t:c,f:v=>esc(v)})), D.tables.findings.rows);
+  table($("#tCard"), [{k:"item",t:"Item"},{k:"value",t:"Value"}], D.tables.model_card.rows);
+  table($("#tReg"), D.tables.regulatory.cols.map(c=>({k:c,t:c})), D.tables.regulatory.rows);
+  const champCell=v=>(v===true||v==="True")?`<span class="status"><i style="background:var(--good)">&#9733;</i>Champion</span>`:"";
+  table($("#tCand"), D.tables.candidates.cols.map(c=>({k:c,t:c,f:c==="eligible"?passCell:(c==="champion"?champCell:null)})), D.tables.candidates.rows);
+  table($("#tTrade"), D.tables.tradeoff.cols.map(c=>({k:c,t:c,f:c==="frozen"?(v=>(v===true||v==="True")?"frozen setting":""):null})), D.tables.tradeoff.rows);
+  table($("#tActions"), [{k:"tier",t:"Tier"},{k:"share",t:"Share of development book"},{k:"cutoff",t:"Score cut-off"},{k:"action",t:"Action"}], D.tier_actions);
+  Object.entries(D.leads).forEach(([k,v])=>{ const el=$("#"+k); if(el) el.textContent=v; }); }
+function staticCharts(){
+  const F=D.folds, C=[css("--s1"),css("--s2"),css("--warning")];
+  mk("chFolds").setOption(Object.assign(base(),{xAxis:ax("validation year",{type:"category",data:F.years.map(String)}), yAxis:ax("defaults caught (%)",{max:100,nameGap:40}),
+    series:F.candidates.map((c,j)=>line(c+(c===D.champion?" (champion)":""),F.capture[c],C[j%3],{lineStyle:{width:c===D.champion?3.5:1.5,color:C[j%3]}}))}));
+  const I=D.importance, G={"PD / grade migration":css("--s1"),"ratio change":css("--warning"),"own-history drift":css("--s2"),"state flag":css("--muted")};
+  mk("chImp").setOption(one(Object.assign(base(),{grid:{left:170,right:40,top:10,bottom:40},tooltip:{trigger:"item",formatter:p=>`${p.name}: ${p.value} (${I[p.dataIndex].group})`},
+    xAxis:ax("mean |contribution|",{type:"value"}), yAxis:{type:"category",data:I.map(r=>r.signal),inverse:true,axisLabel:{color:css("--ink-2"),fontSize:11}},
+    series:[{type:"bar",barMaxWidth:14,data:I.map(r=>({value:r.mean_abs_contribution,itemStyle:{color:G[r.group]||css("--s1"),borderRadius:4}}))}]})));
+  const T=D.tables.tradeoff.rows;
+  mk("chTrade").setOption(Object.assign(base(),{xAxis:ax("alerted share of the test book (%)",{type:"value",min:0}), yAxis:ax("defaults caught (%)",{max:100,nameGap:40}),
+    tooltip:{trigger:"item",formatter:p=>`${p.seriesName}: ${p.value[1]}% at ${p.value[0]}% alerted`},
+    series:[line("next-year defaults",T.map(r=>[r.test_alert_share_pct,r.next_year_capture_pct]),css("--s1")),
+            line("second-year defaults",T.map(r=>[r.test_alert_share_pct,r.second_year_capture_pct]),css("--s2"),{symbol:"rect"}),
+            {name:"frozen setting",type:"scatter",symbolSize:22,data:T.filter(r=>r.frozen===true||r.frozen==="True").map(r=>[r.test_alert_share_pct,r.next_year_capture_pct]),
+             itemStyle:{color:"rgba(0,0,0,0)",borderColor:css("--critical"),borderWidth:2.5}}]}));
+}
+function update(){
+  const ix=filtered(), n=ix.length, TC=TCOL();
+  const nd=ix.filter(i=>R.y[i]===1).length, al=ix.filter(isAlert), wl=ix.filter(isWL);
+  const dr = s => s.length? s.filter(i=>R.y[i]===1).length/s.length : NaN;
+  const na=ix.filter(i=>!isAlert(i)), lift=dr(na)>0? dr(al)/dr(na) : NaN;
+  $("#inview").textContent=`${n.toLocaleString()} company-years · ${nd} next-year defaults in view`;
+  const K=$("#kpis"); K.innerHTML="";
+  tile(K,"Next-year defaults caught by alerts",cap(ix,isAlert,"y"),`${al.filter(i=>R.y[i]===1).length} of ${nd}; ${fmtPct(n?al.length/n:NaN,1)} of companies alerted`,v=>fmtPct(v,1), !isNaN(cap(ix,isAlert,"y"))?(cap(ix,isAlert,"y")>=D.static.min_capture?"good":"critical"):null);
+  tile(K,"Default rate: alerted vs not",lift,`${fmtPct(dr(al),2)} vs ${fmtPct(dr(na),3)} (test lift ${D.static.lift_txt})`,v=>isNaN(v)?"n/a":(isFinite(v)?v.toFixed(1)+"x":"no defaults outside alerts"), isNaN(lift)?null:(lift>=D.static.min_lift?"good":"critical"));
+  const un=i=>isAlert(i)||isWL(i);
+  tile(K,"Both lists together catch",cap(ix,un,"y"),`watch list alone ${fmtPct(cap(ix,isWL,"y"),1)}`,v=>fmtPct(v,1));
+  tile(K,"Second-year defaults caught",cap(ix,isAlert,"y2"),`watch list ${fmtPct(cap(ix,isWL,"y2"),1)} (2015-2016)`,v=>fmtPct(v,1), !isNaN(cap(ix,isAlert,"y2"))?(cap(ix,isAlert,"y2")>=cap(ix,isWL,"y2")?"good":"warning"):null);
+  tile(K,"Lift outside the watch list",D.static.lift_out,D.static.lift_out_txt,v=>(v==null||isNaN(v))?"n/a":v.toFixed(1)+"x", D.static.lift_out_lo>1?"good":"critical");
+  tile(K,"Same volume as the watch list",D.static.same_vol,`watch list ${fmtPct(D.static.wl_cap,1)} (finding F-BP4-100)`,v=>fmtPct(v,1), D.static.same_vol>=D.static.wl_cap?"good":"critical");
+  tile(K,"Peak-year alert share",D.static.peak_share,`frozen ceiling ${fmtPct(D.static.ceiling,0)} (finding F-BP4-101)`,v=>fmtPct(v,1), D.static.peak_share<=D.static.ceiling?"good":"critical");
+  tile(K,"Frozen criteria met",D.static.criteria_met,`on 2015-2017`,v=>`${Math.round(v)} of ${D.static.criteria_total}`, D.static.criteria_met===D.static.criteria_total?"good":"warning");
+  // tiers
+  const trow=TIERS.map(t=>{ const s=ix.filter(i=>tierOf(i)===t); return {t, n:s.length, d:s.filter(i=>R.y[i]===1).length}; });
+  mk("chTier").setOption(one(Object.assign(base(),{tooltip:{trigger:"item",formatter:p=>`${p.name}: ${p.value}% (${trow[p.dataIndex].d} / ${trow[p.dataIndex].n.toLocaleString()})`},
+    xAxis:ax("",{type:"category",data:TIERS}), yAxis:ax("next-year default rate (%)",{nameGap:40}),
+    series:[{type:"bar",barMaxWidth:46,data:trow.map(r=>({value:r.n? +(100*r.d/r.n).toFixed(2):0,itemStyle:{color:TC[r.t],borderRadius:[4,4,0,0]}})),
+             label:{show:true,position:"top",color:css("--ink-2"),fontSize:11,formatter:p=>`${trow[p.dataIndex].d} / ${trow[p.dataIndex].n.toLocaleString()}`}}]})));
+  const yrs=[...state.year].sort();
+  const ys=yrs.map(y=>ix.filter(i=>R.year[i]===y)), share=(s,f)=>s.length? +(100*s.filter(f).length/s.length).toFixed(2):null;
+  mk("chVol").setOption(Object.assign(base(),{xAxis:ax("year",{type:"category",data:yrs.map(String)}), yAxis:ax("% of company-years",{nameGap:40}),
+    series:[bar("alerted",ys.map(s=>share(s,isAlert)),css("--s1"),{markLine:{symbol:"none",lineStyle:{type:"dashed",color:css("--critical")},label:{formatter:"ceiling "+(100*D.static.ceiling)+"%",color:css("--ink-2")},data:[{yAxis:100*D.static.ceiling}]}}),
+            line("on the BP2 watch list",ys.map(s=>share(s,isWL)),css("--critical"))]}));
+  // lists
+  const out=i=>isAlert(i)&&!isWL(i);
+  const LS=[["Watch list",isWL],["Alerts",isAlert],["Both lists",un],["Alerts outside watch list",out]];
+  const LK=$("#listKpis"); LK.innerHTML="";
+  LS.forEach(([nm,f])=>tile(LK,nm,cap(ix,f,"y"),`${fmtPct(n?ix.filter(f).length/n:NaN,1)} of book; second-year ${fmtPct(cap(ix,f,"y2"),1)}`,v=>fmtPct(v,1)));
+  mk("chLists").setOption(Object.assign(base(),{xAxis:ax("",{type:"category",data:LS.map(l=>l[0])}), yAxis:ax("defaults caught (%)",{max:100,nameGap:40}),
+    series:[bar("next-year defaults",LS.map(([_,f])=>{const v=cap(ix,f,"y");return isNaN(v)?null:+(100*v).toFixed(1);}),css("--s1")),
+            bar("second-year defaults",LS.map(([_,f])=>{const v=cap(ix,f,"y2");return isNaN(v)?null:+(100*v).toFixed(1);}),css("--s2"))]}));
+  // workload
+  const H=state.h, hrs=i=> R.t[i]===3?H.Red: R.t[i]===2?H.Amber: R.t[i]===1?H.Watch: (R.wl[i]?H.WL:0);
+  const wrows=yrs.map((y,j)=>{ const s=ys[j]; const o={year:y,red:s.filter(i=>R.t[i]===3).length,amber:s.filter(i=>R.t[i]===2).length,watch:s.filter(i=>R.t[i]===1).length,wl_only:s.filter(i=>R.t[i]===0&&R.wl[i]===1).length};
+    o.hours=s.reduce((a,i)=>a+hrs(i),0); o.fte=+(o.hours/Math.max(1,state.fte)).toFixed(2); return o; });
+  mk("chWork").setOption(Object.assign(base(),{xAxis:ax("year",{type:"category",data:yrs.map(String)}), yAxis:[ax("review hours",{nameGap:46}),ax("analysts (FTE)",{splitLine:{show:false}})],
+    series:[bar("Red",wrows.map(r=>r.red*H.Red),TC.Red,{stack:"h",itemStyle:{color:TC.Red,borderRadius:0}}),bar("Amber",wrows.map(r=>r.amber*H.Amber),TC.Amber,{stack:"h",itemStyle:{color:TC.Amber,borderRadius:0}}),
+            bar("Watch",wrows.map(r=>r.watch*H.Watch),TC.Watch,{stack:"h",itemStyle:{color:TC.Watch,borderRadius:0}}),bar("watch list only",wrows.map(r=>r.wl_only*H.WL),TC.WL,{stack:"h"}),
+            line("analysts",wrows.map(r=>r.fte),css("--ink"),{yAxisIndex:1})]}));
+  table($("#tWork"),[{k:"year",t:"Year"},{k:"red",t:"Red"},{k:"amber",t:"Amber"},{k:"watch",t:"Watch"},{k:"wl_only",t:"Watch list only"},{k:"hours",t:"Hours",f:v=>Math.round(v).toLocaleString()},{k:"fte",t:"Analysts (FTE)"}], wrows);
+  // loss
+  const L1=state.exp*1e6*state.lgd/100;
+  const caught=(f,k)=>ix.filter(i=>(k==="y2"?R.y2[i]===1:R.y[i]===1)&&f(i)).length, tot=k=>ix.filter(i=>k==="y2"?R.y2[i]===1:R.y[i]===1).length;
+  const extra=caught(out,"y")+caught(out,"y2");
+  const LKs=$("#lossKpis"); LKs.innerHTML="";
+  tile(LKs,"Missed next-year loss: watch list",(tot("y")-caught(isWL,"y"))*L1,`${tot("y")-caught(isWL,"y")} defaults missed`,money);
+  tile(LKs,"Missed next-year loss: both lists",(tot("y")-caught(un,"y"))*L1,`${tot("y")-caught(un,"y")} defaults missed`,money);
+  tile(LKs,"Extra defaulters found by alerts",extra,"next-year + second-year, outside the watch list",v=>Math.round(v).toString());
+  tile(LKs,`Saving if reviews cut loss by ${state.cut}%`,extra*L1*state.cut/100,"ASSUMPTION - not measured in this dataset",money);
+  const LV=[["Watch list",isWL],["Alerts",isAlert],["Both lists",un]];
+  mk("chLoss").setOption(Object.assign(base(),{tooltip:{trigger:"axis",valueFormatter:v=>"$"+v+"M"},xAxis:ax("",{type:"category",data:LV.flatMap(([nm])=>[nm+" (next year)",nm+" (second year)"]),axisLabel:{color:css("--ink-2"),interval:0,fontSize:10}}),
+    yAxis:ax("$M",{nameGap:44}),
+    series:[bar("loss in caught defaults",LV.flatMap(([_,f])=>[+(caught(f,"y")*L1/1e6).toFixed(1),+(caught(f,"y2")*L1/1e6).toFixed(1)]),css("--good"),{stack:"l",itemStyle:{color:css("--good"),borderRadius:0}}),
+            bar("loss in missed defaults",LV.flatMap(([_,f])=>[+((tot("y")-caught(f,"y"))*L1/1e6).toFixed(1),+((tot("y2")-caught(f,"y2"))*L1/1e6).toFixed(1)]),css("--critical"),{stack:"l"})]}));
+  // segments
+  const cnt={}; ix.filter(i=>isAlert(i)&&R.y[i]===1).forEach(i=>(R.why[i]||"").split("; ").filter(Boolean).forEach(s=>cnt[s]=(cnt[s]||0)+1));
+  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,12);
+  mk("chReasons").setOption(one(Object.assign(base(),{grid:{left:170,right:40,top:10,bottom:40},tooltip:{trigger:"item"},xAxis:ax("alerted defaulters",{type:"value",minInterval:1}),
+    yAxis:{type:"category",data:top.map(t=>t[0]),inverse:true,axisLabel:{color:css("--ink-2"),fontSize:11}},series:[{type:"bar",barMaxWidth:14,data:top.map(t=>t[1]),itemStyle:{color:css("--s1"),borderRadius:4}}]})));
+  const secs=[...new Set(ix.map(i=>R.sector[i]))].map(sc=>{ const s=ix.filter(i=>R.sector[i]===sc), a=s.filter(isAlert), d=s.filter(i=>R.y[i]===1).length;
+    return {sector:sc, company_years:s.length, alert_share:fmtPct(s.length?a.length/s.length:NaN,1), defaults:d, caught:d?fmtPct(a.filter(i=>R.y[i]===1).length/d,1):"",
+            alerted_default_rate:a.length?fmtPct(a.filter(i=>R.y[i]===1).length/a.length,2):""}; }).sort((a,b)=>b.company_years-a.company_years);
+  table($("#tSector"),[{k:"sector",t:"Sector"},{k:"company_years",t:"Company-years"},{k:"alert_share",t:"Alerted"},{k:"defaults",t:"Next-year defaults"},{k:"caught",t:"Caught"},{k:"alerted_default_rate",t:"Alerted default rate"}],secs);
+  // explorer
+  const q=($("#search").value||"").toLowerCase();
+  const rows=[...ix].sort((a,b)=>R.s[b]-R.s[a]).map((i,k)=>({row:k+1,year:R.year[i],sector:R.sector[i],size:R.size[i],grade:"G"+R.g[i],wl:R.wl[i]?"Yes":"No",tier:tierOf(i),score:R.s[i],why:R.why[i],
+    y:R.y[i]?"Yes":"No",y2:R.y2[i]<0?"window open":(R.y2[i]?"Yes":"No")}));
+  table($("#tData"),[{k:"row",t:"#"},{k:"year",t:"Year"},{k:"sector",t:"Sector"},{k:"size",t:"Size"},{k:"grade",t:"Grade"},{k:"wl",t:"On watch list"},{k:"tier",t:"Tier"},
+    {k:"score",t:"Score",f:v=>v.toFixed(4)},{k:"why",t:"Top reasons",f:v=>esc(v)},{k:"y",t:"Defaulted next year"},{k:"y2",t:"Defaulted in year 2"}],rows,{search:()=>q,limit:300});
+  $("#dataCount").textContent=`showing up to 300 of ${rows.length.toLocaleString()}`;
+}
+function pills(el, dom, set, lab=v=>v){ el.innerHTML=""; dom.forEach(v=>{ const b=document.createElement("span"); b.className="pill on"; b.textContent=lab(v); b.onclick=()=>{ if(set.has(v)){ if(set.size>1){set.delete(v); b.classList.remove("on");} } else {set.add(v); b.classList.add("on");} update(); }; el.appendChild(b); }); }
+function filters(){ pills($("#fYear"),D.domains.year,state.year); pills($("#fTier"),TIERS,state.tier); pills($("#fWL"),["On","Off"],state.wl); pills($("#fSize"),D.domains.size,state.size);
+  const s=$("#fSector"); s.innerHTML=`<option value="">All sectors</option>`+D.domains.sector.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join(""); s.value=state.sector; s.onchange=()=>{state.sector=s.value; update();};
+  const num=(id,get,set)=>{ const el=$(id); el.value=get(); el.oninput=e=>{const v=parseFloat(e.target.value); if(!isNaN(v)&&v>=0){set(v); update();}}; };
+  num("#hRed",()=>state.h.Red,v=>state.h.Red=v); num("#hAmber",()=>state.h.Amber,v=>state.h.Amber=v); num("#hWatch",()=>state.h.Watch,v=>state.h.Watch=v);
+  num("#hWL",()=>state.h.WL,v=>state.h.WL=v); num("#hFTE",()=>state.fte,v=>{if(v>0)state.fte=v;}); num("#wExp",()=>state.exp,v=>{if(v>0)state.exp=v;});
+  num("#wLgd",()=>+state.lgd.toFixed(1),v=>{if(v>0)state.lgd=v;}); num("#wCut",()=>state.cut,v=>state.cut=Math.min(100,v));
+  $("#search").oninput=()=>update();
+  $("#resetBtn").onclick=()=>{ state.year=new Set(D.domains.year); state.tier=new Set(TIERS); state.wl=new Set(["On","Off"]); state.size=new Set(D.domains.size); state.sector="";
+    state.h={Red:A0.hours.Red,Amber:A0.hours.Amber,Watch:A0.hours.Watch,WL:A0.watch_list_hours}; state.fte=A0.analyst_hours; state.exp=A0.exposure/1e6; state.lgd=100*A0.lgd; state.cut=20; filters(); update(); }; }
+function theme(t){ document.documentElement.setAttribute("data-theme",t); $("#themeBtn").textContent = t==="dark"?"Light theme":"Dark theme"; staticCharts(); covChart(); update(); }
+function covChart(){ const S0=D.data_source; if(!(S0&&S0.coverage_chart)) return; const k=S0.coverage_chart, n=k.labels.length;
+  mk("chCov").setOption(one(Object.assign(base(),{grid:{left:170,right:44,top:10,bottom:40}, tooltip:{trigger:"item", formatter:p=>`${p.name}<br>${p.value.toLocaleString()} ${k.unit}`},
+    xAxis:ax(k.unit,{type:"value"}), yAxis:{type:"category",data:[...k.labels].reverse(),axisLabel:{color:css("--ink-2")}},
+    series:[{name:k.unit,type:"bar",barMaxWidth:22,data:[...k.values].reverse().map((v,i)=>({value:v,itemStyle:{color:k.labels[n-1-i]===k.highlight?css("--s2"):css("--s1"),borderRadius:[0,4,4,0]}})),
+      label:{show:true,position:"right",color:css("--ink-2"),formatter:p=>p.value.toLocaleString()}}]}))); }
+$("#themeBtn").onclick=()=>theme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark");
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("shown"); io.unobserve(e.target);} }),{threshold:.08});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+const secsEl=[...document.querySelectorAll("main section")], links=[...document.querySelectorAll("nav.tabs a")];
+window.addEventListener("scroll",()=>{ let cur=secsEl[0].id; secsEl.forEach(s=>{ if(s.getBoundingClientRect().top<140) cur=s.id; }); links.forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+cur)); },{passive:true});
+window.addEventListener("resize",()=>Object.values(charts).forEach(c=>c.resize()));
+header(); staticTables(); filters();
+theme(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+</script>
+</body>
+</html>

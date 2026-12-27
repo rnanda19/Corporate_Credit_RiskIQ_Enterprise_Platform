@@ -1,0 +1,6 @@
+size_band,company_years,alert_share_pct,defaults,capture_pct,watch_list_capture_pct,alerted_default_rate_pct,not_alerted_default_rate_pct
+Q5,2947,5.84,24,91.7,87.5,12.79,0.072
+Q1,1880,26.17,17,58.8,47.1,2.03,0.504
+Q4,1774,9.98,20,80.0,80.0,9.04,0.25
+Q2,1523,16.94,7,57.1,57.1,1.55,0.237
+Q3,1380,12.32,14,85.7,92.9,7.06,0.165

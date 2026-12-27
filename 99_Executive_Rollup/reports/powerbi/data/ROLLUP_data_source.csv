@@ -1,0 +1,8 @@
+item,detail
+Company dataset,"Lombardo, G., Pellegrino, M., Adosoglou, G., Cagnoni, S., Pardalos, P. M., & Poggi, A. (2022). Machine Learning for Bankruptcy Prediction in the American Stock Market: Dataset and Benchmarks. Future Internet, 14(8), 244. github.com/sowide/bankruptcy_dataset, CC-BY-4.0."
+Loan-loss dataset,"SBA 7(a) FOIA loan-level data, https://data.sba.gov/dataset/7a-504-foia, public domain; release as of 2026-09-30; 1,976,761 loans read (BP5)."
+Used in,"BP1 PD model, BP2 grades, BP3 provisions, BP4 alerts and BP6 capital on the company data; BP5 LGD on the SBA data, carried into BP6."
+Default definitions,Company data: Chapter 7 or 11 filing (stricter than Basel). SBA data: charge-off.
+Assumptions,"Equal exposure $10.0M per company-year; LGD-driven figures of BP1, BP3 and BP4 at the BP5 real-loan LGD (development 40%; foundation-IRB capital keeps the supervisory 40%); starting CET1 12% of RWA; cost of equity 12%."
+Method,"This rollup reads the saved rollup feeds, summaries, the findings register and the model inventory only - no model is re-estimated."
+Limitations,"Public listed-company and small-business data prove the method, not any institution's numbers; re-build on the institution's own data before use."

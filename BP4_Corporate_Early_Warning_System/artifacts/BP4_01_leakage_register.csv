@@ -1,0 +1,6 @@
+notebook,may read,may NOT read / do,purpose
+BP4_01,"development PDs, grades, ratios and outcomes 2006-2014; test row counts",any test-split outcome,criteria frozen blind to test
+BP4_02,development years only; time folds train on earlier years and validate on a later year,test outcomes (2015-2017); a validation year's outcomes while training its fold,candidate chosen out-of-time on development
+BP4_02,signals at year t from statements available at t and the year before,"any value dated after t (future statements, default dates)",no look-ahead in the signals
+BP4_03,"test outcomes at 1 and 2 years, opened once and logged",changing the model or tier cut-offs after seeing test results,"a failed test becomes a finding, never a re-fit"
+All,BP1 and BP2 fingerprints,a BP1 model or BP2 scale that changed after BP4_01,BP4_02-05 stop on a fingerprint mismatch

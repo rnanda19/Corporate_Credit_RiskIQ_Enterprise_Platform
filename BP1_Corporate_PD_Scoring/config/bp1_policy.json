@@ -1,0 +1,182 @@
+{
+  "model_id": "CCR-BP1-PD-001",
+  "frozen_utc": "2026-12-11T12:59:23+00:00",
+  "data_version": "dv_e8e2f1a8a5bf",
+  "criteria_sha256": "77ed8ed59a3d0ad3f6ece90a3b5927625272d9a0b9292b3251ad014d58f89c5a",
+  "supersedes_sha256": "bcb9c9e5056b39a0ff5585e00795913153abc2d8ae7d0b7f18d457d9356bf1af",
+  "criteria": {
+    "version": "1.2.0",
+    "change_note": "1.2.0: central tendency over the representative window 2002-2014 (1999-2001 excluded: default-capture deficiency); Margin of Conservatism kept separate from the best estimate; calibration slope with period fixed effects. No threshold changed. 1.1.0: debt_to_ebitda replaced by debt_to_ebitda_pos in the monotone constraints (raw ratio is not monotone in risk when EBITDA is negative - found on train data in the 1.0.0 run). No threshold changed.",
+    "engineered_features": {
+      "debt_to_ebitda_pos": "debt_to_ebitda where ebitda > 0, else missing. The raw ratio turns negative when EBITDA is negative, so the riskiest companies get the lowest values and the ratio is not monotone in risk; negative EBITDA is carried separately by negative_ebitda."
+    },
+    "primary_metric": "AUC on the out-of-time TEST split (2015-2018), target_1y",
+    "discrimination": {
+      "test_auc_min": 0.8,
+      "beat_altman_test_auc_by_min": 0.03,
+      "auc_uplift_ci95_low_above": 0.0,
+      "note": "bootstrap 95% interval of (model AUC - Altman AUC) must exclude 0"
+    },
+    "calibration": {
+      "anchor": "long-run average of yearly 1-year default rates over the representative window 2002-2014 (1999-2001 excluded: default-capture deficiency in the source data)",
+      "lra_window": [
+        2002,
+        2014
+      ],
+      "best_estimate_vs_moc": "calibration tests use the best-estimate PD; the regulatory PD adds a Margin of Conservatism = 1.2816 x standard error of the long-run average (one-sided 90%), used for capital only (IFRS 9 / CECL need unbiased PDs)",
+      "slope_method": "Platt slope on out-of-fold scores with period (fold) fixed effects",
+      "test": "observed test defaults inside the 95% interval of predicted defaults (normal approximation to the Poisson-binomial)",
+      "pd_floor": 0.0005,
+      "pd_floor_reference": "Basel III final reforms CRE32 - corporate PD floor 0.05%"
+    },
+    "rank_ordering": {
+      "test_deciles_max_inversions": 1
+    },
+    "stability": {
+      "score_psi_train_to_test_max": 0.25,
+      "score_psi_target": 0.1
+    },
+    "segment_performance": {
+      "min_auc_per_segment": 0.7,
+      "segments": [
+        "SIC division",
+        "size band"
+      ],
+      "min_defaults_for_segment_test": 20
+    },
+    "explainability": {
+      "monotone_constraints": {
+        "tl_to_ta": "higher = riskier",
+        "liabilities_exceed_assets": "higher = riskier",
+        "negative_ebitda": "higher = riskier",
+        "debt_to_ebitda_pos": "higher = riskier",
+        "ltd_to_ta": "higher = riskier",
+        "roa": "lower = riskier",
+        "ebit_to_ta": "lower = riskier",
+        "re_to_ta": "lower = riskier",
+        "wc_to_ta": "lower = riskier",
+        "mv_to_tl": "lower = riskier",
+        "current_ratio": "lower = riskier",
+        "log_market_value": "lower = riskier",
+        "log_total_assets": "lower = riskier",
+        "altman_z_public": "lower = riskier",
+        "net_margin": "lower = riskier"
+      },
+      "max_features": 30,
+      "reason_codes": "top 4 SHAP (SHapley Additive exPlanations) drivers per score"
+    },
+    "operations": {
+      "scoring_latency_p95_ms_max": 50,
+      "reproducible_hash_on_rerun": true
+    },
+    "no_lowering_rule": "Thresholds may never be lowered to pass. Any change needs CCR_REFREEZE=1 and is logged in governance/policy_change_log.csv."
+  },
+  "assumptions": {
+    "lgd_senior_unsecured": 0.4,
+    "lgd_reference": "Basel III final F-IRB (foundation internal ratings-based) LGD (loss given default) for senior unsecured claims on non-financial corporates (CRE32) - ASSUMPTION for value framing only",
+    "annual_margin_on_good_loans": 0.02,
+    "margin_note": "ASSUMPTION - net interest margin lost when a good company is declined; used only in BP1_04 cut-off analysis",
+    "exposure_proxy": "total_liabilities (USD millions) - ASSUMPTION; replace with drawn + undrawn exposure from the bank's systems"
+  },
+  "population": {
+    "filters": [
+      "post_default_row == 0",
+      "target_1y_observable == 1",
+      "fiscal_year + 1 <= 2018",
+      "dq_critical_fail == 0"
+    ],
+    "horizon_rule": "for horizon h use only fiscal_year + h <= data end year (outcome-independent window); applies to 2y/3y in BP3",
+    "outcome_dependent_rows_excluded": 36,
+    "exits_without_default": "a company that leaves the panel without a default event is treated as a non-default for years whose window closes inside the data (ASSUMPTION, documented)",
+    "size_band_edges_log_total_assets": [
+      null,
+      2.98906,
+      4.307521,
+      5.488043,
+      6.78838,
+      null
+    ]
+  },
+  "central_tendency": {
+    "long_run_avg_1y_dr": 0.009265,
+    "lra_window": [
+      2002,
+      2014
+    ],
+    "lra_all_dev_years": 0.007775,
+    "pooled_dev_1y_dr": 0.007392,
+    "excluded_years": [
+      1999,
+      2000,
+      2001
+    ],
+    "early_years_avg": 0.00132,
+    "deficiency_confirmed_in_data": true,
+    "standard_error": 0.000923,
+    "moc": 0.001183,
+    "regulatory_lra_with_moc": 0.010448
+  },
+  "benchmark": [
+    {
+      "split": "train",
+      "rows_scored": 55744,
+      "coverage_pct": 100.0,
+      "defaults": 403,
+      "auc": 0.7449,
+      "auc_ci95_low": 0.7197,
+      "auc_ci95_high": 0.7693,
+      "gini": 0.4899,
+      "ks": 0.408
+    },
+    {
+      "split": "validation",
+      "rows_scored": 10405,
+      "coverage_pct": 100.0,
+      "defaults": 86,
+      "auc": 0.8138,
+      "auc_ci95_low": 0.785,
+      "auc_ci95_high": 0.8392,
+      "gini": 0.6275,
+      "ks": 0.592
+    },
+    {
+      "split": "test",
+      "rows_scored": 9504,
+      "coverage_pct": 100.0,
+      "defaults": 82,
+      "auc": 0.7944,
+      "auc_ci95_low": 0.7487,
+      "auc_ci95_high": 0.8325,
+      "gini": 0.5888,
+      "ks": 0.5771
+    }
+  ],
+  "charter": {
+    "model_id": "CCR-BP1-PD-001",
+    "model_name": "Corporate 1-year Probability of Default (PD) Scorecard",
+    "business_question": "What is the probability that a US listed company defaults (bankruptcy filing) within 12 months of its annual financial statements becoming available?",
+    "unit_of_analysis": "obligor-year: one row per company per fiscal year, scored on the statement availability date",
+    "primary_target": "target_1y (default within 1 year)",
+    "secondary_targets": "target_2y, target_3y (PD term structure for BP3 IFRS 9 / CECL)",
+    "decision_uses": [
+      "credit approval and renewal",
+      "limit setting",
+      "risk-based pricing",
+      "rating assignment (BP2 master scale)",
+      "early-warning watch list (BP4)",
+      "expected credit loss (BP3)",
+      "regulatory capital and stress testing (BP6)"
+    ],
+    "users": [
+      "corporate credit officers",
+      "credit risk management",
+      "finance (IFRS 9 / CECL)",
+      "capital management",
+      "model risk management (independent validation)"
+    ],
+    "in_scope": "US public companies in the Lombardo et al. (2022) panel, statements 1999-2017 (outcomes observed to 2018), USD millions",
+    "out_of_scope": "private SMEs (no market value), retail borrowers, sovereigns, banks' own counterparties; extension to internal spreads is through config/sources/TEMPLATE_internal_spreading.json",
+    "time_split": "temporal: train <= 2011, validation 2012-2014, test 2015-2017 (out-of-time); 2018 statements are used only as the outcome year for 2017, because their own 1-year outcome is not in the data",
+    "random_seed": 42
+  }
+}

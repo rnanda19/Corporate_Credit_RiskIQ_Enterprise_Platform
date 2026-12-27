@@ -1,0 +1,6 @@
+scenario,source,lgd_pct,development_realised_pct,test_realised_pct,factor_vs_published
+Development assumption in BP1-BP4 (now replaced),illustrative ASSUMPTION,40.0,,,1.0
+"SBA size-matched (loans over $1.0M), long-run - CENTRAL","validated model, development",55.78,55.66,51.06,1.3946075592956308
+"SBA size-matched (loans over $1.0M), downturn",validated model + downturn add-on,60.07,,,1.501726367702954
+"SBA whole book, long-run","validated model, development",71.39,71.39,67.62,1.7847298376998697
+"SBA whole book, downturn",validated model + downturn add-on,75.84,,,1.8959411297753728

@@ -1,0 +1,11 @@
+item,detail
+Dataset,"US public-company bankruptcy dataset (Lombardo et al., 2022)"
+Primary citation,"Lombardo, G., Pellegrino, M., Adosoglou, G., Cagnoni, S., Pardalos, P. M., & Poggi, A. (2022). Machine Learning for Bankruptcy Prediction in the American Stock Market: Dataset and Benchmarks. Future Internet, 14(8), 244. DOI (Digital Object Identifier) 10.3390/fi14080244"
+Repository and licence,https://github.com/sowide/bankruptcy_dataset - CC-BY-4.0 (Creative Commons Attribution 4.0): free to use with credit to the authors.
+Created by,"Academic researchers at the University of Parma (Italy) and the University of Florida (US). Not created, supplied or owned by any bank or financial institution."
+Coverage in this project,"Gold data version dv_e8e2f1a8a5bf: 8,971 companies, 78,682 company-years, 1999-2018, 609 defaulted companies. Alert model chosen on development years 2006-2014; alerts tested on 2015-2017 (9,504 company-years)."
+Files used,american_bankruptcy_dataset.csv (SHA-256 d64ed85ae786d751...) via the certified Gold dataset; grades from the BP2 master scale on the BP1 champion's PDs.
+Default definition,Chapter 7 or Chapter 11 filing under the US Bankruptcy Code - not the Basel definition used by banks.
+Bank loan data?,"No. Yearly accounting figures of listed companies - no loans, limits, collateral, payment history or covenant, overdraft or news signals - the alerts use yearly statements only."
+Effect on results,"Fewer defaults than a bank would record, so alert rates and default rates are not directly transferable: re-build on the institution's own book, default definition and payment signals before any use."
+"Exposure, LGD and review hours","Illustrative ASSUMPTIONS ($10.0M per company-year, LGD 55.8% real-loan from BP5; review hours Red 24, Amber 12, Watch 3 per review)."

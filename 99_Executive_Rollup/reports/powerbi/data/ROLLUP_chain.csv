@@ -1,0 +1,6 @@
+link,consistent,detail
+BP5 LGD feeds BP6,True,"BP6 downturn LGD 60.1% = BP5 SBA loans over $1M, downturn"
+BP5 content locked in BP6,True,BP5 content 0ec54b090d09af28...
+BP2 scale used by BP6,True,BP2 master scale 79d35e4a2524802c... (10 grades) = BP6 grade PDs
+BP3 provisions re-stated by BP5,True,published $316.9M -> $441.9M
+Same book behind BP2 and BP6,True,"BP2 test rows 9,504; BP6 performing company-years 9,504"

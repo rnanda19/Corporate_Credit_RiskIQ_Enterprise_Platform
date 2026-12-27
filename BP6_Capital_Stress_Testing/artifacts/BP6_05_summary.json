@@ -1,0 +1,209 @@
+{
+  "notebook": "BP6_05_executive_report",
+  "generated_at_utc": "2026-12-27T13:36:31+00:00",
+  "verdict": "BP6 COMPLETE - VALIDATED AND PACKAGED (2 open findings, accepted with conditions / monitoring)",
+  "content_sha256": "1db0c1f68254aaab1c823851ce3f3ad378c5f0a39cd291ede437d2e80bb31137",
+  "policy_sha256": "12450d4309f0178919516b5aeffd155b09ef6ddaf3e811f24a42e5f3c2403a9e",
+  "outputs": {
+    "word": "BP6_Capital_Stress_Testing\\reports\\word\\BP6_Executive_Report.docx",
+    "excel": "BP6_Capital_Stress_Testing\\reports\\excel\\BP6_Executive_Report.xlsx",
+    "powerpoint": "BP6_Capital_Stress_Testing\\reports\\powerpoint\\BP6_Executive_Report.pptx",
+    "pdf": "BP6_Capital_Stress_Testing\\reports\\pdf\\BP6_Executive_Report.pdf",
+    "html": "BP6_Capital_Stress_Testing\\reports\\html\\BP6_Executive_Report.html",
+    "powerbi_pbix": "BP6_Capital_Stress_Testing\\reports\\powerbi\\BP6_Power_BI_Dashboard.pbix",
+    "powerbi_guide": "BP6_Capital_Stress_Testing\\reports\\powerbi\\BP6_PowerBI_build_guide.md"
+  },
+  "slides": 53,
+  "excel_sheets": 26,
+  "pdf_pages": 50,
+  "kpis": [
+    {
+      "label": "Frozen criteria met",
+      "value": "10 of 10",
+      "note": "IRB formula, Monte Carlo, stress ordering, back-test, rebuild, service",
+      "tone": "good"
+    },
+    {
+      "label": "Advanced-IRB capital (average book)",
+      "value": "$2.14B",
+      "note": "on RWA $26.75B (84.4% of $31.68B)"
+    },
+    {
+      "label": "CET1 after the severe scenario",
+      "value": "9.67%",
+      "note": "from 12%; trigger 7.0% (lowest year 9.64%)",
+      "tone": "good"
+    },
+    {
+      "label": "CET1 after the SBA real-loan downturn",
+      "value": "5.31%",
+      "note": "the 2010 SBA peak replayed (z -1.91); below the 7.0% trigger",
+      "tone": "critical"
+    },
+    {
+      "label": "Reverse stress: breach probability",
+      "value": "7.24%",
+      "note": "per year (about 1 in 14); factor z* -1.458",
+      "tone": "warning"
+    },
+    {
+      "label": "SBA-replay CET1 with the capital plan",
+      "value": "7.00%",
+      "note": "plan A4: run down 50% of G6-G10 ($1.54B) and add $376.8M of CET1; without the run-down the gap is $843.1M",
+      "tone": "good"
+    },
+    {
+      "label": "Monte Carlo vs closed form",
+      "value": "0.48%",
+      "note": "largest gap, 1,000,000 years per book (0.67% with individual defaults)",
+      "tone": "good"
+    },
+    {
+      "label": "Back-test 2015-2017",
+      "value": "82 vs 86.4",
+      "note": "realised vs expected defaults; no capital exception in any year",
+      "tone": "good"
+    }
+  ],
+  "recommendations": [
+    {
+      "id": "R1",
+      "priority": "High",
+      "title": "Hold capital for a real-loan downturn",
+      "specific": "Raise the CET1 target from 12% to 15.2% of RWA so the bank stays above 7.0% in a replay of the 2010 SBA loan downturn.",
+      "measurable": "+$843.1M of CET1 ($101.2M a year at a 12% cost of equity); SBA-replay CET1 5.31% -> 7.00%; breach probability 7.24% -> 2.79% a year.",
+      "achievable": "Through retained earnings and the capital plan; the requirement is computed by the validated model for any book.",
+      "relevant": "Closes F-BP6-004; BCBS stress testing principles expect capital planning against severe but plausible downturns, including real ones.",
+      "time_bound": "Built into the next ICAAP (Internal Capital Adequacy Assessment Process) and 12-month capital plan.",
+      "deadline": "Next ICAAP",
+      "owner": "Treasury / Capital Management",
+      "evidence": "BP6_04 capital plan (A1)"
+    },
+    {
+      "id": "R2",
+      "priority": "High",
+      "title": "Run down half of the weakest grades and top up the rest",
+      "specific": "Reduce G6-G10 exposure by 50% through non-renewal, amortisation or credit protection, and add the remaining CET1.",
+      "measurable": "$1.54B less exposure; SBA-replay CET1 5.31% -> 6.17% without new capital; top-up $376.8M instead of $843.1M (55% less).",
+      "achievable": "G6-G10 is a small share of the book; most exposure in those grades reprices or matures within the planning horizon.",
+      "relevant": "The weakest grades drive both stressed losses and rating-migration RWA; they also under-performed their PDs (F-BP6-007).",
+      "time_bound": "Over the next 12 months, tracked quarterly.",
+      "deadline": "12 months",
+      "owner": "Business lending with Credit Risk Management",
+      "evidence": "BP6_04 capital plan (A3, A4)"
+    },
+    {
+      "id": "R3",
+      "priority": "High",
+      "title": "Add a Pillar 2 charge for the LGD gap",
+      "specific": "Where the foundation approach is required (large corporates under Basel 3.1), hold the difference to the advanced approach with the real-loan downturn LGD as a Pillar 2 add-on.",
+      "measurable": "RWA $3.78B = $302.7M of minimum capital ($454.0M at the 12% CET1 level).",
+      "achievable": "Both approaches are computed side by side by the capital service.",
+      "relevant": "The 40% supervisory LGD is below the validated real-loan downturn LGD of 60.1%.",
+      "time_bound": "In the next ICAAP submission.",
+      "deadline": "Next ICAAP",
+      "owner": "Capital Management with Model Risk Management",
+      "evidence": "BP6_04 approach comparison"
+    },
+    {
+      "id": "R4",
+      "priority": "Medium",
+      "title": "Price every loan for its capital",
+      "specific": "Set a minimum credit spread per grade = expected loss + capital x cost of equity, before funding and operating cost.",
+      "measurable": "Advanced IRB: G2 45.8 bps, G5 241.2 bps, G10 1,166.9 bps; report deals priced below the grid monthly.",
+      "achievable": "The capital service returns capital and expected loss per obligor in milliseconds.",
+      "relevant": "In G2-G5 the capital charge exceeds expected loss; pricing on expected loss alone under-prices capital use.",
+      "time_bound": "Pricing grid live within 6 months.",
+      "deadline": "6 months",
+      "owner": "Business lending / Pricing with Finance",
+      "evidence": "BP6_04 pricing input"
+    },
+    {
+      "id": "R5",
+      "priority": "Medium",
+      "title": "Adopt the stress triggers as risk appetite",
+      "specific": "Re-run the stress test every quarter and report the eight monitoring indicators with their amber and red thresholds.",
+      "measurable": "Severe CET1 9.67% (amber below 9.0%, red below 7.0%); breach probability 7.24% (amber above 5%, red above 10%) - amber today.",
+      "achievable": "The full stress engine runs in seconds on the current book.",
+      "relevant": "Gives the board an early signal before the capital buffer is used.",
+      "time_bound": "First quarterly report at the end of the next quarter.",
+      "deadline": "Quarterly",
+      "owner": "Chief Risk Officer / Risk Management",
+      "evidence": "BP6_04 monitoring plan"
+    },
+    {
+      "id": "R6",
+      "priority": "Medium",
+      "title": "Watch the weakest grades",
+      "specific": "Track grade-level default rates of G9-G10 against their PDs every year.",
+      "measurable": "2015-2017: 21 defaults vs 12.2 expected; open a BP2 recalibration review if realised exceeds 2x expected for two more years.",
+      "achievable": "Default counts by grade come from the yearly back-test.",
+      "relevant": "Finding F-BP6-007; under-estimated PDs in the weakest grades understate capital and stressed losses.",
+      "time_bound": "Yearly, at the annual model review.",
+      "deadline": "Annually",
+      "owner": "Credit Risk Modelling; reviewed by Model Risk Management",
+      "evidence": "BP6_03 back-test by grade"
+    },
+    {
+      "id": "R7",
+      "priority": "Low",
+      "title": "Re-run on the institution's own book",
+      "specific": "Replace the illustrative exposure, maturity and capital base with actual EAD, maturities and CET1, and the bankruptcy default with the Basel default.",
+      "measurable": "Every ASSUMPTION in this report replaced by a measured value; all 10 criteria re-tested under a logged re-freeze.",
+      "achievable": "The pipeline takes exposures and PDs as inputs; only the data feed changes.",
+      "relevant": "Findings F-BP6-001 and F-BP6-002: capital ratios depend on the assumed capital base and default definition.",
+      "time_bound": "Within 6 months of data access.",
+      "deadline": "6 months",
+      "owner": "Finance with Data Engineering and Credit Risk Modelling",
+      "evidence": "BP6_01 assumptions"
+    },
+    {
+      "id": "R8",
+      "priority": "Low",
+      "title": "Add sector concentration to the stress model",
+      "specific": "Extend the single-factor model with sector factors so concentrated books carry more stressed loss.",
+      "measurable": "Report capital and severe CET1 with and without sector concentration; flag any sector above 25% of RWA.",
+      "achievable": "Sector is already on every row of the book (9 sectors).",
+      "relevant": "The Basel formula assumes a fully diversified book; concentration is a Pillar 2 risk.",
+      "time_bound": "At the first annual review.",
+      "deadline": "First annual review",
+      "owner": "Credit Risk Modelling",
+      "evidence": "BP6 model card (limits)"
+    },
+    {
+      "id": "R9",
+      "priority": "Low",
+      "title": "Put the capital service into production",
+      "specific": "Build services/bp6_capital in CI (continuous integration) and route origination and pricing through it.",
+      "measurable": "p95 8.19 ms on the development laptop (limit 50 ms); parity 2e-14; invalid input rejected (HTTP 422).",
+      "achievable": "Dockerfile and pinned requirements are in the repository.",
+      "relevant": "One calculation for capital, stress and pricing across the bank.",
+      "time_bound": "Within 4 weeks.",
+      "deadline": "Within 4 weeks",
+      "owner": "IT / MLOps (machine learning operations)",
+      "evidence": "BP6_03 service self-test"
+    }
+  ],
+  "timing_s": [
+    {
+      "section": "1 load results",
+      "seconds": 1.829
+    },
+    {
+      "section": "2 row data",
+      "seconds": 0.1
+    },
+    {
+      "section": "2b data source",
+      "seconds": 0.017
+    },
+    {
+      "section": "3 feed",
+      "seconds": 0.56
+    },
+    {
+      "section": "4 generate",
+      "seconds": 17.085
+    }
+  ]
+}

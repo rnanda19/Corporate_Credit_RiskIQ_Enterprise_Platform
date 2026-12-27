@@ -1,0 +1,4 @@
+horizon,rows,defaults,expected,interval95,inside,obs_over_exp
+1,33185,337,307.5,233.1-381.8,True,1.096
+2,33185,649,598.0,497.0-699.1,True,1.085
+3,33185,923,873.3,754.0-992.6,True,1.057

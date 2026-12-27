@@ -1,0 +1,51 @@
+feature,train_auc,coverage_pct,selected,reason
+mv_to_tl,0.7775859600546542,100.0,True,monotone-constraint feature (always kept)
+tl_to_ta,0.7691700135003269,100.0,True,monotone-constraint feature (always kept)
+altman_z_public,0.744925472895927,100.0,True,monotone-constraint feature (always kept)
+quick_ratio,0.7414992532425737,100.0,False,dropped: |Spearman| 0.91 with current_ratio
+roa,0.7268809761163619,100.0,True,monotone-constraint feature (always kept)
+current_ratio,0.7229359787499323,100.0,True,monotone-constraint feature (always kept)
+mv_growth,0.7221115332875534,85.21,True,added: strong and not redundant
+delta_tl_to_ta,0.7208422781064447,85.21,True,added: strong and not redundant
+log_market_value,0.7206989348197728,100.0,True,monotone-constraint feature (always kept)
+wc_to_ta,0.7080818079721651,100.0,True,monotone-constraint feature (always kept)
+tl_to_ta_lag1,0.7059509367912328,85.21,True,added: strong and not redundant
+net_margin,0.7042886326745753,100.0,True,monotone-constraint feature (always kept)
+ebitda_to_tl,0.6944672782863099,100.0,True,added: strong and not redundant
+re_to_ta,0.692438395594954,100.0,True,monotone-constraint feature (always kept)
+mv_to_tl_lag1,0.6892591778246168,85.21,True,added: strong and not redundant
+roa_lag1,0.6876363107603725,85.21,True,added: strong and not redundant
+asset_growth,0.6817145369983255,85.21,True,added: strong and not redundant
+ebit_to_ta,0.6792693332020472,100.0,True,monotone-constraint feature (always kept)
+net_margin_lag1,0.678539043257681,85.21,False,dropped: |Spearman| 0.94 with roa_lag1
+ebit_margin,0.6701536868886399,100.0,True,added: strong and not redundant
+opex_to_sales,0.6602121661848132,100.0,False,dropped: |Spearman| 0.95 with ebit_margin
+tl_to_ta_lag2,0.657524720914548,72.34,True,added: strong and not redundant
+re_to_ta_lag1,0.6571856945729146,85.21,False,dropped: |Spearman| 0.97 with re_to_ta
+ebit_to_ta_lag1,0.6532560508546907,85.21,True,added: strong and not redundant
+current_ratio_lag1,0.6517948937350123,85.21,True,added: strong and not redundant
+liabilities_exceed_assets,0.6504096886692535,100.0,True,monotone-constraint feature (always kept)
+mv_to_tl_lag2,0.6500238568988717,72.34,True,added: strong and not redundant
+years_in_panel,0.6489873320042401,100.0,True,added: strong and not redundant
+debt_to_ebitda_pos,0.6442016585930953,71.12,True,monotone-constraint feature (always kept)
+re_to_ta_lag2,0.6423587124656491,72.34,False,dropped: |Spearman| 0.94 with re_to_ta
+net_margin_lag2,0.6372066960376073,72.34,True,added: strong and not redundant
+wc_to_ta_lag1,0.6359285270206161,85.21,False,dropped: |Spearman| 0.92 with current_ratio_lag1
+roa_lag2,0.6320491767524419,72.34,False,dropped: |Spearman| 0.93 with net_margin_lag2
+delta_roa,0.6309397264903202,85.21,True,added: strong and not redundant
+negative_ebitda,0.6195260936446233,100.0,True,monotone-constraint feature (always kept)
+ebit_to_ta_lag2,0.6173445358977543,72.34,False,not reached (feature cap)
+current_ratio_lag2,0.6119436829549001,72.34,False,not reached (feature cap)
+wc_to_ta_lag2,0.6047739298788365,72.34,False,not reached (feature cap)
+sales_growth,0.6040747548355931,85.21,False,not reached (feature cap)
+has_lag2,0.6018351907324151,100.0,False,not reached (feature cap)
+gross_margin,0.6002400949887822,100.0,False,not reached (feature cap)
+receivables_to_sales,0.5831281650428746,100.0,False,not reached (feature cap)
+debt_to_ebitda,0.5788947857278084,99.99,False,not reached (feature cap)
+ltd_to_ta,0.5772881269447718,100.0,True,monotone-constraint feature (always kept)
+log_total_assets,0.576316012838605,100.0,True,monotone-constraint feature (always kept)
+sales_to_ta,0.5624484164792318,100.0,False,not reached (feature cap)
+has_lag1,0.5607637340570574,100.0,False,not reached (feature cap)
+zero_inventory,0.5268621934038289,100.0,False,not reached (feature cap)
+zero_ltd,0.5228276766161237,100.0,False,not reached (feature cap)
+inventory_to_sales,0.5185834068343157,100.0,False,not reached (feature cap)

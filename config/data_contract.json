@@ -1,0 +1,32 @@
+{
+  "contract_name": "obligor_year_financials",
+  "contract_version": "1.0.0",
+  "grain": ["obligor_id", "fiscal_year"],
+  "description": "One row per obligor (borrowing company) per fiscal year, in the reporting currency and unit. Same layout as a bank's financial-statement spreading table, so internal spreads, Compustat, SEC EDGAR XBRL or this public source can all feed it through a source mapping file.",
+  "fields": [
+    {"name": "obligor_id", "dtype": "string", "required": true, "pii": "pseudonymised", "description": "Obligor (borrower) identifier; salted hash if a real ID is supplied"},
+    {"name": "fiscal_year", "dtype": "int", "required": true, "min": 1900, "max": 2100},
+    {"name": "fiscal_year_end", "dtype": "date", "required": true},
+    {"name": "statement_available_date", "dtype": "date", "required": true, "description": "Earliest date the statement could be used for a decision"},
+    {"name": "currency", "dtype": "string", "required": true},
+    {"name": "industry_sic_division", "dtype": "string", "required": false, "description": "SIC (Standard Industrial Classification) division"},
+    {"name": "industry_sic_major_group", "dtype": "string", "required": false},
+    {"name": "current_assets", "dtype": "float", "required": true, "unit": "currency_millions"},
+    {"name": "total_assets", "dtype": "float", "required": true, "unit": "currency_millions", "min": 0},
+    {"name": "inventory", "dtype": "float", "required": true, "unit": "currency_millions", "min": 0},
+    {"name": "total_receivables", "dtype": "float", "required": true, "unit": "currency_millions"},
+    {"name": "total_current_liabilities", "dtype": "float", "required": true, "unit": "currency_millions"},
+    {"name": "total_liabilities", "dtype": "float", "required": true, "unit": "currency_millions"},
+    {"name": "total_long_term_debt", "dtype": "float", "required": true, "unit": "currency_millions", "min": 0},
+    {"name": "retained_earnings", "dtype": "float", "required": true, "unit": "currency_millions"},
+    {"name": "net_sales", "dtype": "float", "required": true, "unit": "currency_millions"},
+    {"name": "cost_of_goods_sold", "dtype": "float", "required": true, "unit": "currency_millions"},
+    {"name": "gross_profit", "dtype": "float", "required": true, "unit": "currency_millions"},
+    {"name": "total_operating_expenses", "dtype": "float", "required": true, "unit": "currency_millions"},
+    {"name": "depreciation_and_amortization", "dtype": "float", "required": true, "unit": "currency_millions"},
+    {"name": "ebit", "dtype": "float", "required": true, "unit": "currency_millions"},
+    {"name": "ebitda", "dtype": "float", "required": true, "unit": "currency_millions"},
+    {"name": "net_income", "dtype": "float", "required": true, "unit": "currency_millions"},
+    {"name": "market_value_equity", "dtype": "float", "required": false, "unit": "currency_millions", "min": 0, "description": "Blank for private obligors (SMEs); features that need it are left missing, not imputed"}
+  ]
+}

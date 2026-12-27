@@ -1,0 +1,258 @@
+{
+  "notebook": "BP2_04_impact_reporting_packaging",
+  "verdict": "BP2 COMPLETE - PACKAGED, ACCEPTED WITH CONDITIONS (4 open findings)",
+  "generated_at_utc": "2026-12-20T09:53:14+00:00",
+  "scale_sha256": "79d35e4a2524802ccac02c7cec68803be4584251bc525a5f25986d3485aa12e8",
+  "policy_sha256": "55a334b061cc4173be6e0714171e11efbb06799270f16ebd7a0abb381f8d91bc",
+  "governance_decision": {
+    "date": "2026-12-20",
+    "by": "Project owner",
+    "decision": "Accept the master scale with conditions",
+    "basis": "BP2_03 (policy v1.2.0): 11 of 15 frozen criteria met; failed: Max grade share <= 30%; HHI <= 0.2; Calibration slope 0.8-1.2; Every grade with >= 20 test rows has its PD inside its own band (v1.2.0); the test split may not be used to re-fit"
+  },
+  "findings_accepted_with_conditions": [
+    "F-BP2-100",
+    "F-BP2-101",
+    "F-BP2-102",
+    "F-BP2-103"
+  ],
+  "open_findings": [
+    "F-BP2-100",
+    "F-BP2-101",
+    "F-BP2-102",
+    "F-BP2-103"
+  ],
+  "grades_outside_band": [
+    "G2",
+    "G3",
+    "G5",
+    "G10"
+  ],
+  "watch_list": {
+    "entry_grade": "G6",
+    "share_of_book_pct": 9.74,
+    "share_of_defaults_pct": 75.6
+  },
+  "approval_tiers": [
+    {
+      "authority (ASSUMPTION)": "Delegated (relationship / credit officer)",
+      "grades": "G1-G3",
+      "company_years": 6300,
+      "share_pct": 66.3,
+      "defaults": 5,
+      "default_rate_pct": 0.08
+    },
+    {
+      "authority (ASSUMPTION)": "Senior credit officer",
+      "grades": "G4-G6",
+      "company_years": 2733,
+      "share_pct": 28.8,
+      "defaults": 29,
+      "default_rate_pct": 1.06
+    },
+    {
+      "authority (ASSUMPTION)": "Credit committee",
+      "grades": "G7-G8",
+      "company_years": 382,
+      "share_pct": 4.0,
+      "defaults": 27,
+      "default_rate_pct": 7.07
+    },
+    {
+      "authority (ASSUMPTION)": "Credit committee + watch list; decline or exit unless mitigated",
+      "grades": "G9-G10",
+      "company_years": 89,
+      "share_pct": 0.9,
+      "defaults": 21,
+      "default_rate_pct": 23.6
+    }
+  ],
+  "capital": {
+    "exposure_per_company_year_usd": 10000000.0,
+    "company_years": 9504,
+    "capital_irb_grade_usd": 4275350274.9935956,
+    "capital_irb_obligor_usd": 4520746227.629218,
+    "capital_sa_usd": 7603200000.000001,
+    "avg_rw_grade": 0.562309326993055,
+    "avg_rw_obligor": 0.5945846785076307,
+    "grade_vs_obligor_pct": -5.428217826867798
+  },
+  "pricing_grid": [
+    {
+      "label": "G1",
+      "pd_band": "< 0.10%",
+      "grade_pd_pct": 0.098,
+      "grade_pd_reg_pct": 0.111,
+      "expected_loss_bps": 3.9,
+      "capital_per_100_usd": 2.24,
+      "capital_charge_bps": 26.9,
+      "cost_bps": 50.0,
+      "risk_based_spread_bps": 80.8
+    },
+    {
+      "label": "G2",
+      "pd_band": "0.10%-0.20%",
+      "grade_pd_pct": 0.098,
+      "grade_pd_reg_pct": 0.111,
+      "expected_loss_bps": 3.9,
+      "capital_per_100_usd": 2.24,
+      "capital_charge_bps": 26.9,
+      "cost_bps": 50.0,
+      "risk_based_spread_bps": 80.8
+    },
+    {
+      "label": "G3",
+      "pd_band": "0.20%-0.40%",
+      "grade_pd_pct": 0.169,
+      "grade_pd_reg_pct": 0.191,
+      "expected_loss_bps": 6.8,
+      "capital_per_100_usd": 3.04,
+      "capital_charge_bps": 36.5,
+      "cost_bps": 50.0,
+      "risk_based_spread_bps": 93.3
+    },
+    {
+      "label": "G4",
+      "pd_band": "0.40%-0.80%",
+      "grade_pd_pct": 0.793,
+      "grade_pd_reg_pct": 0.894,
+      "expected_loss_bps": 31.7,
+      "capital_per_100_usd": 6.3,
+      "capital_charge_bps": 75.6,
+      "cost_bps": 50.0,
+      "risk_based_spread_bps": 157.3
+    },
+    {
+      "label": "G5",
+      "pd_band": "0.80%-1.60%",
+      "grade_pd_pct": 1.712,
+      "grade_pd_reg_pct": 1.93,
+      "expected_loss_bps": 68.5,
+      "capital_per_100_usd": 8.09,
+      "capital_charge_bps": 97.0,
+      "cost_bps": 50.0,
+      "risk_based_spread_bps": 215.5
+    },
+    {
+      "label": "G6",
+      "pd_band": "1.60%-3.20%",
+      "grade_pd_pct": 3.166,
+      "grade_pd_reg_pct": 3.571,
+      "expected_loss_bps": 126.7,
+      "capital_per_100_usd": 9.6,
+      "capital_charge_bps": 115.2,
+      "cost_bps": 50.0,
+      "risk_based_spread_bps": 291.9
+    },
+    {
+      "label": "G7",
+      "pd_band": "3.20%-6.40%",
+      "grade_pd_pct": 5.328,
+      "grade_pd_reg_pct": 6.009,
+      "expected_loss_bps": 213.1,
+      "capital_per_100_usd": 11.36,
+      "capital_charge_bps": 136.3,
+      "cost_bps": 50.0,
+      "risk_based_spread_bps": 399.4
+    },
+    {
+      "label": "G8",
+      "pd_band": "6.40%-12.80%",
+      "grade_pd_pct": 9.156,
+      "grade_pd_reg_pct": 10.325,
+      "expected_loss_bps": 366.2,
+      "capital_per_100_usd": 13.89,
+      "capital_charge_bps": 166.7,
+      "cost_bps": 50.0,
+      "risk_based_spread_bps": 582.9
+    },
+    {
+      "label": "G9",
+      "pd_band": "12.80%-25.60%",
+      "grade_pd_pct": 13.118,
+      "grade_pd_reg_pct": 14.793,
+      "expected_loss_bps": 524.7,
+      "capital_per_100_usd": 15.69,
+      "capital_charge_bps": 188.3,
+      "cost_bps": 50.0,
+      "risk_based_spread_bps": 763.0
+    },
+    {
+      "label": "G10",
+      "pd_band": ">= 25.60%",
+      "grade_pd_pct": 15.602,
+      "grade_pd_reg_pct": 17.594,
+      "expected_loss_bps": 624.1,
+      "capital_per_100_usd": 16.46,
+      "capital_charge_bps": 197.5,
+      "cost_bps": 50.0,
+      "risk_based_spread_bps": 871.6
+    }
+  ],
+  "downgrades": [
+    {
+      "downgrade_notches": 1,
+      "pairs": 1395,
+      "share_pct": 23.89
+    },
+    {
+      "downgrade_notches": 2,
+      "pairs": 414,
+      "share_pct": 7.09
+    },
+    {
+      "downgrade_notches": 3,
+      "pairs": 110,
+      "share_pct": 1.88
+    },
+    {
+      "downgrade_notches": 4,
+      "pairs": 32,
+      "share_pct": 0.55
+    }
+  ],
+  "manifest_files": 92,
+  "timing_s": [
+    {
+      "section": "1 entry checks",
+      "seconds": 0.927
+    },
+    {
+      "section": "2 governance",
+      "seconds": 0.053
+    },
+    {
+      "section": "3 approval and watch list",
+      "seconds": 0.098
+    },
+    {
+      "section": "4 capital",
+      "seconds": 1.812
+    },
+    {
+      "section": "5 pricing",
+      "seconds": 0.007
+    },
+    {
+      "section": "6 ifrs9 hooks",
+      "seconds": 0.011
+    },
+    {
+      "section": "7 model card",
+      "seconds": 0.02
+    }
+  ],
+  "total_seconds": 5.41,
+  "outputs": [
+    "BP2_Rating_Master_Scale_Calibration\\reports\\excel\\BP2_04_Impact_and_Executive_Summary.xlsx",
+    "BP2_Rating_Master_Scale_Calibration\\reports\\word\\BP2_04_Executive_Summary.docx",
+    "BP2_Rating_Master_Scale_Calibration\\docs\\BP2_model_card.md",
+    "BP2_Rating_Master_Scale_Calibration\\docs\\BP2_change_log.md",
+    "BP2_Rating_Master_Scale_Calibration\\artifacts\\BP2_package_manifest.csv",
+    "99_Executive_Rollup\\artifacts\\BP2_rollup.json",
+    "BP2_Rating_Master_Scale_Calibration\\reports\\charts\\BP2_04_watch_list_capture.png",
+    "BP2_Rating_Master_Scale_Calibration\\reports\\charts\\BP2_04_capital_by_grade.png",
+    "BP2_Rating_Master_Scale_Calibration\\reports\\charts\\BP2_04_pricing_grid.png",
+    "BP2_Rating_Master_Scale_Calibration\\reports\\charts\\BP2_04_approval_tiers.png"
+  ]
+}

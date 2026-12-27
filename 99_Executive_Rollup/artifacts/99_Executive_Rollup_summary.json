@@ -1,0 +1,300 @@
+{
+  "notebook": "99_Executive_Rollup",
+  "generated_at_utc": "2026-12-27T13:23:50+00:00",
+  "criteria_met": "66 of 73",
+  "open_findings": 10,
+  "scorecard": [
+    {
+      "bp": "BP1",
+      "title": "Corporate PD Scoring",
+      "model_id": "CCR-BP1-PD-001",
+      "risk_tier": "Tier 1 (high)",
+      "criteria_met": 14,
+      "criteria_total": 14,
+      "criteria": "14 of 14",
+      "validated": true,
+      "open_findings": 0,
+      "verdict": "VALIDATED - ALL FROZEN CRITERIA MET ON THE TEST SPLIT",
+      "decision": "Validated - all criteria met",
+      "decided": "2026-12-11",
+      "key_result": "test AUC 0.923 vs Altman Z 0.794; 82 defaults vs 83.8 expected"
+    },
+    {
+      "bp": "BP2",
+      "title": "Rating Master Scale and Calibration",
+      "model_id": "CCR-BP2-MS-001",
+      "risk_tier": "Tier 1 (high)",
+      "criteria_met": 11,
+      "criteria_total": 15,
+      "criteria": "11 of 15",
+      "validated": false,
+      "open_findings": 5,
+      "verdict": "BP2 COMPLETE - PACKAGED, ACCEPTED WITH CONDITIONS (4 open findings); 1 more raised later against this model (F-BP6-007) - 5 open in total",
+      "decision": "Accept the master scale with conditions",
+      "decided": "2026-12-20",
+      "key_result": "10 grades, grade AUC 0.921; watch list from G6: 9.7% of book, 75.6% of defaults"
+    },
+    {
+      "bp": "BP3",
+      "title": "IFRS 9 / CECL Expected Credit Loss",
+      "model_id": "CCR-BP3-ECL-001",
+      "risk_tier": "Tier 1 (high)",
+      "criteria_met": 13,
+      "criteria_total": 14,
+      "criteria": "13 of 14",
+      "validated": false,
+      "open_findings": 1,
+      "verdict": "BP3 COMPLETE - PACKAGED, ACCEPTED WITH CONDITIONS (1 open finding)",
+      "decision": "Accept the ECL model with conditions",
+      "decided": "2026-12-20",
+      "key_result": "average IFRS 9 provision $441.9M (CECL $515.4M) at the real-loan LGD 55.8%; Stage 2 30.5% of book catching 91.5% of defaults"
+    },
+    {
+      "bp": "BP4",
+      "title": "Corporate Early Warning System",
+      "model_id": "CCR-BP4-EWS-001",
+      "risk_tier": "Tier 2 (medium)",
+      "criteria_met": 8,
+      "criteria_total": 10,
+      "criteria": "8 of 10",
+      "validated": false,
+      "open_findings": 2,
+      "verdict": "BP4 COMPLETE - PACKAGED, ACCEPTED WITH CONDITIONS (2 open findings)",
+      "decision": "Accept the early-warning model with conditions",
+      "decided": "2026-12-21",
+      "key_result": "alerts on 13.4% of book catch 78.0% of next-year defaults (lift 23.1x); 7 defaults the watch list missed"
+    },
+    {
+      "bp": "BP5",
+      "title": "Real-Loan Loss Calibration (SBA 7(a))",
+      "model_id": "CCR-BP5-LGD-001",
+      "risk_tier": "Tier 1 (high)",
+      "criteria_met": 10,
+      "criteria_total": 10,
+      "criteria": "10 of 10",
+      "validated": true,
+      "open_findings": 1,
+      "verdict": "BP5 COMPLETE - VALIDATED AND PACKAGED (1 open finding, accepted with conditions)",
+      "decision": "Approve the LGD model for use as real-loan LGD evidence, with quarterly monitoring",
+      "decided": "2026-12-27",
+      "key_result": "real-loan LGD 55.8% (SBA loans over $1M), adopted in BP1, BP3 and BP4 (development 40%); test error +3.12 pp"
+    },
+    {
+      "bp": "BP6",
+      "title": "Capital and Stress Testing",
+      "model_id": "CCR-BP6-CAP-001",
+      "risk_tier": "Tier 1 (high)",
+      "criteria_met": 10,
+      "criteria_total": 10,
+      "criteria": "10 of 10",
+      "validated": true,
+      "open_findings": 1,
+      "verdict": "BP6 COMPLETE - VALIDATED AND PACKAGED (2 open findings, accepted with conditions / monitoring); F-BP6-007 is counted under BP2 - 1 open here",
+      "decision": "Approve the capital and stress model for capital planning, stress testing and as a pricing input, with quarterly re-runs of the stress test",
+      "decided": "2026-12-27",
+      "key_result": "capital $2.14B; CET1 severe 9.67%, SBA replay 5.31%; +$843.1M to withstand it"
+    }
+  ],
+  "chain": [
+    {
+      "link": "BP5 LGD feeds BP6",
+      "consistent": true,
+      "detail": "BP6 downturn LGD 60.1% = BP5 SBA loans over $1M, downturn"
+    },
+    {
+      "link": "BP5 content locked in BP6",
+      "consistent": true,
+      "detail": "BP5 content 0ec54b090d09af28..."
+    },
+    {
+      "link": "BP2 scale used by BP6",
+      "consistent": true,
+      "detail": "BP2 master scale 79d35e4a2524802c... (10 grades) = BP6 grade PDs"
+    },
+    {
+      "link": "BP3 provisions re-stated by BP5",
+      "consistent": true,
+      "detail": "published $316.9M -> $441.9M"
+    },
+    {
+      "link": "Same book behind BP2 and BP6",
+      "consistent": true,
+      "detail": "BP2 test rows 9,504; BP6 performing company-years 9,504"
+    }
+  ],
+  "kpis": [
+    {
+      "label": "Business problems delivered",
+      "value": "6 of 6",
+      "note": "3 validated on every frozen criterion; 3 accepted with conditions",
+      "tone": "good"
+    },
+    {
+      "label": "Frozen criteria met, platform-wide",
+      "value": "66 of 73",
+      "note": "thresholds frozen before modelling and never lowered",
+      "tone": "warning"
+    },
+    {
+      "label": "PD model discrimination (BP1)",
+      "value": "0.923",
+      "note": "test AUC vs 0.794 for Altman Z",
+      "tone": "good"
+    },
+    {
+      "label": "Real-loan LGD (BP5)",
+      "value": "55.8%",
+      "note": "adopted in BP1, BP3 and BP4 (was 40%); downturn 60.1% in BP6 capital",
+      "tone": "good"
+    },
+    {
+      "label": "IFRS 9 provision (BP3, real-loan LGD)",
+      "value": "$441.9M",
+      "note": "average reporting date; $316.9M at the 40% development LGD"
+    },
+    {
+      "label": "Capital, advanced IRB (BP6)",
+      "value": "$2.14B",
+      "note": "severe-scenario CET1 9.67%",
+      "tone": "good"
+    },
+    {
+      "label": "Real-loan downturn: CET1 with the capital plan",
+      "value": "7.00%",
+      "note": "plan: run down half of G6-G10 and add $376.8M of CET1; without it CET1 is 5.31% (gap $843.1M)",
+      "tone": "good"
+    },
+    {
+      "label": "Open findings",
+      "value": "10",
+      "note": "High 1 \u00b7 Medium 9 \u00b7 Low 0 - all with owners and due dates",
+      "tone": "warning"
+    }
+  ],
+  "recommendations": [
+    {
+      "id": "P1",
+      "priority": "High",
+      "title": "Keep the real-loan LGD in every loss figure and refresh it yearly",
+      "specific": "Keep the validated real-loan LGD (55.8% long-run, 60.1% downturn) - adopted on 2026-12-27 in provisions (BP3), the early-warning case (BP4) and the BP1 value view - and add it to pricing; re-estimate it yearly.",
+      "measurable": "Average IFRS 9 provision $316.9M -> $441.9M; CECL $369.6M -> $515.4M; BP4 saving at a 20% loss cut $11.2M -> $15.6M.",
+      "achievable": "Every affected figure is proportional to LGD; BP3 takes LGD as one parameter.",
+      "relevant": "The 40% development assumption understated loss severity; BP6 capital already uses the real-loan downturn LGD.",
+      "time_bound": "At the next quarterly provision run.",
+      "deadline": "Next quarterly provision run",
+      "owner": "Finance with Credit Risk Management",
+      "evidence": "BP5_04 re-statement; BP3-R1, BP5-R1, BP5-R6"
+    },
+    {
+      "id": "P2",
+      "priority": "High",
+      "title": "Hold capital for a real-loan downturn",
+      "specific": "Raise the CET1 target to 15.2% of RWA, or run down half of G6-G10 and top up the rest.",
+      "measurable": "+$843.1M of CET1 ($101.2M a year), or +$376.8M with $1.54B less G6-G10 exposure; SBA-replay CET1 5.31% -> 7.0%.",
+      "achievable": "Through the capital plan and normal amortisation; the validated model sizes the need for any book.",
+      "relevant": "The bank breaches its 7.0% trigger in a replay of the 2010 SBA downturn (about 1 year in 14).",
+      "time_bound": "In the next ICAAP (Internal Capital Adequacy Assessment Process).",
+      "deadline": "Next ICAAP",
+      "owner": "Treasury / Capital Management",
+      "evidence": "BP6_04 capital plan; BP6-R1, BP6-R2"
+    },
+    {
+      "id": "P3",
+      "priority": "High",
+      "title": "Run one credit chain from score to capital",
+      "specific": "Score every obligor (BP1), grade it (BP2), alert on the union of the watch list and the early-warning tiers (BP4), and price and capitalise it (BP6).",
+      "measurable": "Watch list from G6 holds 9.7% of the book and 75.6% of defaults; alerts add 7 next-year defaults for 456 extra reviews; minimum spreads per grade from BP6.",
+      "achievable": "Five services already pass their self-tests (BP1 p95 12.9 ms; BP5 p95 44.2 ms; BP6 p95 8.2 ms).",
+      "relevant": "One PD, one grade and one LGD across approval, monitoring, provisioning and capital (BCBS 239 consistency).",
+      "time_bound": "Live within 6 months.",
+      "deadline": "6 months",
+      "owner": "Chief Risk Officer with Credit Policy and IT",
+      "evidence": "BP2-R1, BP4-R1, BP6-R4"
+    },
+    {
+      "id": "P4",
+      "priority": "Medium",
+      "title": "Close the open model conditions on schedule",
+      "specific": "Track every open finding to its due date and re-test the failed criteria at the first annual review without lowering any threshold.",
+      "measurable": "10 open findings across 5 BPs (High 1, Medium 9, Low 0); 66 of 73 frozen criteria met platform-wide.",
+      "achievable": "Each condition has an owner and a remediation in its BP report.",
+      "relevant": "SR 26-2 / PRA SS1/23 require issues to be tracked to closure.",
+      "time_bound": "Quarterly status to the model risk committee; all due by the first annual review.",
+      "deadline": "Quarterly",
+      "owner": "Model Risk Management",
+      "evidence": "governance/model_findings.csv"
+    },
+    {
+      "id": "P5",
+      "priority": "Medium",
+      "title": "Re-build on the institution's own data",
+      "specific": "Re-run all six business problems on the institution's own obligors, exposures, Basel defaults and recoveries.",
+      "measurable": "Every ASSUMPTION in the reports (equal $10.0M exposure, bankruptcy default, SBA LGD proxy, capital base) replaced by a measured value; all frozen criteria re-tested under logged re-freezes.",
+      "achievable": "The pipeline is data-driven end to end; only the input feeds change.",
+      "relevant": "The public datasets prove the method, not the institution's numbers.",
+      "time_bound": "Within 12 months of data access.",
+      "deadline": "12 months",
+      "owner": "Credit Risk Modelling with Data Engineering",
+      "evidence": "BP5-R3, BP6-R7"
+    },
+    {
+      "id": "P6",
+      "priority": "Low",
+      "title": "Put the five services into production",
+      "specific": "Build the five FastAPI services (scoring, rating, alerts, LGD, capital) in CI (continuous integration) with the pinned requirements.",
+      "measurable": "BP1 p95 12.9 ms; BP5 p95 44.2 ms; BP6 p95 8.2 ms; parity with the notebooks; invalid input rejected (HTTP 422).",
+      "achievable": "Dockerfiles and requirements are in the repository.",
+      "relevant": "Removes manual re-keying between approval, monitoring and finance.",
+      "time_bound": "Within 8 weeks.",
+      "deadline": "8 weeks",
+      "owner": "IT / MLOps (machine learning operations)",
+      "evidence": "services/ folder; BP5-R7, BP6-R9"
+    }
+  ],
+  "outputs": {
+    "word": "99_Executive_Rollup\\reports\\word\\Executive_Rollup_Report.docx",
+    "excel": "99_Executive_Rollup\\reports\\excel\\Executive_Rollup_Report.xlsx",
+    "powerpoint": "99_Executive_Rollup\\reports\\powerpoint\\Executive_Rollup_Report.pptx",
+    "pdf": "99_Executive_Rollup\\reports\\pdf\\Executive_Rollup_Report.pdf",
+    "html": "99_Executive_Rollup\\reports\\html\\Executive_Rollup_Report.html",
+    "powerbi_pbix": "99_Executive_Rollup\\reports\\powerbi\\ROLLUP_Power_BI_Dashboard.pbix",
+    "powerbi_guide": "99_Executive_Rollup\\reports\\powerbi\\ROLLUP_PowerBI_build_guide.md"
+  },
+  "slides": 32,
+  "excel_sheets": 16,
+  "pdf_pages": 30,
+  "timing_s": [
+    {
+      "section": "1 load",
+      "seconds": 2.502
+    },
+    {
+      "section": "2 scorecard",
+      "seconds": 0.022
+    },
+    {
+      "section": "3 value",
+      "seconds": 0.009
+    },
+    {
+      "section": "4 consolidate",
+      "seconds": 0.08
+    },
+    {
+      "section": "5 recommendations",
+      "seconds": 0.003
+    },
+    {
+      "section": "6 charts",
+      "seconds": 0.873
+    },
+    {
+      "section": "7 feed",
+      "seconds": 0.013
+    },
+    {
+      "section": "8 generate",
+      "seconds": 8.431
+    }
+  ]
+}

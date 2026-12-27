@@ -1,0 +1,9 @@
+indicator,value,note
+Next-year defaults caught by alerts,78.0%,64 of 82; 13.4% of companies alerted
+Default rate: alerted vs not,23.1x,95% interval 14.3-42.5x (obligor-clustered bootstrap)
+Both lists together catch,84.1%,watch list alone 75.6%; 14.5% vs 9.7% of the book
+Second-year defaults caught,66.0%,watch list 59.6%; lift 11.5x
+Lift outside the watch list,9.6x,95% 2.9-22.8x; 7 extra next-year defaulters
+Same volume as the watch list,69.5%,watch list 75.6% (finding F-BP4-100)
+Peak-year alert share,15.5%,2015; frozen ceiling 12% (finding F-BP4-101)
+Frozen criteria met,8 of 10,"open findings: F-BP4-100, F-BP4-101"

@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+:root{
+  color-scheme: light;
+  --page:#f4f6fa; --surface:#ffffff; --surface-2:#f8f9fb; --ink:#191919; --ink-2:#5f6672; --grid:#e7e7e7; --axis:#c2c2c2;
+  --border:rgba(11,11,11,.09); --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06);
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --muted:#9aa1ab;
+  --good:#0aac23; --warning:#fbb315; --serious:#f18a59; --critical:#dc3c3d; --good-text:#006c10;
+  --hero-a:#0e3d7e; --hero-b:#1757ac; --hero-c:#257de0; --accent:#257de0;
+  --radius:14px;
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --page:#0b0b0b; --surface:#191919; --surface-2:#202124; --ink:#efefef; --ink-2:#9c9c9c; --grid:#303030; --axis:#474747;
+  --border:rgba(255,255,255,.10); --shadow:0 1px 2px rgba(0,0,0,.5),0 8px 24px rgba(0,0,0,.35);
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --muted:#6f747c; --good-text:#53c556;
+  --hero-a:#07152c; --hero-b:#0e3d7e; --hero-c:#1b64be;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--page);color:var(--ink);line-height:1.45}
+.hero{position:relative;overflow:hidden;color:#fff;padding:34px 40px 30px;
+  background:linear-gradient(120deg,var(--hero-a),var(--hero-b),var(--hero-c),var(--hero-b));background-size:300% 300%;animation:flow 18s ease infinite}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes flow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.14),transparent 45%);pointer-events:none}
+.hero h1{margin:0 0 6px;font-size:30px;font-weight:700;letter-spacing:-.01em}
+.hero p{margin:0;opacity:.88;max-width:980px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:12.5px;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.22)}
+.verdict{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:8px 14px;border-radius:10px;font-weight:650;font-size:14px;background:#fff;color:#111;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.verdict .dot{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px}
+.topbtns{position:absolute;right:28px;top:24px;display:flex;gap:8px;z-index:2}
+.btn{cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--ink);padding:7px 12px;border-radius:9px;font:inherit;font-size:13px}
+.hero .btn{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.3)}
+.btn:hover{filter:brightness(1.06)}
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--border);display:flex;gap:2px;padding:0 28px;overflow-x:auto}
+nav.tabs a{padding:13px 14px;color:var(--ink-2);text-decoration:none;font-size:14px;border-bottom:2px solid transparent;white-space:nowrap}
+nav.tabs a.active,nav.tabs a:hover{color:var(--ink);border-bottom-color:var(--accent)}
+.filters{position:sticky;top:46px;z-index:19;background:color-mix(in srgb,var(--page) 88%,transparent);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--border);padding:10px 28px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.fgroup{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fgroup label.t{font-size:12px;color:var(--ink-2);text-transform:uppercase;letter-spacing:.04em;margin-right:2px}
+.pill{cursor:pointer;user-select:none;font-size:12.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--ink-2);transition:all .15s}
+.pill.on{background:var(--accent);border-color:var(--accent);color:#fff}
+select.sel{font:inherit;font-size:13px;padding:5px 8px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--ink)}
+input[type=range]{accent-color:var(--accent);width:150px}
+.inview{margin-left:auto;font-size:13px;color:var(--ink-2)}
+main{padding:22px 28px 60px;max-width:1500px;margin:0 auto}
+section{scroll-margin-top:110px;margin-bottom:34px}
+section>h2{font-size:19px;margin:0 0 4px}
+section>p.lead{margin:0 0 14px;color:var(--ink-2);max-width:1100px}
+.grid{display:grid;gap:14px}
+.k4{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.c2{grid-template-columns:repeat(auto-fit,minmax(480px,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px}
+.card h3{margin:0 0 2px;font-size:14.5px}
+.card .sub{font-size:12.5px;color:var(--ink-2);margin-bottom:8px}
+.kpi .lab{font-size:12.5px;color:var(--ink-2)}
+.kpi .val{font-size:30px;font-weight:700;letter-spacing:-.02em;margin:4px 0 2px}
+.kpi .note{font-size:12px;color:var(--ink-2)}
+.status{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600}
+.status i{font-style:normal;width:16px;height:16px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-size:10px}
+.chart{width:100%;height:330px}
+.chart.tall{height:400px}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.reveal.shown{opacity:1;transform:none}
+table.dt{width:100%;border-collapse:collapse;font-size:13px}
+table.dt th{position:sticky;top:0;background:var(--surface-2);text-align:left;font-weight:600;color:var(--ink-2);padding:8px 10px;border-bottom:1px solid var(--border);cursor:pointer;white-space:nowrap}
+table.dt th:hover{color:var(--ink)}
+table.dt td{padding:7px 10px;border-bottom:1px solid var(--border);vertical-align:top;font-variant-numeric:tabular-nums}
+table.dt tr:hover td{background:var(--surface-2)}
+.tablewrap{max-height:420px;overflow:auto;border-radius:10px;border:1px solid var(--border)}
+.tools{display:flex;gap:8px;align-items:center;margin:0 0 8px}
+.tools input{font:inherit;font-size:13px;padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--ink);min-width:240px}
+.whatif{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:13px;margin-bottom:10px}
+.whatif input{width:110px;font:inherit;padding:5px 8px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--ink)}
+.tag{font-size:11px;padding:2px 7px;border-radius:6px;background:var(--surface-2);border:1px solid var(--border);color:var(--ink-2)}
+footer{padding:22px 28px;color:var(--ink-2);font-size:12.5px;border-top:1px solid var(--border);background:var(--surface)}
+.srcline{margin-top:14px;font-size:12.5px;opacity:.9;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.srcline b{font-weight:650}
+.callout{border-left:5px solid var(--s2);background:color-mix(in srgb,var(--s2) 7%,var(--surface));margin:0 0 14px}
+.callout h3{display:flex;align-items:center;gap:8px;font-size:15px}
+.callout p{margin:6px 0 10px;max-width:1250px}
+.facts{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.fact{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:9px 12px}
+.fact .l{font-size:11.5px;color:var(--ink-2);text-transform:uppercase;letter-spacing:.03em}
+.fact .v{font-size:15px;font-weight:650;margin-top:2px}
+.linkbtn{cursor:pointer;background:none;border:0;color:var(--accent);font:inherit;font-size:13px;padding:0;text-decoration:underline}
+.srcbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:10px;align-items:center;padding:6px 28px;font-size:12px;
+  color:var(--ink-2);background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--border)}
+.srcbar span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body{padding-bottom:34px}
+dialog#aboutDlg{max-width:820px;width:92vw;border:1px solid var(--border);border-radius:16px;padding:22px 24px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+dialog#aboutDlg::backdrop{background:rgba(10,20,40,.45);backdrop-filter:blur(2px)}
+dialog#aboutDlg h3{margin:0 0 8px}
+table.kv td:first-child{font-weight:600;white-space:nowrap;width:220px;color:var(--ink)}
+.recgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(520px,1fr))}
+.rec{position:relative;overflow:hidden}
+.rec .top{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px}
+.rec .rid{font-weight:700;color:var(--ink-2);font-size:13px;min-width:34px}
+.rec h4{margin:0;font-size:15px;flex:1}
+.prio{font-size:11.5px;font-weight:650;padding:3px 9px;border-radius:999px;color:#fff;white-space:nowrap}
+.smart{display:grid;grid-template-columns:30px 104px 1fr;gap:6px 10px;align-items:start;font-size:13px}
+.smart .ltr{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:var(--hero-b)}
+.smart .nm{font-weight:600;padding-top:3px}
+.smart .tx{padding-top:3px}
+.rec .foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:12px;color:var(--ink-2)}
+.rec::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--pc)}
+.recbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+ul.tight{margin:6px 0 0 18px;padding:0}
+@media (max-width:700px){.c2{grid-template-columns:1fr}.hero{padding:24px}}
+@media print{nav.tabs,.filters,.topbtns,.srcbar{display:none}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="topbtns"><button class="btn" id="aboutBtn" title="Where the data comes from">&#9432; About the data</button><button class="btn" id="themeBtn" title="Switch light or dark theme">Dark theme</button><button class="btn" onclick="window.print()">Print / PDF</button></div>
+  <h1 id="title"></h1>
+  <p id="subtitle"></p>
+  <div class="verdict" id="verdict"></div>
+  <div class="meta" id="meta"></div>
+  <div class="srcline" id="srcLine"></div>
+</header>
+<nav class="tabs" id="tabs">
+  <a href="#overview" class="active">Overview</a><a href="#recommendations">Recommendations</a><a href="#capital">Capital</a><a href="#stress">Stress lab</a>
+  <a href="#plan">Capital plan</a><a href="#validation">Validation</a><a href="#pricing">Pricing</a><a href="#monitoring">Monitoring</a>
+  <a href="#governance">Governance</a><a href="#source">Data source</a><a href="#data">Data explorer</a>
+</nav>
+<div class="filters" id="filters">
+  <div class="fgroup"><label class="t">Year</label><span id="fFY"></span></div>
+  <div class="fgroup"><label class="t">Company size</label><span id="fSize"></span></div>
+  <div class="fgroup"><label class="t">Grade</label><span id="fGrade"></span></div>
+  <div class="fgroup"><label class="t">Sector</label><select class="sel" id="fSector"></select></div>
+  <button class="btn" id="resetBtn">Reset filters</button>
+  <span class="inview" id="inview"></span>
+</div>
+<main>
+  <section id="overview">
+    <h2>Overview</h2><p class="lead" id="headline"></p>
+    <div class="card callout reveal" id="aboutCard" hidden></div>
+    <div class="grid k4" id="kpis"></div>
+  </section>
+  <section id="recommendations">
+    <h2>SMART recommendations</h2>
+    <p class="lead">Specific, Measurable, Achievable, Relevant and Time-bound. Targets come from the results in this report; dates are proposed and start from model approval.</p>
+    <div class="recbar"><label class="t" style="font-size:12px;color:var(--ink-2);text-transform:uppercase">Priority</label><span id="fPrio"></span>
+      <select class="sel" id="fOwner"><option value="">All owners</option></select><span class="tag" id="recCount"></span></div>
+    <div class="recgrid" id="recGrid"></div>
+  </section>
+  <section id="capital">
+    <h2>Capital requirement of the filtered book</h2>
+    <p class="lead" id="capLead"></p>
+    <div class="grid k4" id="capKpis"></div>
+    <div class="grid c2" style="margin-top:14px">
+      <div class="card reveal"><h3>RWA by approach (filtered book)</h3><div class="sub">Grey: before the output floor; red: floor add-on (72.5% of standardised)</div><div class="chart" id="chAppr"></div></div>
+      <div class="card reveal"><h3>Exposure and risk weight by grade (filtered book)</h3><div class="sub">Bars: exposure; lines: risk weight under the two IRB approaches</div><div class="chart" id="chGrade"></div></div>
+    </div>
+  </section>
+  <section id="stress">
+    <h2>Stress lab</h2>
+    <p class="lead" id="stressLead"></p>
+    <div class="whatif card reveal">
+      <span><b>Scenario</b></span><span id="scenPills"></span>
+    </div>
+    <div class="whatif card reveal">
+      <label>Systematic factor z <input type="range" id="wZ" min="-3.5" max="1" step="0.01" style="width:200px"></label><b id="wZTxt"></b>
+      <label>Downturn LGD (%) <input type="range" id="wLgd" min="30" max="90" step="0.5" style="width:160px"></label><b id="wLgdTxt"></b>
+      <label>Starting CET1 (%) <input type="range" id="wCet1" min="8" max="20" step="0.1" style="width:160px"></label><b id="wCet1Txt"></b>
+      <label><input type="checkbox" id="wMig" checked style="width:auto"> rating migration of RWA</label>
+    </div>
+    <div class="grid k4" id="stressKpis" style="margin-top:14px"></div>
+    <div class="grid c2" style="margin-top:14px">
+      <div class="card reveal"><h3>CET1 ratio against the severity of the year (filtered book)</h3><div class="sub">Dots: the six scenarios; red dashed: 7.0% trigger; the reverse stress point is where the curve crosses it</div><div class="chart tall" id="chCurve"></div></div>
+      <div class="card reveal"><h3>Expected loss and CET1 by scenario (filtered book)</h3><div class="sub">Bars: 1-year expected loss; line: CET1 ratio after the year</div><div class="chart tall" id="chScen"></div></div>
+    </div>
+    <div class="card reveal" style="margin-top:14px"><h3>The real-loan downturn behind the SBA replay</h3><div class="sub">SBA 7(a) loans charged off in each year (% of active loans); the 2010 peak is replayed on the corporate book</div><div class="chart" id="chSBA"></div></div>
+  </section>
+  <section id="plan">
+    <h2>Capital plan</h2>
+    <p class="lead" id="planLead"></p>
+    <div class="grid c2">
+      <div class="card reveal"><h3>CET1 after stress for each management action</h3><div class="sub">Average yearly book; red dashed: 7.0% trigger</div><div class="chart tall" id="chPlan"></div></div>
+      <div class="card reveal"><h3>CET1 each scenario needs</h3><div id="tNeed"></div></div>
+    </div>
+  </section>
+  <section id="validation">
+    <h2>Validation</h2>
+    <p class="lead" id="valLead"></p>
+    <div class="grid k4" id="valKpis"></div>
+    <div class="grid c2" style="margin-top:14px">
+      <div class="card reveal"><h3>Unexpected loss: closed form vs Monte Carlo</h3><div class="sub">1,000,000 simulated years per book; advanced-IRB inputs, one-year horizon</div><div class="chart" id="chMC"></div></div>
+      <div class="card reveal"><h3>Back-test: realised defaults per year</h3><div class="sub">Band: 99% interval of the stress model; red: 99.9% capital quantile</div><div class="chart" id="chBT"></div></div>
+    </div>
+    <div class="grid c2" style="margin-top:14px">
+      <div class="card reveal"><h3>Sensitivity of the severe-scenario CET1 ratio</h3><div class="sub">Change against the frozen base, percentage points</div><div class="chart tall" id="chSens"></div></div>
+      <div class="card reveal"><h3>Frozen criteria</h3><div id="tCrit"></div></div>
+    </div>
+  </section>
+  <section id="pricing">
+    <h2>Pricing input</h2>
+    <p class="lead">Minimum credit spread per grade = expected loss + capital x cost of equity, before funding, operating cost and tax. Move the cost of equity or switch the approach.</p>
+    <div class="whatif card reveal">
+      <label>Cost of equity (%) <input type="range" id="wCoe" min="6" max="20" step="0.5" style="width:180px"></label><b id="wCoeTxt"></b>
+      <span class="pill on" id="pAirb">Advanced IRB</span><span class="pill" id="pFirb">Foundation IRB</span>
+    </div>
+    <div class="card reveal" style="margin-top:14px"><h3 id="priceTitle">Minimum credit spread per grade</h3><div class="chart tall" id="chPrice"></div></div>
+  </section>
+  <section id="monitoring">
+    <h2>Monitoring</h2>
+    <p class="lead" id="monLead"></p>
+    <div class="grid c2">
+      <div class="card reveal"><h3>Monitoring plan</h3><div id="tMon"></div></div>
+      <div class="card reveal"><h3>Back-test by grade (2015-2017 pooled)</h3><div id="tByg"></div></div>
+    </div>
+  </section>
+  <section id="governance">
+    <h2>Governance</h2>
+    <p class="lead" id="govLead"></p>
+    <div class="grid c2">
+      <div class="card reveal"><h3>Findings register</h3><div id="tFind"></div></div>
+      <div class="card reveal"><h3>Model card</h3><div id="tCard"></div></div>
+    </div>
+    <div class="card reveal" style="margin-top:14px"><h3>Regulatory map</h3><div id="tReg"></div></div>
+  </section>
+  <section id="source">
+    <h2>Data source, definitions and limitations</h2>
+    <p class="lead" id="srcLead"></p>
+    <div class="card reveal"><h3 id="srcTitle"></h3><div id="tSource"></div></div>
+    <div class="grid c2" style="margin-top:14px" id="covGrid">
+      <div class="card reveal"><h3 id="covTitle"></h3><div class="sub" id="covNote"></div><div class="chart tall" id="chCov"></div></div>
+      <div class="card reveal"><h3>Coverage table</h3><div class="sub">Click a column to sort</div><div id="tCov"></div></div>
+    </div>
+  </section>
+  <section id="data">
+    <h2>Data explorer</h2>
+    <p class="lead">Filtered performing company-years 2015-2017, largest capital first. No company identifiers and no default outcomes.</p>
+    <div class="card"><div class="tools"><input id="search" placeholder="Search sector, size, grade..."><span class="tag" id="dataCount"></span></div><div id="tData"></div></div>
+  </section>
+</main>
+<footer id="footer"></footer>
+<div class="srcbar" id="srcBar" hidden><span id="srcBarTxt"></span><button class="linkbtn" id="srcBarBtn">Details</button></div>
+<dialog id="aboutDlg"><h3 id="dlgTitle"></h3><p id="dlgText"></p><div class="facts" id="dlgFacts"></div><p style="margin-top:14px"><button class="linkbtn" id="dlgGo">Open the full data-source section</button></p><form method="dialog" style="text-align:right"><button class="btn">Close</button></form></dialog>
+<script>/*__ECHARTS__*/</script>
+<script>
+const D = /*__DATA__*/;
+const $ = s => document.querySelector(s);
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const fmtPct = (x, d=1) => (x==null||isNaN(x)) ? "n/a" : (100*x).toFixed(d)+"%";
+const money = usd => { if(usd==null||isNaN(usd)) return "n/a"; const a=Math.abs(usd), s=usd<0?"-":""; return a>=1e9? s+"$"+(a/1e9).toFixed(2)+"B" : a>=1e6? s+"$"+(a/1e6).toFixed(1)+"M" : s+"$"+Math.round(a).toLocaleString(); };
+const R = D.rows, N = R.fy.length, IDX = Array.from({length:N}, (_,i)=>i), P = D.params, G = D.grades, GI = {};
+G.forEach((g,j)=>GI[g.g]=j);
+const SCN = D.scenarios, ADV = new Set(P.adverse);
+const state = {fy:new Set(D.domains.fy), size:new Set(D.domains.size), grade:new Set(D.domains.grade), sector:"", z:SCN.find(s=>s.scenario==="severe").z,
+               scen:"severe", lgd:100*P.lgd_dt, cet1:100*P.cet1, mig:true, coe:100*P.coe, appr:"airb"};
+function filtered(){ return IDX.filter(i => state.fy.has(R.fy[i]) && state.size.has(R.size[i]) && state.grade.has(R.g[i]) && (!state.sector || R.sector[i]===state.sector)); }
+const charts = {};
+function mk(id){ const el=document.getElementById(id); if(charts[id]) charts[id].dispose(); charts[id]=echarts.init(el, null, {renderer:"canvas"}); return charts[id]; }
+function base(){ return {animationDuration:900, animationEasing:"cubicOut", textStyle:{fontFamily:'system-ui,-apple-system,"Segoe UI",sans-serif', color:css("--ink")},
+  grid:{left:64, right:52, top:40, bottom:48}, tooltip:{trigger:"axis", backgroundColor:css("--surface"), borderColor:css("--border"), textStyle:{color:css("--ink")}},
+  legend:{top:4, textStyle:{color:css("--ink-2")}}}; }
+const one = o => Object.assign(o, {legend:{show:false}});
+function ax(name, extra={}){ return Object.assign({name, nameLocation:"middle", nameGap:30, nameTextStyle:{color:css("--ink-2")}, axisLine:{lineStyle:{color:css("--axis")}},
+  axisLabel:{color:css("--ink-2")}, splitLine:{lineStyle:{color:css("--grid")}}}, extra); }
+const bar = (name, data, color, extra={}) => Object.assign({name, type:"bar", data, barMaxWidth:30, itemStyle:{color, borderRadius:[4,4,0,0]}}, extra);
+const line = (name, data, color, extra={}) => Object.assign({name, type:"line", data, smooth:false, symbol:"circle", symbolSize:6, lineStyle:{width:2, color}, itemStyle:{color}}, extra);
+function tile(el, lab, val, note, fmt, tone){ const d=document.createElement("div"); d.className="card kpi reveal shown";
+  d.innerHTML=`<div class="lab">${lab}</div><div class="val" data-v="${val}">0</div><div class="note">${note||""}</div>`; el.appendChild(d);
+  const v=d.querySelector(".val"), t0=performance.now(), dur=900; const step=t=>{ const p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,3); v.textContent=fmt(isNaN(val)?NaN:val*e); if(p<1) requestAnimationFrame(step); else v.textContent=fmt(val); }; requestAnimationFrame(step);
+  if(tone){ v.insertAdjacentHTML("afterend", statusTag(tone)); } }
+function statusTag(t){ const m={good:["var(--good)","✓","Pass"],warning:["var(--warning)","!","Watch"],critical:["var(--critical)","✕","Fail"]}[t]; return m?`<span class="status"><i style="background:${m[0]}">${m[1]}</i>${m[2]}</span>`:""; }
+// ---------- tables
+function table(el, cols, rows, opts={}){ let sortK=null, asc=true; const q=opts.search?opts.search():"";
+  const render=()=>{ let rs=rows.filter(r=>!q || cols.some(c=>String(r[c.k]??"").toLowerCase().includes(q)));
+    if(sortK!=null) rs=[...rs].sort((a,b)=>{const x=a[sortK],y=b[sortK]; return (x>y?1:x<y?-1:0)*(asc?1:-1);});
+    if(opts.limit) rs=rs.slice(0,opts.limit);
+    el.innerHTML=`<div class="tablewrap"><table class="dt"><thead><tr>${cols.map(c=>`<th data-k="${c.k}">${c.t}${sortK===c.k?(asc?" ▲":" ▼"):""}</th>`).join("")}</tr></thead><tbody>${
+      rs.map(r=>`<tr>${cols.map(c=>`<td>${c.f?c.f(r[c.k],r):(r[c.k]??"")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    el.querySelectorAll("th").forEach(th=>th.onclick=()=>{ const k=th.dataset.k; asc = sortK===k ? !asc : false; sortK=k; render(); }); };
+  render(); }
+const passCell = v => v===true||v==="True" ? statusTag("good") : (v===false||v==="False" ? statusTag("critical") : String(v));
+// ---------- header + static content
+function header(){ $("#title").textContent=D.title; $("#subtitle").textContent=D.subtitle;
+  const t=D.verdict_tone, col={good:"var(--good)",warning:"var(--warning)",critical:"var(--critical)"}[t]||"var(--muted)";
+  $("#verdict").innerHTML=`<span class="dot" style="background:${col}">${t==="good"?"✓":t==="critical"?"✕":"!"}</span>${D.verdict}`;
+  $("#meta").innerHTML=D.meta.map(m=>`<span class="chip">${m}</span>`).join(""); $("#headline").textContent=D.headline;
+  $("#capLead").textContent=D.capital_note;
+  $("#footer").innerHTML=D.footer.map(x=>`<div>${x}</div>`).join(""); dataSource(); recommendations(); }
+const esc = t => String(t??"").replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function recommendations(){ const RS=D.recommendations; if(!RS||!RS.length){ const s=document.getElementById("recommendations"); if(s) s.style.display="none"; const a=document.querySelector('nav.tabs a[href="#recommendations"]'); if(a) a.remove(); return; }
+  const PC={High:"var(--critical)",Medium:"var(--warning)",Low:"var(--s1)"}, SM=[["specific","S","Specific"],["measurable","M","Measurable"],["achievable","A","Achievable"],["relevant","R","Relevant"],["time_bound","T","Time-bound"]];
+  const prios=[...new Set(RS.map(r=>r.priority))], st=new Set(prios); const owners=[...new Set(RS.map(r=>r.owner).filter(Boolean))];
+  owners.forEach(o=>$("#fOwner").insertAdjacentHTML("beforeend",`<option>${esc(o)}</option>`));
+  const draw=()=>{ const ow=$("#fOwner").value, rs=RS.filter(r=>st.has(r.priority)&&(!ow||r.owner===ow));
+    $("#recCount").textContent=`${rs.length} of ${RS.length} shown`;
+    $("#recGrid").innerHTML=rs.map((r,i)=>`<div class="card rec" style="--pc:${PC[r.priority]||"var(--muted)"};animation:rise .5s ease ${i*0.06}s both">
+      <div class="top"><span class="rid">${esc(r.id)}</span><h4>${esc(r.title)}</h4><span class="prio" style="background:${PC[r.priority]||"var(--muted)"}">${esc(r.priority)}</span></div>
+      <div class="smart">${SM.map(([k,l,n])=>`<span class="ltr">${l}</span><span class="nm">${n}</span><span class="tx">${esc(r[k])}</span>`).join("")}</div>
+      <div class="foot">${r.owner?`<span class="chip" style="background:var(--surface-2);border-color:var(--border)">Owner: ${esc(r.owner)}</span>`:""}${r.deadline?`<span class="chip" style="background:var(--surface-2);border-color:var(--border)">Deadline: ${esc(r.deadline)}</span>`:""}${r.evidence?`<span>Evidence: ${esc(r.evidence)}</span>`:""}</div></div>`).join(""); };
+  const fp=$("#fPrio"); fp.innerHTML=prios.map(p=>`<span class="pill on" data-p="${esc(p)}">${esc(p)}</span>`).join("");
+  fp.querySelectorAll(".pill").forEach(el=>el.onclick=()=>{ const p=el.dataset.p; if(st.has(p)&&st.size>1){st.delete(p);el.classList.remove("on");} else {st.add(p);el.classList.add("on");} draw(); });
+  $("#fOwner").onchange=draw; draw(); }
+function dataSource(){ const S=D.data_source; if(!S){ ["#aboutBtn","#source"].forEach(q=>{const e=$(q); if(e) e.style.display="none";}); const a=document.querySelector('nav.tabs a[href="#source"]'); if(a) a.remove(); return; }
+  const facts=S.facts.map(f=>`<div class="fact"><div class="l">${esc(f.label)}</div><div class="v">${esc(f.value)}</div></div>`).join("");
+  $("#srcLine").innerHTML=`<span class="chip">&#9432;&nbsp;${esc(S.footer)}</span>`;
+  const ac=$("#aboutCard"); ac.hidden=false; ac.innerHTML=`<h3>&#9432; ${esc(S.about_title)}</h3><p>${esc(S.about)}</p><div class="facts">${facts}</div><p style="margin:10px 0 0"><a class="linkbtn" href="#source">Full source, definitions and limitations &rarr;</a></p>`;
+  $("#srcBarTxt").textContent=S.footer; $("#srcBar").hidden=false;
+  $("#dlgTitle").textContent=S.about_title; $("#dlgText").textContent=S.about; $("#dlgFacts").innerHTML=facts;
+  const dlg=$("#aboutDlg"), open=()=>dlg.showModal?dlg.showModal():dlg.setAttribute("open",""); $("#aboutBtn").onclick=open; $("#srcBarBtn").onclick=open;
+  $("#dlgGo").onclick=()=>{ dlg.close(); location.hash="#source"; document.getElementById("source").scrollIntoView({behavior:"smooth"}); };
+  $("#srcTitle").textContent=S.appendix_title; $("#srcLead").textContent=S.about;
+  table($("#tSource"), [{k:S.table.cols[0],t:"Item"},{k:S.table.cols[1],t:"Detail",f:v=>esc(v)}], S.table.rows);
+  $("#tSource").querySelector("table").classList.add("kv"); $("#tSource").querySelector(".tablewrap").style.maxHeight="none";
+  if(S.coverage){ $("#covTitle").textContent=S.coverage_title; $("#covNote").textContent=S.coverage_note;
+    table($("#tCov"), S.coverage.cols.map(c=>({k:c,t:c})), S.coverage.rows); } else $("#covGrid").style.display="none"; }
+
+// ---------- Basel IRB and Vasicek (same formulas as src/ccr_model/bp6.py)
+function erfc(x){ const z=Math.abs(x), t=1/(1+0.5*z);
+  const r=t*Math.exp(-z*z-1.26551223+t*(1.00002368+t*(0.37409196+t*(0.09678418+t*(-0.18628806+t*(0.27886807+t*(-1.13520398+t*(1.48851587+t*(-0.82215223+t*0.17087277)))))))));
+  return x>=0?r:2-r; }
+const Ncdf = x => 0.5*erfc(-x/Math.SQRT2);
+function Ninv(p){ const a=[-3.969683028665376e+01,2.209460984245205e+02,-2.759285104469687e+02,1.383577518672690e+02,-3.066479806614716e+01,2.506628277459239e+00],
+  b=[-5.447609879822406e+01,1.615858368580409e+02,-1.556989798598866e+02,6.680131188771972e+01,-1.328068155288572e+01],
+  c=[-7.784894002430293e-03,-3.223964580411365e-01,-2.400758277161838e+00,-2.549732539343734e+00,4.374664141464968e+00,2.938163982698783e+00],
+  d=[7.784695709041462e-03,3.224671290700398e-01,2.445134137142996e+00,3.754408661907416e+00], pl=0.02425; let q,r,x;
+  if(p<pl){ q=Math.sqrt(-2*Math.log(p)); x=(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1); }
+  else if(p<=1-pl){ q=p-0.5; r=q*q; x=(((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1); }
+  else { q=Math.sqrt(-2*Math.log(1-p)); x=-(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1); }
+  const e=Ncdf(x)-p, u=e*Math.sqrt(2*Math.PI)*Math.exp(x*x/2); return x-u/(1+x*u/2); }
+const G999 = Ninv(P.conf);
+function rw(pd, lgd, m=P.m){ const p=Math.min(Math.max(pd,P.pd_floor),0.999999); const w=(1-Math.exp(-50*p))/(1-Math.exp(-50)), Rc=0.12*w+0.24*(1-w), b=(0.11852-0.05478*Math.log(p))**2;
+  const k=(lgd*Ncdf((Ninv(p)+Math.sqrt(Rc)*G999)/Math.sqrt(1-Rc))-p*lgd)*(1+(m-2.5)*b)/(1-1.5*b); return 12.5*Math.max(k,0); }
+const cpd = (pd, z) => Ncdf((Ninv(Math.min(Math.max(pd,1e-12),1-1e-12))-Math.sqrt(P.rho)*z)/Math.sqrt(1-P.rho));
+function book(ix){ const n=new Array(G.length).fill(0), yrs=new Set(); ix.forEach(i=>{ n[GI[R.g[i]]]++; yrs.add(R.fy[i]); });
+  const w=P.ead/Math.max(1,yrs.size); return {n, w, expo:n.reduce((s,v)=>s+v,0)*w, years:yrs.size, count:ix.length}; }
+function baseline(B, lgd=state.lgd/100){ let ra=0, rf=0, el=0; G.forEach((g,j)=>{ const e=B.n[j]*B.w; ra+=e*rw(g.pd_reg,lgd); rf+=e*rw(g.pd_reg,P.lgd_firb); el+=e*g.pd_ttc*P.lgd_lr; });
+  const fl=P.floor*P.sa_rw*B.expo; return {rwa_a:ra, rwa_f:rf, rwa_a_f:Math.max(ra,fl), rwa_f_f:Math.max(rf,fl), rwa_sa:P.sa_rw*B.expo, fl, el}; }
+function stress(B, z, lgdEl, o={}){ const lgd=o.lgd??state.lgd/100, c0=o.c0??state.cet1/100, mig=o.mig??state.mig, b0=baseline(B,lgd); let el=0, ra=0, mpd=0;
+  G.forEach((g,j)=>{ const e=B.n[j]*B.w; const ps=cpd(g.pd_ttc,z); el+=e*ps*lgdEl; mpd+=B.n[j]*ps; ra+=e*rw(cpd(g.pd_reg,z),lgd); });
+  const rwa=Math.max(mig?ra:b0.rwa_a,b0.fl), cet1=c0*b0.rwa_a_f, over=Math.max(0,el-b0.el);
+  return {el, rwa, over, cet1:(cet1-over)/rwa, mpd:B.count?mpd/B.count:NaN, cet1usd:cet1}; }
+function zstar(B, o={}){ const lgd=o.lgd??state.lgd/100; const f=z=>stress(B,z,lgd,o).cet1-P.trigger; let a=-8, b=3; if(f(a)>0) return NaN;
+  for(let k=0;k<80;k++){ const m=(a+b)/2; if(f(m)<0) a=m; else b=m; } return (a+b)/2; }
+const lgdFor = s => ADV.has(s)?state.lgd/100:P.lgd_lr;
+// ---------- static parts
+function staticTables(){
+  table($("#tCrit"), D.tables.criteria.cols.map(c=>({k:c,t:c,f:c==="pass"?passCell:v=>esc(v)})), D.tables.criteria.rows);
+  table($("#tFind"), D.tables.findings.cols.map(c=>({k:c,t:c,f:v=>esc(v)})), D.tables.findings.rows);
+  table($("#tCard"), [{k:"item",t:"Item"},{k:"value",t:"Value",f:v=>esc(v)}], D.tables.model_card.rows);
+  table($("#tReg"), D.tables.regulatory.cols.map(c=>({k:c,t:c})), D.tables.regulatory.rows);
+  table($("#tMon"), D.tables.monitoring.cols.map(c=>({k:c,t:c})), D.tables.monitoring.rows);
+  const f3=v=>(typeof v==="number"&&!Number.isInteger(v))?v.toFixed(3):v;
+  table($("#tNeed"), D.tables.need.cols.map(c=>({k:c,t:c,f:f3})), D.tables.need.rows);
+  table($("#tByg"), D.tables.bygrade.cols.map(c=>({k:c,t:c,f:f3})), D.tables.bygrade.rows);
+  Object.entries(D.leads).forEach(([k,v])=>{ const el=$("#"+k); if(el) el.textContent=v; });
+  $("#stressLead").textContent=D.capital_note+" Custom factors use the downturn LGD; upside and baseline use the long-run LGD, as frozen.";
+  const VK=$("#valKpis"); VK.innerHTML=""; const S0=D.static;
+  tile(VK,"Frozen criteria met",S0.criteria_met,`of ${S0.criteria_total}`,v=>Math.round(v).toString(),S0.criteria_met===S0.criteria_total?"good":"warning");
+  tile(VK,"Monte Carlo vs closed form",S0.mc_inf,`largest gap (individual defaults ${fmtPct(S0.mc_ber,2)}); limit 3% / 10%`,v=>fmtPct(v,2),"good");
+  tile(VK,"Back-test 2015-2017",S0.real3,`realised vs ${S0.exp3.toFixed(1)} expected; no capital exception`,v=>Math.round(v).toString(),"good");
+  tile(VK,"Capital service p95",S0.p95,`parity ${S0.parity.toExponential(0)}; limit 50 ms`,v=>v.toFixed(2)+" ms","good"); }
+function staticCharts(){
+  const A=D.actions, lab=["A0 Current","A1 Raise CET1","A2 Run down G7-G10","A3 Run down G6-G10","A4 G6-G10 + top-up"];
+  mk("chPlan").setOption(Object.assign(base(),{tooltip:{trigger:"axis",formatter:ps=>{ const a=A[ps[0].dataIndex]; return `${esc(a.action)}<br>severe ${fmtPct(a.severe_cet1,2)} · SBA replay ${fmtPct(a.sba_replay_cet1,2)}<br>extra CET1 ${money(a.extra_cet1_vs_current_usd)} (${money(a.annual_cost_usd)} a year)<br>exposure change ${money(a.exposure_change_usd)}`; }},
+    grid:{left:64,right:30,top:40,bottom:70}, xAxis:ax("",{type:"category",data:lab,axisLabel:{color:css("--ink-2"),interval:0,fontSize:10,width:90,overflow:"break"}}),
+    yAxis:ax("CET1 after the stress year (%)",{nameGap:40}),
+    series:[bar("severe scenario",A.map(a=>+(100*a.severe_cet1).toFixed(2)),css("--s1")),
+            bar("SBA real-loan replay",A.map(a=>+(100*a.sba_replay_cet1).toFixed(2)),css("--s2"),{markLine:{symbol:"none",data:[{yAxis:100*P.trigger}],lineStyle:{color:css("--critical"),type:"dashed",width:2},label:{formatter:"7.0% trigger",color:css("--critical")}},
+              label:{show:true,position:"top",formatter:p=>p.value+"%",color:css("--ink-2"),fontSize:10}})]}));
+  const MC=D.mc;
+  mk("chMC").setOption(Object.assign(base(),{tooltip:{trigger:"axis",valueFormatter:v=>"$"+v+"M"},xAxis:ax("book year",{type:"category",data:MC.map(r=>String(r.fiscal_year))}),
+    yAxis:ax("unexpected loss at 99.9% ($M)",{nameGap:46}),
+    series:[bar("closed form",MC.map(r=>+(r.closed_form_ul_usd/1e6).toFixed(1)),"#a0aec0"),bar("Monte Carlo (formula's assumption)",MC.map(r=>+(r.mc_infinite_ul_usd/1e6).toFixed(1)),css("--s1")),
+            bar("Monte Carlo (individual defaults)",MC.map(r=>+(r.mc_bernoulli_ul_usd/1e6).toFixed(1)),css("--s2"))]}));
+  const BT=D.backtest;
+  mk("chBT").setOption(Object.assign(base(),{legend:{top:4,data:["99% interval","99.9% capital quantile","expected","realised"],textStyle:{color:css("--ink-2")}},xAxis:ax("book year",{type:"category",data:BT.map(r=>String(r.fiscal_year))}),yAxis:ax("defaults in the year",{nameGap:40}),
+    tooltip:{trigger:"axis",formatter:ps=>{ const r=BT[ps[0].dataIndex]; return `${r.fiscal_year}: ${r.realised_defaults} realised vs ${r.expected_defaults.toFixed(1)} expected<br>99% interval ${r.interval_99_low}-${r.interval_99_high}; 99.9% capital quantile ${r.capital_q99_9}`; }},
+    series:[{name:"base",type:"bar",stack:"b",data:BT.map(r=>r.interval_99_low),itemStyle:{color:"transparent"},barMaxWidth:40,tooltip:{show:false}},
+            {name:"99% interval",type:"bar",stack:"b",data:BT.map(r=>r.interval_99_high-r.interval_99_low),itemStyle:{color:css("--s1"),opacity:.25},barMaxWidth:40},
+            {name:"99.9% capital quantile",type:"scatter",symbol:"rect",symbolSize:[46,3],data:BT.map(r=>r.capital_q99_9),itemStyle:{color:css("--critical")}},
+            {name:"expected",type:"scatter",symbol:"diamond",symbolSize:12,data:BT.map(r=>+r.expected_defaults.toFixed(1)),itemStyle:{color:css("--s1")}},
+            {name:"realised",type:"scatter",symbolSize:12,data:BT.map(r=>r.realised_defaults),itemStyle:{color:css("--ink")}}]}));
+  const S=D.sens, b0=S[0].severe_cet1, sv=S.slice(1);
+  mk("chSens").setOption(one(Object.assign(base(),{grid:{left:200,right:50,top:10,bottom:40},tooltip:{trigger:"item",formatter:p=>{ const r=sv[p.dataIndex]; return `${esc(r.case)}<br>severe ${fmtPct(r.severe_cet1,2)} · SBA replay ${fmtPct(r.sba_replay_cet1,2)}<br>z* ${r.z_star.toFixed(3)} (${fmtPct(r.probability_phi,2)} a year)`; }},
+    xAxis:ax(`change vs base ${fmtPct(b0,2)} (pp)`,{type:"value"}), yAxis:{type:"category",inverse:true,data:sv.map(r=>r.case),axisLabel:{color:css("--ink-2"),fontSize:10,width:190,overflow:"truncate"}},
+    series:[{type:"bar",barMaxWidth:14,data:sv.map(r=>({value:+(100*(r.severe_cet1-b0)).toFixed(2),itemStyle:{color:r.severe_cet1<b0?css("--critical"):css("--good"),borderRadius:4}})),
+      label:{show:true,position:"right",color:css("--ink-2"),formatter:p=>(p.value>0?"+":"")+p.value}}]})));
+  const SB=D.sba_rates, pk=Math.max(...SB.map(r=>r.rate_pct)), mn=SB.reduce((s,r)=>s+r.rate_pct,0)/SB.length;
+  mk("chSBA").setOption(one(Object.assign(base(),{xAxis:ax("year",{type:"category",data:SB.map(r=>String(r.year)),axisLabel:{color:css("--ink-2"),fontSize:9}}),yAxis:ax("charged off (% of active loans)",{nameGap:40}),
+    tooltip:{trigger:"axis",formatter:ps=>{ const r=SB[ps[0].dataIndex]; return `${r.year}: ${r.rate_pct.toFixed(2)}% (${r.charged_off.toLocaleString()} of ${r.active_loans.toLocaleString()} loans)`; }},
+    series:[bar("rate",SB.map(r=>({value:+r.rate_pct.toFixed(2),itemStyle:{color:r.rate_pct===pk?css("--critical"):css("--s1"),borderRadius:[4,4,0,0]}})),css("--s1"),
+      {markLine:{symbol:"none",data:[{yAxis:+mn.toFixed(2)}],lineStyle:{color:css("--ink"),type:"dashed"},label:{formatter:`mean ${mn.toFixed(2)}% (peak ${(pk/mn).toFixed(2)}x)`,color:css("--ink-2")}}})]})));
+}
+function pricing(){ const coe=state.coe/100; $("#wCoeTxt").textContent=state.coe.toFixed(1)+"%";
+  const lgdk = state.appr==="airb"?P.lgd_dt:P.lgd_firb; $("#priceTitle").textContent=`Minimum credit spread per grade - ${state.appr==="airb"?"advanced":"foundation"} IRB, cost of equity ${state.coe.toFixed(1)}%`;
+  const el=G.map(g=>+(1e4*g.pd_ttc*P.lgd_lr).toFixed(1)), cap=G.map(g=>+(1e4*rw(g.pd_reg,lgdk)/12.5*coe).toFixed(1));
+  mk("chPrice").setOption(Object.assign(base(),{tooltip:{trigger:"axis",formatter:ps=>{ const j=ps[0].dataIndex; return `${G[j].g}: ${(el[j]+cap[j]).toFixed(1)} bps<br>expected loss ${el[j]} · capital ${cap[j]}`; }},
+    xAxis:ax("grade",{type:"category",data:G.map(g=>g.g)}), yAxis:ax("basis points per year",{nameGap:46}),
+    series:[bar("expected loss",el,css("--s1"),{stack:"s",itemStyle:{color:css("--s1")}}),bar("capital charge",cap,css("--s2"),{stack:"s",itemStyle:{color:css("--s2"),borderRadius:[4,4,0,0]},
+      label:{show:true,position:"top",color:css("--ink-2"),fontSize:10,formatter:p=>(el[p.dataIndex]+cap[p.dataIndex]).toFixed(0)}})]})); }
+// ---------- dynamic parts
+function update(){
+  const ix=filtered(), B=book(ix), b0=baseline(B);
+  $("#inview").textContent=`${B.count.toLocaleString()} company-years in view · average yearly exposure ${money(B.expo)}`;
+  const sev=stress(B,SCN.find(s=>s.scenario==="severe").z,lgdFor("severe")), sbaS=SCN.find(s=>s.scenario==="sba_replay"), sba=stress(B,sbaS.z,lgdFor("sba_replay")), zs=zstar(B);
+  window.__check={rwa:b0.rwa_a_f, el:b0.el, severe_cet1:sev.cet1, severe_el:sev.el, sba_cet1:sba.cet1, z_star:zs};
+  const K=$("#kpis"); K.innerHTML="";
+  tile(K,"Advanced-IRB capital",b0.rwa_a_f/12.5,`RWA ${money(b0.rwa_a_f)} (${fmtPct(b0.rwa_a_f/B.expo,1)} of exposure)`,money);
+  tile(K,"1-year expected loss",b0.el,`best-estimate PD x long-run LGD ${fmtPct(P.lgd_lr,1)}`,money);
+  tile(K,"CET1 after the severe scenario",sev.cet1,`from ${state.cet1.toFixed(1)}%; trigger ${fmtPct(P.trigger,1)}`,v=>fmtPct(v,2),isNaN(sev.cet1)?null:(sev.cet1>=P.trigger?"good":"critical"));
+  tile(K,"CET1 after the SBA real-loan downturn",sba.cet1,`2010 SBA peak replayed (z ${sbaS.z.toFixed(2)})`,v=>fmtPct(v,2),isNaN(sba.cet1)?null:(sba.cet1>=P.trigger?"good":"critical"));
+  tile(K,"Reverse stress: breach probability",isNaN(zs)?0:Ncdf(zs),isNaN(zs)?"no breach at any factor":`per year; factor z* ${zs.toFixed(3)}`,v=>fmtPct(v,2),"warning");
+  tile(K,"Extra CET1 to withstand the SBA replay",D.static.a1,`average book; ${money(D.static.a4)} with a 50% run-down of G6-G10`,money);
+  tile(K,"Monte Carlo vs closed form",D.static.mc_inf,"largest gap, 1,000,000 years per book",v=>fmtPct(v,2),"good");
+  tile(K,"Frozen criteria met",D.static.criteria_met,"frozen before modelling",v=>`${Math.round(v)} of ${D.static.criteria_total}`,D.static.criteria_met===D.static.criteria_total?"good":"warning");
+  // capital
+  const CK=$("#capKpis"); CK.innerHTML="";
+  tile(CK,"Exposure (average yearly book)",B.expo,`${B.count.toLocaleString()} company-years, ${B.years} year(s)`,money);
+  tile(CK,"Standardised RWA",b0.rwa_sa,"100% risk weight (unrated corporate)",money);
+  tile(CK,"Foundation IRB RWA",b0.rwa_f_f,b0.rwa_f_f>b0.rwa_f+1?`floor binds (before floor ${money(b0.rwa_f)})`:"floor not binding",money,b0.rwa_f_f>b0.rwa_f+1?"warning":null);
+  tile(CK,"Advanced IRB RWA",b0.rwa_a_f,b0.rwa_a_f>b0.rwa_a+1?`floor binds (before floor ${money(b0.rwa_a)})`:`average risk weight ${fmtPct(b0.rwa_a_f/B.expo,1)}`,money);
+  const ap=[["Standardised",b0.rwa_sa,b0.rwa_sa],["Foundation IRB",b0.rwa_f,b0.rwa_f_f],["Advanced IRB",b0.rwa_a,b0.rwa_a_f]];
+  mk("chAppr").setOption(Object.assign(base(),{grid:{left:120,right:70,top:34,bottom:40},tooltip:{trigger:"axis",axisPointer:{type:"shadow"},valueFormatter:v=>"$"+v+"B"},
+    xAxis:ax("RWA ($B)",{type:"value"}), yAxis:{type:"category",data:ap.map(a=>a[0]),axisLabel:{color:css("--ink-2")}},
+    series:[{name:"before floor",type:"bar",stack:"a",barMaxWidth:26,data:ap.map(a=>+(a[1]/1e9).toFixed(2)),itemStyle:{color:"#a0aec0"}},
+            {name:"output floor add-on",type:"bar",stack:"a",barMaxWidth:26,data:ap.map(a=>+((a[2]-a[1])/1e9).toFixed(2)),itemStyle:{color:css("--critical"),borderRadius:[0,4,4,0]},
+             label:{show:true,position:"right",color:css("--ink-2"),formatter:p=>"$"+(ap[p.dataIndex][2]/1e9).toFixed(2)+"B"}}]}));
+  mk("chGrade").setOption(Object.assign(base(),{xAxis:ax("grade",{type:"category",data:G.map(g=>g.g)}),
+    yAxis:[ax("exposure ($M)",{nameGap:46}),ax("risk weight (%)",{splitLine:{show:false}})],
+    series:[bar("exposure",B.n.map(v=>+(v*B.w/1e6).toFixed(1)),"#cbd5e0",{itemStyle:{color:"#cbd5e0",borderRadius:[4,4,0,0]}}),
+            line("advanced IRB",G.map(g=>+(100*rw(g.pd_reg,state.lgd/100)).toFixed(1)),css("--s2"),{yAxisIndex:1}),
+            line("foundation IRB",G.map(g=>+(100*rw(g.pd_reg,P.lgd_firb)).toFixed(1)),css("--s1"),{yAxisIndex:1})]}));
+  stressView(B, zs);
+  // explorer
+  const q=($("#search").value||"").toLowerCase(), L=state.lgd/100;
+  const rows=ix.map(i=>{ const g=G[GI[R.g[i]]], r=rw(g.pd_reg,L); return {fy:R.fy[i],sector:R.sector[i],size:R.size[i],g:R.g[i],pd:g.pd_ttc,pdr:g.pd_reg,rw:r,cap:r/12.5*P.ead,el:g.pd_ttc*P.lgd_lr*P.ead,sev:cpd(g.pd_ttc,state.z)}; })
+    .sort((a,b)=>b.cap-a.cap).map((r,j)=>Object.assign({row:j+1},r));
+  table($("#tData"),[{k:"row",t:"#"},{k:"fy",t:"Year"},{k:"sector",t:"Sector",f:v=>esc(v)},{k:"size",t:"Size"},{k:"g",t:"Grade"},{k:"pd",t:"PD",f:v=>fmtPct(v,3)},
+    {k:"pdr",t:"Regulatory PD",f:v=>fmtPct(v,3)},{k:"rw",t:"Risk weight",f:v=>fmtPct(v,1)},{k:"cap",t:"Capital",f:money},{k:"el",t:"Expected loss",f:money},
+    {k:"sev",t:`PD at z ${state.z.toFixed(2)}`,f:v=>fmtPct(v,2)}],rows,{search:()=>q,limit:300});
+  $("#dataCount").textContent=`showing up to 300 of ${rows.length.toLocaleString()}`;
+}
+function stressView(B, zs){
+  if(!B) { B=book(filtered()); zs=zstar(B); }
+  $("#wZTxt").textContent=state.z.toFixed(2)+` (${fmtPct(Ncdf(state.z),2)} a year)`; $("#wLgdTxt").textContent=state.lgd.toFixed(1)+"%"; $("#wCet1Txt").textContent=state.cet1.toFixed(1)+"%";
+  document.querySelectorAll("#scenPills .pill").forEach(p=>p.classList.toggle("on",p.dataset.s===state.scen));
+  const lg=state.scen&&!ADV.has(state.scen)?P.lgd_lr:state.lgd/100, s=stress(B,state.z,lg);
+  const SK=$("#stressKpis"); SK.innerHTML="";
+  tile(SK,"Mean PD in the year",s.mpd,`through-the-cycle ${fmtPct(B.count?G.reduce((a,g,j)=>a+B.n[j]*g.pd_ttc,0)/B.count:NaN,2)}`,v=>fmtPct(v,2));
+  tile(SK,"1-year expected loss",s.el,`loss above normal ${money(s.over)} (LGD ${fmtPct(lg,1)})`,money);
+  tile(SK,"RWA after migration",s.rwa,state.mig?`baseline ${money(baseline(B).rwa_a_f)}`:"migration switched off",money);
+  tile(SK,"CET1 ratio after the year",s.cet1,`trigger ${fmtPct(P.trigger,1)}; CET1 held ${money(s.cet1usd)}`,v=>fmtPct(v,2),isNaN(s.cet1)?null:(s.cet1>=P.trigger?"good":"critical"));
+  const zg=[]; for(let z=-3.5;z<=0.501;z+=0.1) zg.push(+z.toFixed(2));
+  const cur=zg.map(z=>[z,+(100*stress(B,z,state.lgd/100).cet1).toFixed(3)]), pts=SCN.map(x=>({value:[x.z,+(100*stress(B,x.z,lgdFor(x.scenario)).cet1).toFixed(2)],name:x.scenario}));
+  mk("chCurve").setOption(Object.assign(base(),{tooltip:{trigger:"item",formatter:p=>p.seriesName==="scenarios"?`${p.name}: z ${p.value[0].toFixed(3)} -> CET1 ${p.value[1]}%`:`z ${p.value[0]}: CET1 ${p.value[1]}%`},
+    xAxis:ax("systematic factor z (negative = stressed)",{type:"value",min:-3.5,max:0.5}), yAxis:ax("CET1 ratio (%)",{nameGap:40}),
+    series:[{name:"CET1 (downturn LGD)",type:"line",data:cur,symbol:"none",smooth:true,lineStyle:{width:2.5,color:css("--s1")},
+             markLine:{symbol:"none",data:[{yAxis:100*P.trigger,lineStyle:{color:css("--critical"),type:"dashed",width:2},label:{formatter:"7.0% trigger",color:css("--critical")}},
+               ...(isNaN(zs)?[]:[{xAxis:+zs.toFixed(3),lineStyle:{color:css("--critical"),width:1},label:{formatter:`z* ${zs.toFixed(2)}`,color:css("--critical")}}]),
+               {xAxis:state.z,lineStyle:{color:css("--warning"),width:1.5},label:{formatter:"selected",color:css("--ink-2")}}]}},
+            {name:"scenarios",type:"scatter",symbolSize:11,data:pts,itemStyle:{color:css("--ink")},label:{show:true,position:"right",formatter:p=>p.name,color:css("--ink-2"),fontSize:10}}]}));
+  const ss=SCN.map(x=>stress(B,x.z,lgdFor(x.scenario)));
+  mk("chScen").setOption(Object.assign(base(),{xAxis:ax("",{type:"category",data:SCN.map(x=>x.scenario.replace("_"," ")),axisLabel:{color:css("--ink-2"),interval:0,fontSize:10}}),
+    yAxis:[ax("expected loss ($M)",{nameGap:46}),ax("CET1 (%)",{splitLine:{show:false}})],
+    series:[bar("expected loss",ss.map(v=>+(v.el/1e6).toFixed(1)),css("--s2"),{itemStyle:{color:css("--s2"),borderRadius:[4,4,0,0]}}),
+            line("CET1 ratio",ss.map(v=>+(100*v.cet1).toFixed(2)),css("--s1"),{yAxisIndex:1,markLine:{symbol:"none",data:[{yAxis:100*P.trigger}],lineStyle:{color:css("--critical"),type:"dashed"},label:{formatter:"7.0%",color:css("--critical")}}})]}));
+}
+function pills(el, dom, set){ el.innerHTML=""; dom.forEach(v=>{ const b=document.createElement("span"); b.className="pill on"; b.textContent=v; b.onclick=()=>{ if(set.has(v)){ if(set.size>1){set.delete(v); b.classList.remove("on");} } else {set.add(v); b.classList.add("on");} update(); }; el.appendChild(b); }); }
+function filters(){ pills($("#fFY"),D.domains.fy,state.fy); pills($("#fSize"),D.domains.size,state.size); pills($("#fGrade"),D.domains.grade,state.grade);
+  const s=$("#fSector"); s.innerHTML=`<option value="">All sectors</option>`+D.domains.sector.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join(""); s.value=state.sector; s.onchange=()=>{state.sector=s.value; update();};
+  const sp=$("#scenPills"); sp.innerHTML=SCN.map(x=>`<span class="pill" data-s="${x.scenario}">${x.scenario.replace("_"," ")}</span>`).join("");
+  sp.querySelectorAll(".pill").forEach(p=>p.onclick=()=>{ const x=SCN.find(q=>q.scenario===p.dataset.s); state.scen=x.scenario; state.z=x.z; $("#wZ").value=x.z; stressView(); });
+  const wz=$("#wZ"); wz.value=state.z; wz.oninput=e=>{ state.z=parseFloat(e.target.value); state.scen=""; stressView(); };
+  const wl=$("#wLgd"); wl.value=state.lgd; wl.oninput=e=>{ state.lgd=parseFloat(e.target.value); update(); };
+  const wc=$("#wCet1"); wc.value=state.cet1; wc.oninput=e=>{ state.cet1=parseFloat(e.target.value); update(); };
+  const wm=$("#wMig"); wm.checked=state.mig; wm.onchange=e=>{ state.mig=e.target.checked; update(); };
+  const wo=$("#wCoe"); wo.value=state.coe; wo.oninput=e=>{ state.coe=parseFloat(e.target.value); pricing(); };
+  $("#pAirb").onclick=()=>{ state.appr="airb"; $("#pAirb").classList.add("on"); $("#pFirb").classList.remove("on"); pricing(); };
+  $("#pFirb").onclick=()=>{ state.appr="firb"; $("#pFirb").classList.add("on"); $("#pAirb").classList.remove("on"); pricing(); };
+  $("#search").oninput=()=>update();
+  $("#resetBtn").onclick=()=>{ state.fy=new Set(D.domains.fy); state.size=new Set(D.domains.size); state.grade=new Set(D.domains.grade); state.sector="";
+    state.scen="severe"; state.z=SCN.find(x=>x.scenario==="severe").z; state.lgd=100*P.lgd_dt; state.cet1=100*P.cet1; state.mig=true; filters(); update(); }; }
+function theme(t){ document.documentElement.setAttribute("data-theme",t); $("#themeBtn").textContent = t==="dark"?"Light theme":"Dark theme"; staticCharts(); covChart(); update(); pricing(); }
+function covChart(){ const S0=D.data_source; if(!(S0&&S0.coverage_chart)) return; const k=S0.coverage_chart, n=k.labels.length;
+  mk("chCov").setOption(one(Object.assign(base(),{grid:{left:170,right:60,top:10,bottom:40}, tooltip:{trigger:"item", formatter:p=>`${p.name}<br>${p.value.toLocaleString()} ${k.unit}`},
+    xAxis:ax(k.unit,{type:"value"}), yAxis:{type:"category",data:[...k.labels].reverse(),axisLabel:{color:css("--ink-2")}},
+    series:[{name:k.unit,type:"bar",barMaxWidth:22,data:[...k.values].reverse().map((v,i)=>({value:v,itemStyle:{color:k.labels[n-1-i]===k.highlight?css("--s2"):css("--s1"),borderRadius:[0,4,4,0]}})),
+      label:{show:true,position:"right",color:css("--ink-2"),formatter:p=>p.value.toLocaleString()}}]}))); }
+$("#themeBtn").onclick=()=>theme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark");
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("shown"); io.unobserve(e.target);} }),{threshold:.08});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+const secsEl=[...document.querySelectorAll("main section")], links=[...document.querySelectorAll("nav.tabs a")];
+window.addEventListener("scroll",()=>{ let cur=secsEl[0].id; secsEl.forEach(s=>{ if(s.getBoundingClientRect().top<140) cur=s.id; }); links.forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+cur)); },{passive:true});
+window.addEventListener("resize",()=>Object.values(charts).forEach(c=>c.resize()));
+header(); staticTables(); filters();
+theme(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+</script>
+</body>
+</html>

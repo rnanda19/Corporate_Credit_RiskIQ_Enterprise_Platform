@@ -1,0 +1,3 @@
+version,recalibration,scale,estimator,grades,criteria_met,failed_criteria,grades_outside_band,max_grade_share,hhi,calibration_slope,defaults_vs_expected,grades_rejected_99,auc_grade,open_bp2_findings
+v1.1.0 (archived),none,C1 Doubling 10-grade,empirical_jeffreys,10,11 of 14,Max grade share <= 30%; HHI <= 0.2; Calibration slope 0.8-1.2,"G2, G3, G5, G10",0.3623,0.2553,1.32,82 vs 86.4,none,0.9207,6
+v1.2.0 (current),none,C1 Doubling 10-grade,empirical_jeffreys,10,11 of 15,Max grade share <= 30%; HHI <= 0.2; Calibration slope 0.8-1.2; Every grade with >= 20 test rows has its PD inside its own band (v1.2.0),"G2, G3, G5, G10",0.3623,0.2553,1.32,82 vs 86.4,none,0.9207,4

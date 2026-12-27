@@ -1,0 +1,6 @@
+# Every change is reviewed by the maintainer; model policies and governance need explicit sign-off.
+*                         @rnanda19
+/BP*/config/              @rnanda19
+/governance/              @rnanda19
+/deploy/                  @rnanda19
+/.github/                 @rnanda19

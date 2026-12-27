@@ -1,0 +1,11 @@
+item,detail
+Dataset,"SBA 7(a) FOIA loan-level data: four files by approval decade (FY1991-1999, 2000-2009, 2010-2019, 2020-present) and the data dictionary."
+Where,https://data.sba.gov/dataset/7a-504-foia - downloaded byte-for-byte by BP5_01 (downloaded from data.sba.gov (dataset page /dataset/7a-504-foia)); SHA-256 of every file in raw_datasets/sba/sba_download_manifest.json.
+Licence,U.S. Government Works - public domain.
+Created by,U.S. Small Business Administration. The loans were made by US banks and other lenders under the 7(a) programme with an SBA guarantee; the files are not any single bank's internal records.
+Coverage in this project,"1,971,895 certified loans: development FY1991-2009 (1,023,562), test FY2010-2014 (243,210, locked until BP5_03), recent FY2015 onward (705,123, monitoring)."
+Data quality,"9 written rules; 4,866 loans excluded (0.345% of resolved loans); certified + excluded = raw in rows and dollars; SBA writes paid in full as 'P I F' (normalised)."
+Definitions,"Default = charged off (CHGOFF). Loss = gross charge-off amount. EAD (exposure at default) = approved amount (full commitment). LGD = loss / approved amount, capped at 100%. Downturn = charge-offs in 2009-2011."
+Privacy,"Borrower and lender names, streets, cities, zip codes and identifiers are never read or stored."
+Limitations,"US small businesses with a government guarantee, not listed corporates; losses gross of recoveries after charge-off; balance at default not published, so LGD is measured on the approved amount (on a drawn balance it would be higher); the recent book has shifted (F-BP5-005)."
+Used with,"Lombardo et al. (2022), public US listed-company bankruptcy dataset (github.com/sowide/bankruptcy_dataset, CC-BY-4.0), behind BP1-BP4; their development figures used an illustrative 40% LGD; BP1, BP3 and BP4 now publish their LGD-driven figures at the real-loan LGD below (decision LGD-ADOPT-2026-12-27)."

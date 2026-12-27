@@ -1,0 +1,4 @@
+horizon,cohorts,rows,defaults,expected_ttc,interval95,inside,obs_over_exp,expected_weighted_scenarios
+1,2015-2017,9504,82,86.4,46.9-125.9,True,0.949,100.9
+2,2015-2016,6504,108,120.0,74.5-165.4,True,0.9,139.3
+3,2015-2015,3336,79,95.2,55.8-134.5,True,0.83,107.5

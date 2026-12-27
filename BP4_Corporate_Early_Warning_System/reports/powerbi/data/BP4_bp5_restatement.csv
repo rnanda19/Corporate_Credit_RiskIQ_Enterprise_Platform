@@ -1,0 +1,10 @@
+item,published_40pct_lgd_usd_m,real_loan_lgd_usd_m,real_loan_downturn_lgd_usd_m,change_usd_m
+Loss in missed defaults - Next-year defaults - watch list,80.0,111.6,120.1,31.6
+Loss in missed defaults - Next-year defaults - alerts,72.0,100.4,108.1,28.4
+Loss in missed defaults - Next-year defaults - both lists,52.0,72.5,78.1,20.5
+Loss in missed defaults - Second-year defaults - watch list,76.0,106.0,114.1,30.0
+Loss in missed defaults - Second-year defaults - alerts,64.0,89.3,96.1,25.3
+Loss in missed defaults - Second-year defaults - both lists,48.0,66.9,72.1,18.9
+"Saving from extra defaults caught, 10% loss reduction",5.6,7.8,8.4,2.2
+"Saving from extra defaults caught, 20% loss reduction",11.2,15.6,16.8,4.4
+"Saving from extra defaults caught, 30% loss reduction",16.8,23.4,25.2,6.6

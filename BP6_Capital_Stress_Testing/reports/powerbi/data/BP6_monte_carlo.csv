@@ -1,0 +1,4 @@
+fiscal_year,companies,expected_loss_usd_m,closed_form_ul_usd_m,mc_infinite_ul_usd_m,mc_bernoulli_ul_usd_m,infinite_vs_closed_form_rel_pct,bernoulli_vs_closed_form_rel_pct,mc_mean_vs_el_rel_pct,mc_99_9_loss_usd_m
+2015,3336,227.1,1794.0,1802.3,1785.2,0.464,-0.491,-0.149,2012.3
+2016,3168,190.0,1642.6,1650.4,1636.1,0.475,-0.396,-0.118,1826.1
+2017,3000,168.3,1509.6,1516.8,1519.7,0.482,0.67,-0.028,1687.9

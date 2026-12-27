@@ -1,0 +1,9 @@
+indicator,value,note
+Real-loan LGD for the corporate book,55.8%,"central (SBA loans over $1M); adopted in BP1, BP3 and BP4 (development 40%)"
+BP3 average IFRS 9 provision at real-loan LGD,$441.9M,as now published in BP3; development $316.9M at 40% LGD (+39.5%)
+Test LGD: predicted vs realised,+3.12 pp,"70.7% vs 67.6% on 14,308 FY2010-2014 charge-offs (limit +/-10 pp)"
+Segments ranked correctly,0.876,"Spearman, 16 size x term segments (limit 0.60)"
+Downturn LGD at or above realised,100%,of segments on the test split (limit 80%)
+Better than the simple average,25.2%,loan-level error 0.164 vs 0.219
+Lender's share after the SBA guarantee,24.5%,of test losses; the SBA guarantee covers the rest
+Frozen criteria met,10 of 10,open findings: F-BP5-005 (monitoring)

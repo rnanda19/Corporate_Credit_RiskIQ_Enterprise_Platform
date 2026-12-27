@@ -1,0 +1,282 @@
+{
+  "notebook": "BP4_04_impact_reporting_packaging",
+  "verdict": "BP4 COMPLETE - PACKAGED, ACCEPTED WITH CONDITIONS (2 open findings)",
+  "generated_at_utc": "2026-12-21T06:23:23+00:00",
+  "model_sha256": "44c9fcce10eca6ef2ba9e3aed0b8e2f6e53453462b81b2be2d13025cf4baff91",
+  "content_sha256": "71a81aa8bb9c6a6731a0f57520738a0a5e73341efc6e5e654ff52a9a0c20a7f8",
+  "policy_sha256": "a1afaf00a2a339d5d443e5b5644d6c19f892304b66c57b2cfa1d891971feda10",
+  "governance_decision": {
+    "date": "2026-12-21",
+    "by": "Model developer (decision delegated by the project owner, 2026-12-11)",
+    "decision": "Accept the early-warning model with conditions",
+    "basis": "BP4_03 (policy v1.0.0): 8 of 10 frozen criteria met; failed: Capture at the watch list's own volume >= the watch list; Alert share <= 12% in every test year; the test split may not be used to re-fit the model or re-set the cut-offs"
+  },
+  "findings_accepted_with_conditions": [
+    "F-BP4-100",
+    "F-BP4-101"
+  ],
+  "open_findings": [
+    "F-BP4-100",
+    "F-BP4-101"
+  ],
+  "lists": [
+    {
+      "list": "BP2 watch list (G6+)",
+      "share_of_book_pct": 9.74,
+      "company_years": 926,
+      "next_year_defaults_caught": 62,
+      "next_year_capture_pct": 75.6,
+      "second_year_defaults_caught": 28,
+      "second_year_capture_pct": 59.6,
+      "default_rate_pct": 6.7
+    },
+    {
+      "list": "Early-warning alerts",
+      "share_of_book_pct": 13.35,
+      "company_years": 1269,
+      "next_year_defaults_caught": 64,
+      "next_year_capture_pct": 78.0,
+      "second_year_defaults_caught": 31,
+      "second_year_capture_pct": 66.0,
+      "default_rate_pct": 5.04
+    },
+    {
+      "list": "Both lists (union)",
+      "share_of_book_pct": 14.54,
+      "company_years": 1382,
+      "next_year_defaults_caught": 69,
+      "next_year_capture_pct": 84.1,
+      "second_year_defaults_caught": 35,
+      "second_year_capture_pct": 74.5,
+      "default_rate_pct": 4.99
+    },
+    {
+      "list": "Alerts outside the watch list",
+      "share_of_book_pct": 4.8,
+      "company_years": 456,
+      "next_year_defaults_caught": 7,
+      "next_year_capture_pct": 8.5,
+      "second_year_defaults_caught": 7,
+      "second_year_capture_pct": 14.9,
+      "default_rate_pct": 1.54
+    }
+  ],
+  "added": {
+    "extra_reviews": 456,
+    "extra_next_year_defaults": 7,
+    "extra_second_year_defaults": 7,
+    "missed_by_both_next_year": 13,
+    "next_year_defaults": 82,
+    "reviews_per_extra_default": 32.6
+  },
+  "workload": [
+    {
+      "fiscal_year": 2015,
+      "red": 130,
+      "amber": 173,
+      "watch": 214,
+      "wl_only": 34,
+      "company_years": 3336,
+      "alert_hours": 5838.0,
+      "watch_list_only_hours": 204.0,
+      "total_hours": 6042.0,
+      "analysts_fte": 3.66,
+      "alert_share_pct": 15.5
+    },
+    {
+      "fiscal_year": 2016,
+      "red": 79,
+      "amber": 125,
+      "watch": 215,
+      "wl_only": 45,
+      "company_years": 3168,
+      "alert_hours": 4041.0,
+      "watch_list_only_hours": 270.0,
+      "total_hours": 4311.0,
+      "analysts_fte": 2.61,
+      "alert_share_pct": 13.23
+    },
+    {
+      "fiscal_year": 2017,
+      "red": 52,
+      "amber": 116,
+      "watch": 165,
+      "wl_only": 34,
+      "company_years": 3000,
+      "alert_hours": 3135.0,
+      "watch_list_only_hours": 204.0,
+      "total_hours": 3339.0,
+      "analysts_fte": 2.02,
+      "alert_share_pct": 11.1
+    }
+  ],
+  "assumptions": {
+    "review_hours": {
+      "Red": 24.0,
+      "Amber": 12.0,
+      "Watch": 3.0
+    },
+    "watch_list_hours": 6.0,
+    "analyst_hours_per_year": 1650.0,
+    "exposure": 10000000.0,
+    "lgd": 0.4
+  },
+  "loss_view": [
+    {
+      "view": "Next-year defaults - watch list",
+      "defaults": 82,
+      "caught": 62,
+      "missed": 20,
+      "loss_in_caught_defaults": 248000000.0,
+      "loss_in_missed_defaults": 80000000.0
+    },
+    {
+      "view": "Next-year defaults - alerts",
+      "defaults": 82,
+      "caught": 64,
+      "missed": 18,
+      "loss_in_caught_defaults": 256000000.0,
+      "loss_in_missed_defaults": 72000000.0
+    },
+    {
+      "view": "Next-year defaults - both lists",
+      "defaults": 82,
+      "caught": 69,
+      "missed": 13,
+      "loss_in_caught_defaults": 276000000.0,
+      "loss_in_missed_defaults": 52000000.0
+    },
+    {
+      "view": "Second-year defaults - watch list",
+      "defaults": 47,
+      "caught": 28,
+      "missed": 19,
+      "loss_in_caught_defaults": 112000000.0,
+      "loss_in_missed_defaults": 76000000.0
+    },
+    {
+      "view": "Second-year defaults - alerts",
+      "defaults": 47,
+      "caught": 31,
+      "missed": 16,
+      "loss_in_caught_defaults": 124000000.0,
+      "loss_in_missed_defaults": 64000000.0
+    },
+    {
+      "view": "Second-year defaults - both lists",
+      "defaults": 47,
+      "caught": 35,
+      "missed": 12,
+      "loss_in_caught_defaults": 140000000.0,
+      "loss_in_missed_defaults": 48000000.0
+    }
+  ],
+  "loss_reduction_scenarios": [
+    {
+      "loss_reduction_if_reviewed_pct": 10,
+      "saving_from_extra_defaults_caught": 5600000.000000001,
+      "extra_review_hours": 2304
+    },
+    {
+      "loss_reduction_if_reviewed_pct": 20,
+      "saving_from_extra_defaults_caught": 11200000.000000002,
+      "extra_review_hours": 2304
+    },
+    {
+      "loss_reduction_if_reviewed_pct": 30,
+      "saving_from_extra_defaults_caught": 16800000.0,
+      "extra_review_hours": 2304
+    }
+  ],
+  "tradeoff": [
+    {
+      "development_alert_share_pct": 5.0,
+      "test_alert_share_pct": 7.1,
+      "peak_year_alert_share_pct": 9.08,
+      "next_year_capture_pct": 58.5,
+      "second_year_capture_pct": 51.1,
+      "frozen": false
+    },
+    {
+      "development_alert_share_pct": 7.5,
+      "test_alert_share_pct": 10.09,
+      "peak_year_alert_share_pct": 12.08,
+      "next_year_capture_pct": 73.2,
+      "second_year_capture_pct": 57.4,
+      "frozen": false
+    },
+    {
+      "development_alert_share_pct": 10.0,
+      "test_alert_share_pct": 13.35,
+      "peak_year_alert_share_pct": 15.5,
+      "next_year_capture_pct": 78.0,
+      "second_year_capture_pct": 66.0,
+      "frozen": true
+    },
+    {
+      "development_alert_share_pct": 12.5,
+      "test_alert_share_pct": 16.29,
+      "peak_year_alert_share_pct": 18.62,
+      "next_year_capture_pct": 79.3,
+      "second_year_capture_pct": 70.2,
+      "frozen": false
+    },
+    {
+      "development_alert_share_pct": 15.0,
+      "test_alert_share_pct": 19.2,
+      "peak_year_alert_share_pct": 21.64,
+      "next_year_capture_pct": 84.1,
+      "second_year_capture_pct": 78.7,
+      "frozen": false
+    },
+    {
+      "development_alert_share_pct": 20.0,
+      "test_alert_share_pct": 25.02,
+      "peak_year_alert_share_pct": 27.76,
+      "next_year_capture_pct": 91.5,
+      "second_year_capture_pct": 80.9,
+      "frozen": false
+    }
+  ],
+  "timing_s": [
+    {
+      "section": "1 entry checks",
+      "seconds": 1.444
+    },
+    {
+      "section": "2 governance",
+      "seconds": 0.04
+    },
+    {
+      "section": "3 lists",
+      "seconds": 0.017
+    },
+    {
+      "section": "4 workload",
+      "seconds": 0.052
+    },
+    {
+      "section": "5 loss view",
+      "seconds": 0.018
+    },
+    {
+      "section": "6 trade-off",
+      "seconds": 3.35
+    },
+    {
+      "section": "7 model card",
+      "seconds": 0.139
+    }
+  ],
+  "outputs": [
+    "BP4_Corporate_Early_Warning_System\\reports\\excel\\BP4_04_Impact_and_Executive_Summary.xlsx",
+    "BP4_Corporate_Early_Warning_System\\reports\\word\\BP4_04_Executive_Summary.docx",
+    "BP4_Corporate_Early_Warning_System\\docs\\BP4_model_card.md",
+    "BP4_Corporate_Early_Warning_System\\docs\\BP4_change_log.md",
+    "BP4_Corporate_Early_Warning_System\\artifacts\\BP4_package_manifest.csv",
+    "99_Executive_Rollup\\artifacts\\BP4_rollup.json",
+    "BP4_Corporate_Early_Warning_System\\reports\\charts\\BP4_04_lists_compared.png",
+    "BP4_Corporate_Early_Warning_System\\reports\\charts\\BP4_04_review_workload.png",
+    "BP4_Corporate_Early_Warning_System\\reports\\charts\\BP4_04_alert_share_tradeoff.png"
+  ]
+}

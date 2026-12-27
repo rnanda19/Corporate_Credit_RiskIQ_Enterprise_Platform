@@ -1,0 +1,20 @@
+signal,mean_abs_contribution,mean_contribution_defaulters,mean_contribution_others,group
+pd_level,1.03534,2.08649,-0.05202,PD / grade migration
+drift_mv_to_tl,0.22893,0.17283,-0.00715,own-history drift
+pd_log_ratio,0.19735,0.0852,0.00942,PD / grade migration
+mv_growth,0.17025,0.25403,-0.00402,ratio change
+d_re_to_ta,0.14639,0.16686,0.01205,ratio change
+pd_change_pp,0.10634,0.14651,0.00519,PD / grade migration
+d_current_ratio,0.08577,0.10336,-0.00235,ratio change
+drift_tl_to_ta,0.07114,0.09866,-0.00873,own-history drift
+sales_growth,0.0599,0.03587,0.00607,ratio change
+d_ebit_to_ta,0.04311,0.03034,0.0023,ratio change
+d_net_margin,0.03284,0.00995,0.00233,ratio change
+d_roa,0.03158,0.02612,0.00381,ratio change
+d_wc_to_ta,0.03142,0.04908,-0.00109,ratio change
+d_tl_to_ta,0.02866,0.00192,0.00149,ratio change
+asset_growth,0.02698,0.024,0.00042,ratio change
+liabilities_exceed_assets,0.02623,0.05238,-0.00115,state flag
+negative_ebitda,0.02224,0.01477,0.00264,state flag
+drift_roa,0.01782,0.01233,-0.00132,own-history drift
+notches_down,0.01225,0.00622,-0.00363,PD / grade migration

@@ -1,0 +1,10 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+scrape_configs:
+  - job_name: ccr-services
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["bp1-scoring:8000", "bp2-rating:8001", "bp4-alerts:8004", "bp5-lgd:8005", "bp6-capital:8006"]
+rule_files:
+  - /etc/prometheus/alerts.yml

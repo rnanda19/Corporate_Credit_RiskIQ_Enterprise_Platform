@@ -1,0 +1,12 @@
+category,bp,item,development_40pct_lgd,real_loan_lgd,source
+BENEFIT,BP1,Decline / refer the riskiest 1%: net value vs Altman Z,$75.6M,$104.0M,BP1_04 / BP1_05
+BENEFIT,BP4,"Saving from extra defaults caught early, 20% loss cut",$11.2M,$15.6M,BP4_04 / BP5_04
+COST CONTEXT,BP3,Average IFRS 9 provision 2015-2017,$316.9M,$441.9M,BP3_04 / BP5_04
+COST CONTEXT,BP3,Average CECL provision 2015-2017,$369.6M,$515.4M,BP3_04 / BP5_04
+COST CONTEXT,BP4,Loss in next-year defaults missed by both lists,$52.0M,$72.5M,BP4_04 / BP5_04
+COST CONTEXT,BP6,Advanced-IRB capital (average yearly book),,$2.14B,BP6_02
+COST CONTEXT,BP6,Extra CET1 to withstand the SBA real-loan replay,,$843.1M,BP6_04
+COST CONTEXT,BP6,Yearly cost of that CET1 at 12% cost of equity (ASSUMPTION),,$101.2M,BP6_04
+COST CONTEXT,BP6,"Pillar 2 candidate: advanced minus floored foundation IRB, minimum capital",,$302.7M,BP6_04
+PORTFOLIO SCALE,BP6,Average yearly exposure of the book (illustrative $10.0M per company-year),,$31.68B,BP6_02
+PORTFOLIO SCALE,BP1,Reported liabilities of companies the model flags,$536.61B,,BP1_04

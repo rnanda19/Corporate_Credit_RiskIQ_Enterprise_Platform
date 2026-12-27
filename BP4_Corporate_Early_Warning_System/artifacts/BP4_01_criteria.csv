@@ -1,0 +1,20 @@
+area,criterion,value
+alerts,tier_shares,"{'Red': 0.02, 'Amber': 0.03, 'Watch': 0.05}"
+alerts,total_alert_share,0.1
+alerts,max_alert_share_any_test_year,0.12
+alerts,tier_actions,"{'Red': 'credit review within 10 business days; limit freeze pending review', 'Amber': 'credit review within 30 days; covenant and collateral check', 'Watch': 'enhanced monitoring; review at the next quarterly watch-list committee'}"
+bootstrap,replicates,2000
+bootstrap,seed,42
+bootstrap,cluster,obligor
+bootstrap,level,0.95
+discrimination,min_lift_all_tiers,3.0
+discrimination,lift_ci_lower_gt,1.0
+discrimination,min_capture_next_year,0.5
+value_added,lift_outside_watch_list_ci_lower_gt,1.0
+value_added,capture_vs_watch_list_same_volume_min_diff_pp,0.0
+lead_time,min_lift_second_year_defaults,2.0
+lead_time,lift_second_year_ci_lower_gt,1.0
+tiers,default_rate_strictly_ordered,True
+stability,score_psi_dev_to_test_max,0.25
+operations,latency_p95_ms_max,50.0
+operations,service_parity_max_abs,1e-09

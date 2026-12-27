@@ -1,0 +1,325 @@
+{
+  "notebook": "BP6_03_validation_deployment",
+  "model_id": "CCR-BP6-CAP-001",
+  "verdict": "BP6 MODEL VALIDATED - ALL 10 CRITERIA MET",
+  "criteria_met": "10 of 10",
+  "generated_at_utc": "2026-12-27T07:50:05+00:00",
+  "policy_sha256": "12450d4309f0178919516b5aeffd155b09ef6ddaf3e811f24a42e5f3c2403a9e",
+  "model_content_sha256": "1db0c1f68254aaab1c823851ce3f3ad378c5f0a39cd291ede437d2e80bb31137",
+  "criteria": [
+    {
+      "id": "C1",
+      "area": "Formula",
+      "criterion": "All 19 BCBS illustrative risk weights reproduced within 0.02 pp",
+      "pass": true,
+      "value": "max 0.0066 pp"
+    },
+    {
+      "id": "C2",
+      "area": "Capital accuracy",
+      "criterion": "Monte Carlo 99.9% UL vs closed form: infinite granularity <= 3%, individual defaults <= 10% (primary)",
+      "pass": true,
+      "value": "max 0.48% / 0.67%"
+    },
+    {
+      "id": "C3",
+      "area": "Stress ordering",
+      "criterion": "Expected loss and RWA strictly ordered severe > downside > baseline > upside",
+      "pass": true,
+      "value": "EL $283.8M > $230.3M > $176.9M > $139.3M"
+    },
+    {
+      "id": "C4",
+      "area": "Back-test",
+      "criterion": "Each year: no capital exception (<= 99.9% quantile) and inside the 99% interval",
+      "pass": true,
+      "value": "2015: 32 in [0.0, 232.0], q99.9 340.0; 2016: 29 in [0.0, 205.0], q99.9 305.0; 2017: 21 in [0.0, 185.0], q99.9 282.0"
+    },
+    {
+      "id": "C5",
+      "area": "Monotonicity",
+      "criterion": "Risk weight never decreases with grade, rises wherever the grade PD rises (both IRB approaches)",
+      "pass": true,
+      "value": "9 grades"
+    },
+    {
+      "id": "C6",
+      "area": "Capital adequacy",
+      "criterion": "CET1 ratio in the severe scenario >= 7.0% (primary)",
+      "pass": true,
+      "value": "9.67% (lowest year 9.64%)"
+    },
+    {
+      "id": "C7",
+      "area": "Real-loan downturn",
+      "criterion": "IRB capital covers the SBA-replay loss above expected loss",
+      "pass": true,
+      "value": "$2.14B vs $552.4M (3.87x)"
+    },
+    {
+      "id": "C8",
+      "area": "Reproducibility",
+      "criterion": "Rebuilt capital model has identical content",
+      "pass": true,
+      "value": "True"
+    },
+    {
+      "id": "C9",
+      "area": "Input integrity",
+      "criterion": "Book grade PDs = BP2 master scale; LGD = BP5 rollup; book fingerprint = locked",
+      "pass": true,
+      "value": "True"
+    },
+    {
+      "id": "C10",
+      "area": "Operations",
+      "criterion": "Capital service p95 <= 50 ms and parity <= 1e-9",
+      "pass": true,
+      "value": "8.19 ms, 1.6e-14"
+    }
+  ],
+  "backtest": [
+    {
+      "fiscal_year": 2015,
+      "companies": 3336,
+      "realised_defaults": 32,
+      "realised_rate_pct": 0.9592326139088729,
+      "expected_defaults": 33.52669264514075,
+      "expected_rate_pct": 1.0049967819286794,
+      "interval_99_low": 0.0,
+      "interval_99_high": 232.0,
+      "capital_q99_9": 340.0009999999893,
+      "no_capital_exception": true,
+      "inside_99_interval": true,
+      "binomial_99_low_no_correlation": 20.0,
+      "binomial_99_high_no_correlation": 49.0,
+      "implied_factor_z": -0.3956016665880746
+    },
+    {
+      "fiscal_year": 2016,
+      "companies": 3168,
+      "realised_defaults": 29,
+      "realised_rate_pct": 0.9154040404040404,
+      "expected_defaults": 28.041690970678278,
+      "expected_rate_pct": 0.8851543867007032,
+      "interval_99_low": 0.0,
+      "interval_99_high": 205.0,
+      "capital_q99_9": 305.0009999999893,
+      "no_capital_exception": true,
+      "inside_99_interval": true,
+      "binomial_99_low_no_correlation": 15.0,
+      "binomial_99_high_no_correlation": 42.0,
+      "implied_factor_z": -0.48912279675744663
+    },
+    {
+      "fiscal_year": 2017,
+      "companies": 3000,
+      "realised_defaults": 21,
+      "realised_rate_pct": 0.7,
+      "expected_defaults": 24.841316121056277,
+      "expected_rate_pct": 0.8280438707018758,
+      "interval_99_low": 0.0,
+      "interval_99_high": 185.0,
+      "capital_q99_9": 282.0,
+      "no_capital_exception": true,
+      "inside_99_interval": true,
+      "binomial_99_low_no_correlation": 13.0,
+      "binomial_99_high_no_correlation": 38.0,
+      "implied_factor_z": -0.3107709556130209
+    }
+  ],
+  "access": {
+    "opening_number": 3,
+    "earlier_bp6_openings": 2,
+    "earlier_other_models": 0,
+    "status": "re-run with the same model content (no new information used)"
+  },
+  "rebuild_identical": true,
+  "sensitivities": [
+    {
+      "case": "Base (as frozen)",
+      "severe_cet1": 0.09666244452801231,
+      "sba_replay_cet1": 0.05314198383321381,
+      "sba_z": -1.9124206312536733,
+      "z_star": -1.4580941857966567,
+      "probability_phi": 0.07240729189106977,
+      "baseline_rwa_usd": 26751692663.016495,
+      "severe_breach": false,
+      "sba_breach": true
+    },
+    {
+      "case": "rho 0.12 (weaker cycle)",
+      "severe_cet1": 0.09556605015280806,
+      "sba_replay_cet1": 0.05210782395562502,
+      "sba_z": -2.265769661359273,
+      "z_star": -1.6117384636153922,
+      "probability_phi": 0.05350943197131665,
+      "baseline_rwa_usd": 26751692663.016495,
+      "severe_breach": false,
+      "sba_breach": true
+    },
+    {
+      "case": "rho 0.28 (stronger cycle)",
+      "severe_cet1": 0.10152554950852562,
+      "sba_replay_cet1": 0.054652346392098566,
+      "sba_z": -1.730235770091046,
+      "z_star": -1.4100293515507736,
+      "probability_phi": 0.07926550812401445,
+      "baseline_rwa_usd": 26751692663.016495,
+      "severe_breach": false,
+      "sba_breach": true
+    },
+    {
+      "case": "downturn LGD 55.1% (-5 pp)",
+      "severe_cet1": 0.097119236692779,
+      "sba_replay_cet1": 0.0534336834644243,
+      "sba_z": -1.9124206312536733,
+      "z_star": -1.4664049355101891,
+      "probability_phi": 0.07126900127614816,
+      "baseline_rwa_usd": 24524947728.123993,
+      "severe_breach": false,
+      "sba_breach": true
+    },
+    {
+      "case": "downturn LGD 65.1% (+5 pp)",
+      "severe_cet1": 0.09627585350060897,
+      "sba_replay_cet1": 0.0528951134426491,
+      "sba_z": -1.9124206312536733,
+      "z_star": -1.4510451537962958,
+      "probability_phi": 0.07338364361675115,
+      "baseline_rwa_usd": 28978437597.90899,
+      "severe_breach": false,
+      "sba_breach": true
+    },
+    {
+      "case": "maturity 1 year",
+      "severe_cet1": 0.10367450564535619,
+      "sba_replay_cet1": 0.05203628140939731,
+      "sba_z": -1.9124206312536733,
+      "z_star": -1.4921169936708125,
+      "probability_phi": 0.0678342388308371,
+      "baseline_rwa_usd": 22967999999.999996,
+      "severe_breach": false,
+      "sba_breach": true
+    },
+    {
+      "case": "maturity 5 years",
+      "severe_cet1": 0.1007462931145856,
+      "sba_replay_cet1": 0.0618989601564169,
+      "sba_z": -1.9124206312536733,
+      "z_star": -1.654419363275328,
+      "probability_phi": 0.04902116743004129,
+      "baseline_rwa_usd": 36989130479.85939,
+      "severe_breach": false,
+      "sba_breach": true
+    },
+    {
+      "case": "starting CET1 10%",
+      "severe_cet1": 0.07990976511258319,
+      "sba_replay_cet1": 0.04244401047860394,
+      "sba_z": -1.9124206312536733,
+      "z_star": -1.1373660371304468,
+      "probability_phi": 0.12769264949452125,
+      "baseline_rwa_usd": 26751692663.016495,
+      "severe_breach": false,
+      "sba_breach": true
+    },
+    {
+      "case": "starting CET1 14%",
+      "severe_cet1": 0.11341512394344147,
+      "sba_replay_cet1": 0.06383995718782369,
+      "sba_z": -1.9124206312536733,
+      "z_star": -1.7516900199579308,
+      "probability_phi": 0.03991356194959065,
+      "baseline_rwa_usd": 26751692663.016495,
+      "severe_breach": false,
+      "sba_breach": true
+    },
+    {
+      "case": "starting CET1 16%",
+      "severe_cet1": 0.1301678033588706,
+      "sba_replay_cet1": 0.07453793054243356,
+      "sba_z": -1.9124206312536733,
+      "z_star": -2.027945530643189,
+      "probability_phi": 0.02128290375778667,
+      "baseline_rwa_usd": 26751692663.016495,
+      "severe_breach": false,
+      "sba_breach": false
+    },
+    {
+      "case": "no rating migration of RWA",
+      "severe_cet1": 0.11539938433846784,
+      "sba_replay_cet1": 0.09934962832995721,
+      "sba_z": -1.9124206312536733,
+      "z_star": -2.8263547833043416,
+      "probability_phi": 0.0023540543006034496,
+      "baseline_rwa_usd": 26751692663.016495,
+      "severe_breach": false,
+      "sba_breach": false
+    }
+  ],
+  "service": {
+    "latency_ms_p50": 6.5940499771386385,
+    "latency_ms_p95": 8.186459820717573,
+    "latency_ms_p99": 11.220011976547537,
+    "batch_ms_per_obligor": 0.3207452756529893,
+    "parity_risk_weight": 1.554312234475219e-14,
+    "parity_expected_loss_per_usd": 4.3655745685100557e-17,
+    "parity_severe_pd": 1.700029006457271e-16,
+    "parity_max": 1.554312234475219e-14,
+    "invalid_inputs_rejected_422": true,
+    "obligors_calculated": 9504,
+    "health": "ok",
+    "own_pd_firb_risk_weight": 1.0209264778511107,
+    "scenarios_endpoint": 6
+  },
+  "severe_cet1": 0.0966624445,
+  "sba_replay_cet1": 0.0531419838,
+  "reverse_stress": {
+    "z_star": -1.4580941858,
+    "probability_phi": 0.0724072919,
+    "probability_history": 0.0004315606,
+    "z_star_no_migration": -2.8263547833,
+    "required_cet1_start": {
+      "upside": 0.0605652669,
+      "baseline": 0.06825406,
+      "downside": 0.0774582654,
+      "severe": 0.0881693371,
+      "sba_replay": 0.15151628,
+      "basel_99_9": 0.2455302662
+    }
+  },
+  "timing_s": [
+    {
+      "section": "1 policy and model",
+      "seconds": 3.706
+    },
+    {
+      "section": "2 back-test",
+      "seconds": 2.689
+    },
+    {
+      "section": "3 rebuild",
+      "seconds": 8.701
+    },
+    {
+      "section": "4 sensitivities",
+      "seconds": 14.567
+    },
+    {
+      "section": "5 service",
+      "seconds": 5.988
+    },
+    {
+      "section": "6 verdict",
+      "seconds": 0.047
+    }
+  ],
+  "outputs": [
+    "BP6_Capital_Stress_Testing\\reports\\excel\\BP6_03_Validation.xlsx",
+    "BP6_Capital_Stress_Testing\\reports\\word\\BP6_03_Validation_Report.docx",
+    "BP6_Capital_Stress_Testing\\reports\\charts\\BP6_03_backtest.png",
+    "BP6_Capital_Stress_Testing\\reports\\charts\\BP6_03_sensitivity_severe_cet1.png",
+    "BP6_Capital_Stress_Testing\\reports\\charts\\BP6_03_service_latency.png"
+  ]
+}

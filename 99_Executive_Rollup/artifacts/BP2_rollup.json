@@ -1,0 +1,240 @@
+{
+  "bp": "BP2",
+  "title": "Rating Master Scale and Calibration",
+  "model_id": "CCR-BP2-MS-001",
+  "generated_at_utc": "2026-12-20T09:53:14+00:00",
+  "verdict": "BP2 COMPLETE - PACKAGED, ACCEPTED WITH CONDITIONS (4 open findings)",
+  "validated": false,
+  "policy_version": "1.2.0",
+  "policy_sha256": "55a334b061cc4173be6e0714171e11efbb06799270f16ebd7a0abb381f8d91bc",
+  "scale": "C1 Doubling 10-grade",
+  "estimator": "empirical_jeffreys",
+  "grades": 10,
+  "scale_sha256": "79d35e4a2524802ccac02c7cec68803be4584251bc525a5f25986d3485aa12e8",
+  "master_scale": [
+    {
+      "label": "G1",
+      "pd_band": "< 0.10%",
+      "pd_best_estimate": 0.0009834510007370758,
+      "pd_regulatory": 0.0011090227798921713
+    },
+    {
+      "label": "G2",
+      "pd_band": "0.10%-0.20%",
+      "pd_best_estimate": 0.0009834510007370758,
+      "pd_regulatory": 0.0011090227798921713
+    },
+    {
+      "label": "G3",
+      "pd_band": "0.20%-0.40%",
+      "pd_best_estimate": 0.0016918815001212462,
+      "pd_regulatory": 0.0019079091109840023
+    },
+    {
+      "label": "G4",
+      "pd_band": "0.40%-0.80%",
+      "pd_best_estimate": 0.007929570384077014,
+      "pd_regulatory": 0.008942056273376863
+    },
+    {
+      "label": "G5",
+      "pd_band": "0.80%-1.60%",
+      "pd_best_estimate": 0.017116787683908178,
+      "pd_regulatory": 0.019302341901939843
+    },
+    {
+      "label": "G6",
+      "pd_band": "1.60%-3.20%",
+      "pd_best_estimate": 0.031663399490783076,
+      "pd_regulatory": 0.03570633544303309
+    },
+    {
+      "label": "G7",
+      "pd_band": "3.20%-6.40%",
+      "pd_best_estimate": 0.05328376653669992,
+      "pd_regulatory": 0.060087295496539746
+    },
+    {
+      "label": "G8",
+      "pd_band": "6.40%-12.80%",
+      "pd_best_estimate": 0.09155662123190415,
+      "pd_regulatory": 0.10324701334386774
+    },
+    {
+      "label": "G9",
+      "pd_band": "12.80%-25.60%",
+      "pd_best_estimate": 0.1311801949509719,
+      "pd_regulatory": 0.1479299165512957
+    },
+    {
+      "label": "G10",
+      "pd_band": ">= 25.60%",
+      "pd_best_estimate": 0.1560180047516143,
+      "pd_regulatory": 0.17593913800808053
+    },
+    {
+      "label": "D",
+      "pd_band": "defaulted",
+      "pd_best_estimate": 1.0,
+      "pd_regulatory": 1.0
+    }
+  ],
+  "test": {
+    "rows": 9504,
+    "defaults": 82,
+    "expected_defaults": 86.4096997368753,
+    "interval95": [
+      68.65332379656525,
+      104.16607567718535
+    ],
+    "auc_grade": 0.9206689325967766,
+    "auc_continuous": 0.9228181578143525,
+    "psi_grade": 0.16757201270122732,
+    "max_share": 0.36226851851851855,
+    "hhi": 0.2553078838327155,
+    "grades_rejected_99": [],
+    "slope": 1.3201587342595027
+  },
+  "criteria_met": "11 of 15",
+  "watch_list": {
+    "entry_grade": "G6",
+    "share_of_book_pct": 9.74,
+    "share_of_defaults_pct": 75.6
+  },
+  "capital": {
+    "exposure_per_company_year_usd": 10000000.0,
+    "company_years": 9504,
+    "capital_irb_grade_usd": 4275350274.9935956,
+    "capital_irb_obligor_usd": 4520746227.629218,
+    "capital_sa_usd": 7603200000.000001,
+    "avg_rw_grade": 0.562309326993055,
+    "avg_rw_obligor": 0.5945846785076307,
+    "grade_vs_obligor_pct": -5.428217826867798
+  },
+  "governance_decision": {
+    "date": "2026-12-20",
+    "by": "Project owner",
+    "decision": "Accept the master scale with conditions",
+    "basis": "BP2_03 (policy v1.2.0): 11 of 15 frozen criteria met; failed: Max grade share <= 30%; HHI <= 0.2; Calibration slope 0.8-1.2; Every grade with >= 20 test rows has its PD inside its own band (v1.2.0); the test split may not be used to re-fit"
+  },
+  "version_comparison": [
+    {
+      "version": "v1.1.0 (archived)",
+      "recalibration": "none",
+      "scale": "C1 Doubling 10-grade",
+      "estimator": "empirical_jeffreys",
+      "grades": 10,
+      "criteria_met": "11 of 14",
+      "failed_criteria": "Max grade share <= 30%; HHI <= 0.2; Calibration slope 0.8-1.2",
+      "grades_outside_band": "G2, G3, G5, G10",
+      "max_grade_share": 0.3623,
+      "hhi": 0.2553,
+      "calibration_slope": 1.32,
+      "defaults_vs_expected": "82 vs 86.4",
+      "grades_rejected_99": "none",
+      "auc_grade": 0.9207,
+      "open_bp2_findings": 6
+    },
+    {
+      "version": "v1.2.0 (current)",
+      "recalibration": "none",
+      "scale": "C1 Doubling 10-grade",
+      "estimator": "empirical_jeffreys",
+      "grades": 10,
+      "criteria_met": "11 of 15",
+      "failed_criteria": "Max grade share <= 30%; HHI <= 0.2; Calibration slope 0.8-1.2; Every grade with >= 20 test rows has its PD inside its own band (v1.2.0)",
+      "grades_outside_band": "G2, G3, G5, G10",
+      "max_grade_share": 0.3623,
+      "hhi": 0.2553,
+      "calibration_slope": 1.32,
+      "defaults_vs_expected": "82 vs 86.4",
+      "grades_rejected_99": "none",
+      "auc_grade": 0.9207,
+      "open_bp2_findings": 4
+    }
+  ],
+  "recalibration": "none",
+  "open_findings": [
+    "F-BP2-100",
+    "F-BP2-101",
+    "F-BP2-102",
+    "F-BP2-103"
+  ],
+  "closes": [
+    "F-BP1-002"
+  ],
+  "reports": {
+    "word": "BP2_Rating_Master_Scale_Calibration\\reports\\word\\BP2_Executive_Report.docx",
+    "excel": "BP2_Rating_Master_Scale_Calibration\\reports\\excel\\BP2_Executive_Report.xlsx",
+    "powerpoint": "BP2_Rating_Master_Scale_Calibration\\reports\\powerpoint\\BP2_Executive_Report.pptx",
+    "pdf": "BP2_Rating_Master_Scale_Calibration\\reports\\pdf\\BP2_Executive_Report.pdf",
+    "html": "BP2_Rating_Master_Scale_Calibration\\reports\\html\\BP2_Executive_Report.html",
+    "powerbi_pbix": "BP2_Rating_Master_Scale_Calibration\\reports\\powerbi\\BP2_Power_BI_Dashboard.pbix",
+    "powerbi_guide": "BP2_Rating_Master_Scale_Calibration\\reports\\powerbi\\BP2_PowerBI_build_guide.md"
+  },
+  "recommendations": [
+    {
+      "id": "R1",
+      "priority": "High",
+      "title": "Use the grades for approval authority and a watch list from G6",
+      "deadline": "Live within 6 months",
+      "owner": "Credit Policy with Credit Risk Management"
+    },
+    {
+      "id": "R2",
+      "priority": "High",
+      "title": "Recalibrate the grade PDs at the first annual review",
+      "deadline": "Within 12 months",
+      "owner": "Credit Risk Modelling; validated by Model Risk Management"
+    },
+    {
+      "id": "R3",
+      "priority": "Medium",
+      "title": "Split the crowded grade G2 into two sub-notches",
+      "deadline": "Within 12 months",
+      "owner": "Credit Risk Modelling"
+    },
+    {
+      "id": "R4",
+      "priority": "Medium",
+      "title": "Keep every grade PD inside its own band",
+      "deadline": "Within 12 months",
+      "owner": "Credit Risk Modelling"
+    },
+    {
+      "id": "R5",
+      "priority": "High",
+      "title": "Recalibrate on the institution's own portfolio before any lending use",
+      "deadline": "Before production use",
+      "owner": "Credit Risk Modelling; validated by Model Risk Management"
+    },
+    {
+      "id": "R6",
+      "priority": "Medium",
+      "title": "Adopt the risk-based pricing grid as the floor price by grade",
+      "deadline": "Within 6 months",
+      "owner": "Pricing / relationship management with Finance"
+    },
+    {
+      "id": "R7",
+      "priority": "Medium",
+      "title": "Monitor the scale every quarter",
+      "deadline": "Quarterly from go-live",
+      "owner": "Model Risk Management (model monitoring)"
+    },
+    {
+      "id": "R8",
+      "priority": "Medium",
+      "title": "Use regulatory grade PDs for capital only, best estimates everywhere else",
+      "deadline": "From go-live",
+      "owner": "Capital Management and Finance"
+    },
+    {
+      "id": "R9",
+      "priority": "Low",
+      "title": "Build and test the rating container in CI (continuous integration)",
+      "deadline": "Within 2 weeks",
+      "owner": "IT / MLOps (machine learning operations)"
+    }
+  ]
+}

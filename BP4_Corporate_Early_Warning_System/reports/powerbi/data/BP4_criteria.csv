@@ -1,0 +1,11 @@
+area,criterion,pass,result
+Discrimination,Alert lift >= 3x with 95% lower bound > 1,True,23.07 (14.30-42.50)
+Discrimination,Next-year defaults caught >= 50%,True,78.0%
+Value added,Lift outside the BP2 watch list: 95% lower bound > 1,True,9.59 (2.93-22.80)
+Value added,Capture at the watch list's own volume >= the watch list,False,69.5% vs 75.6%
+Lead time,Second-year default lift >= 2x with 95% lower bound > 1,True,11.53 (6.42-22.67)
+Tiers,Default rate Red > Amber > Watch > no alert,True,12.26% > 3.86% > 2.69% > 0.22%
+Stability,Score PSI development -> test <= 0.25,True,0.027
+Alert volume,Alert share <= 12% in every test year,False,"2015 15.5%, 2016 13.2%, 2017 11.1%"
+Operations,Alert latency p95 <= 50 ms,True,33.49 ms
+Operations,Service = notebook (scores and tiers),True,"0.0e+00, 0 tier mismatches"

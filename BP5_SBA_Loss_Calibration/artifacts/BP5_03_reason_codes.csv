@@ -1,0 +1,15 @@
+driver,loans,share_of_loans_pct
+processing_method,7524,52.6
+term_months,6843,47.8
+log_jobs,6098,42.6
+collateral_y,5211,36.4
+log_approval,5042,35.2
+revolver,3893,27.2
+sector,2107,14.7
+region,2068,14.5
+interest_rate,1284,9.0
+guaranteed_share,1076,7.5
+business_age,771,5.4
+business_type,576,4.0
+variable_rate,391,2.7
+franchise,36,0.3

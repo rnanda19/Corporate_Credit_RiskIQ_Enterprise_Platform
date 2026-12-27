@@ -1,0 +1,18 @@
+# keep the build context small and free of data and secrets
+.git
+.github
+raw_datasets
+data
+**/__pycache__
+**/.ipynb_checkpoints
+**/reports
+**/archive
+**/notebooks
+mlops/mlruns
+mlops/mlflow.db
+orchestration/runs
+_site
+.env
+*.env.local
+.venv
+venv

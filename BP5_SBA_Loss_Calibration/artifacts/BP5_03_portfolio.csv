@@ -1,0 +1,2 @@
+portfolio_error_pp,ci_low_pp,ci_high_pp,bootstrap_draws,mae_champion,mae_naive,skill_pct,usd_predicted,usd_actual,lender_share_after_guarantee,upper_bound_amortised
+3.115,2.754,3.462,1000,0.16363931413409857,0.2188700343629697,25.23,2479001797.3697567,2251471897.46,0.24528157999996544,0.8990369265668131

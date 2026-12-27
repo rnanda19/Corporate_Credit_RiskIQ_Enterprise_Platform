@@ -1,0 +1,4 @@
+candidate,mae_pct,bias_pct,segment_spearman,segments,bias_within_5pp,segment_spearman_ge_0.5,eligible,failed_checks,fit_seconds
+segment_table,19.45,-7.42,0.8065934065934066,14,False,True,False,1,5.0
+fractional_logit,18.35,-4.86,0.3230769230769231,14,True,False,False,1,11.2
+lightgbm,13.86,-1.84,0.9472527472527472,14,True,True,True,0,17.9

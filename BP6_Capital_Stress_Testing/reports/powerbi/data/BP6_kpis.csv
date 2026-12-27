@@ -1,0 +1,9 @@
+indicator,value,note
+Frozen criteria met,10 of 10,"IRB formula, Monte Carlo, stress ordering, back-test, rebuild, service"
+Advanced-IRB capital (average book),$2.14B,on RWA $26.75B (84.4% of $31.68B)
+CET1 after the severe scenario,9.67%,from 12%; trigger 7.0% (lowest year 9.64%)
+CET1 after the SBA real-loan downturn,5.31%,the 2010 SBA peak replayed (z -1.91); below the 7.0% trigger
+Reverse stress: breach probability,7.24%,per year (about 1 in 14); factor z* -1.458
+SBA-replay CET1 with the capital plan,7.00%,plan A4: run down 50% of G6-G10 ($1.54B) and add $376.8M of CET1; without the run-down the gap is $843.1M
+Monte Carlo vs closed form,0.48%,"largest gap, 1,000,000 years per book (0.67% with individual defaults)"
+Back-test 2015-2017,82 vs 86.4,realised vs expected defaults; no capital exception in any year

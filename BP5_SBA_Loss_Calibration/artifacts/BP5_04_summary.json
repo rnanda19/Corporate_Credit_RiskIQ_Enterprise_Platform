@@ -1,0 +1,240 @@
+{
+  "notebook": "BP5_04_impact_reporting_packaging",
+  "verdict": "BP5 COMPLETE - VALIDATED AND PACKAGED (1 open finding, accepted with conditions)",
+  "generated_at_utc": "2026-12-27T07:00:35+00:00",
+  "content_sha256": "0ec54b090d09af2801c12fc8f0c5061a5574a4209ff56e91e31b80ea88ae8008",
+  "policy_sha256": "42108a939bba98d540bccfbab3e533cafdc9c24856591144a0e7a80fa65c312d",
+  "governance_decision": {
+    "date": "2026-12-27",
+    "by": "Model developer (decision delegated by the project owner, 2026-12-11)",
+    "decision": "Approve the LGD model for use as real-loan LGD evidence, with quarterly monitoring",
+    "basis": "BP5_03 (policy v1.1.0): 10 of 10 frozen criteria met on the locked FY2010-2014 test split; the test split may not be used to re-fit the model or the downturn add-ons"
+  },
+  "findings_accepted_with_conditions": [
+    "F-BP5-005"
+  ],
+  "open_findings": [
+    "F-BP5-005"
+  ],
+  "lgd_scenarios": [
+    {
+      "scenario": "As published in BP3 and BP4",
+      "source": "illustrative ASSUMPTION",
+      "lgd": 0.4,
+      "development_realised": NaN,
+      "test_realised": NaN,
+      "factor_vs_published": 1.0
+    },
+    {
+      "scenario": "SBA size-matched (loans over $1.0M), long-run - CENTRAL",
+      "source": "validated model, development",
+      "lgd": 0.5578430237182523,
+      "development_realised": 0.5566139292609775,
+      "test_realised": 0.5106311675868644,
+      "factor_vs_published": 1.3946075592956308
+    },
+    {
+      "scenario": "SBA size-matched (loans over $1.0M), downturn",
+      "source": "validated model + downturn add-on",
+      "lgd": 0.6006905470811816,
+      "development_realised": NaN,
+      "test_realised": NaN,
+      "factor_vs_published": 1.501726367702954
+    },
+    {
+      "scenario": "SBA whole book, long-run",
+      "source": "validated model, development",
+      "lgd": 0.7138919350799479,
+      "development_realised": 0.7138944460946695,
+      "test_realised": 0.6762007774652101,
+      "factor_vs_published": 1.7847298376998695
+    },
+    {
+      "scenario": "SBA whole book, downturn",
+      "source": "validated model + downturn add-on",
+      "lgd": 0.7583764519101494,
+      "development_realised": NaN,
+      "test_realised": NaN,
+      "factor_vs_published": 1.8959411297753732
+    }
+  ],
+  "central_lgd": 0.5578430237182523,
+  "size_match_min_usd": 1000000,
+  "restatement": [
+    {
+      "source": "BP3",
+      "item": "Average IFRS 9 provision (2015-2017)",
+      "published_usd": 316882355.5257671,
+      "central_usd": 441926528.4236404,
+      "central_downturn_usd": 475870588.75286627,
+      "whole_book_usd": 565549394.9474547,
+      "whole_book_downturn_usd": 600790291.1414044,
+      "change_central_usd": 125044172.89787328
+    },
+    {
+      "source": "BP3",
+      "item": "Average CECL provision (2015-2017)",
+      "published_usd": 369578250.01778865,
+      "central_usd": 515416621.22605866,
+      "central_downturn_usd": 555005402.9812279,
+      "whole_book_usd": 659597330.1716497,
+      "whole_book_downturn_usd": 700698604.8791316,
+      "change_central_usd": 145838371.20827
+    },
+    {
+      "source": "BP3",
+      "item": "Probability-weighted IFRS 9 provision, 3 years",
+      "published_usd": 950647066.5773013,
+      "central_usd": 1325779585.2709212,
+      "central_downturn_usd": 1427611766.2585988,
+      "whole_book_usd": 1696648184.8423638,
+      "whole_book_downturn_usd": 1802370873.424213,
+      "change_central_usd": 375132518.69361997
+    },
+    {
+      "source": "BP3",
+      "item": "Severe-scenario IFRS 9 provision, 3 years",
+      "published_usd": 1210379951.4647627,
+      "central_usd": 1688005029.9326367,
+      "central_downturn_usd": 1817659488.0536559,
+      "whole_book_usd": 2160201214.332882,
+      "whole_book_downturn_usd": 2294809132.6375637,
+      "change_central_usd": 477625078.46787405
+    },
+    {
+      "source": "BP4",
+      "item": "Loss in missed defaults - Next-year defaults - watch list",
+      "published_usd": 80000000.0,
+      "central_usd": 111568604.74365047,
+      "central_downturn_usd": 120138109.41623631,
+      "whole_book_usd": 142778387.01598957,
+      "whole_book_downturn_usd": 151675290.38202986,
+      "change_central_usd": 31568604.743650466
+    },
+    {
+      "source": "BP4",
+      "item": "Loss in missed defaults - Next-year defaults - alerts",
+      "published_usd": 72000000.0,
+      "central_usd": 100411744.26928543,
+      "central_downturn_usd": 108124298.47461268,
+      "whole_book_usd": 128500548.3143906,
+      "whole_book_downturn_usd": 136507761.34382686,
+      "change_central_usd": 28411744.269285426
+    },
+    {
+      "source": "BP4",
+      "item": "Loss in missed defaults - Next-year defaults - both lists",
+      "published_usd": 52000000.0,
+      "central_usd": 72519593.0833728,
+      "central_downturn_usd": 78089771.12055361,
+      "whole_book_usd": 92805951.56039321,
+      "whole_book_downturn_usd": 98588938.7483194,
+      "change_central_usd": 20519593.0833728
+    },
+    {
+      "source": "BP4",
+      "item": "Loss in missed defaults - Second-year defaults - watch list",
+      "published_usd": 76000000.0,
+      "central_usd": 105990174.50646794,
+      "central_downturn_usd": 114131203.9454245,
+      "whole_book_usd": 135639467.66519007,
+      "whole_book_downturn_usd": 144091525.86292836,
+      "change_central_usd": 29990174.50646794
+    },
+    {
+      "source": "BP4",
+      "item": "Loss in missed defaults - Second-year defaults - alerts",
+      "published_usd": 64000000.0,
+      "central_usd": 89254883.79492037,
+      "central_downturn_usd": 96110487.53298905,
+      "whole_book_usd": 114222709.61279164,
+      "whole_book_downturn_usd": 121340232.30562389,
+      "change_central_usd": 25254883.79492037
+    },
+    {
+      "source": "BP4",
+      "item": "Loss in missed defaults - Second-year defaults - both lists",
+      "published_usd": 48000000.0,
+      "central_usd": 66941162.84619028,
+      "central_downturn_usd": 72082865.64974178,
+      "whole_book_usd": 85667032.20959373,
+      "whole_book_downturn_usd": 91005174.22921792,
+      "change_central_usd": 18941162.84619028
+    },
+    {
+      "source": "BP4",
+      "item": "Saving from extra defaults caught, 10% loss reduction",
+      "published_usd": 5600000.000000001,
+      "central_usd": 7809802.332055534,
+      "central_downturn_usd": 8409667.659136543,
+      "whole_book_usd": 9994487.09111927,
+      "whole_book_downturn_usd": 10617270.326742092,
+      "change_central_usd": 2209802.3320555333
+    },
+    {
+      "source": "BP4",
+      "item": "Saving from extra defaults caught, 20% loss reduction",
+      "published_usd": 11200000.000000002,
+      "central_usd": 15619604.664111068,
+      "central_downturn_usd": 16819335.318273086,
+      "whole_book_usd": 19988974.18223854,
+      "whole_book_downturn_usd": 21234540.653484184,
+      "change_central_usd": 4419604.664111067
+    },
+    {
+      "source": "BP4",
+      "item": "Saving from extra defaults caught, 30% loss reduction",
+      "published_usd": 16800000.0,
+      "central_usd": 23429406.996166598,
+      "central_downturn_usd": 25229002.977409627,
+      "whole_book_usd": 29983461.27335781,
+      "whole_book_downturn_usd": 31851810.98022627,
+      "change_central_usd": 6629406.996166598
+    }
+  ],
+  "service": {
+    "p50_ms": 29.13429995533079,
+    "p95_ms": 44.22902506776154,
+    "p99_ms": 53.65780310938133,
+    "parity_max_abs": 0.0,
+    "loans": 2983,
+    "p95_ms_before_fix": 47.25269991904497,
+    "limit_ms": 50.0
+  },
+  "timing_s": [
+    {
+      "section": "1 entry checks",
+      "seconds": 4.41
+    },
+    {
+      "section": "2 governance",
+      "seconds": 0.016
+    },
+    {
+      "section": "3 lgd values",
+      "seconds": 4.514
+    },
+    {
+      "section": "4 re-statement",
+      "seconds": 0.024
+    },
+    {
+      "section": "5 service",
+      "seconds": 12.226
+    },
+    {
+      "section": "6 model card",
+      "seconds": 0.071
+    }
+  ],
+  "outputs": [
+    "BP5_SBA_Loss_Calibration\\reports\\excel\\BP5_04_Impact_Packaging.xlsx",
+    "BP5_SBA_Loss_Calibration\\reports\\word\\BP5_04_Impact_Packaging.docx",
+    "BP5_SBA_Loss_Calibration\\docs\\BP5_model_card.md",
+    "BP5_SBA_Loss_Calibration\\docs\\BP5_change_log.md",
+    "BP5_SBA_Loss_Calibration\\artifacts\\BP5_package_manifest.csv",
+    "99_Executive_Rollup\\artifacts\\BP5_rollup.json",
+    "BP5_SBA_Loss_Calibration\\reports\\charts\\BP5_04_lgd_scenarios.png",
+    "BP5_SBA_Loss_Calibration\\reports\\charts\\BP5_04_bp3_restatement.png"
+  ]
+}

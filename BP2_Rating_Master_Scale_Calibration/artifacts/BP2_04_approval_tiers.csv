@@ -1,0 +1,5 @@
+authority (ASSUMPTION),grades,company_years,share_pct,defaults,default_rate_pct
+Delegated (relationship / credit officer),G1-G3,6300,66.3,5,0.08
+Senior credit officer,G4-G6,2733,28.8,29,1.06
+Credit committee,G7-G8,382,4.0,27,7.07
+Credit committee + watch list; decline or exit unless mitigated,G9-G10,89,0.9,21,23.6

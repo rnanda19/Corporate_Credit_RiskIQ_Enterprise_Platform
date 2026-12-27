@@ -1,0 +1,16 @@
+feature,direction,rows_tested,violations
+mv_to_tl,lower = riskier,2000,0
+tl_to_ta,higher = riskier,2000,0
+altman_z_public,lower = riskier,2000,0
+roa,lower = riskier,2000,0
+current_ratio,lower = riskier,2000,0
+log_market_value,lower = riskier,2000,0
+wc_to_ta,lower = riskier,2000,0
+net_margin,lower = riskier,2000,0
+re_to_ta,lower = riskier,2000,0
+ebit_to_ta,lower = riskier,2000,0
+liabilities_exceed_assets,higher = riskier,2000,0
+debt_to_ebitda_pos,higher = riskier,2000,0
+negative_ebitda,higher = riskier,2000,0
+ltd_to_ta,higher = riskier,2000,0
+log_total_assets,lower = riskier,2000,0

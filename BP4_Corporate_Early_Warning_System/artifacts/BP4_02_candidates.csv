@@ -1,0 +1,4 @@
+candidate,alert_share_pct,lift,lift_lo,lift_hi,lift_outside_wl,lift_outside_wl_lo,dr_red_pct,dr_amber_pct,dr_watch_pct,dr_none_pct,capture_10pct,capture_pd_rank_10pct,capture_gain_pp,eligible,n_failed,failed_checks,champion
+trigger_count,8.06,9.94,7.13,13.84,4.91,1.67,7.807,6.075,2.941,0.485,0.5479,0.7055,-15.8,False,1,capture >= BP1-PD ranking at the same volume,False
+logistic,7.3,10.19,7.32,14.22,0.94,0.0,16.026,5.882,2.484,0.499,0.5479,0.7055,-15.8,False,2,"lift outside watch list lower bound > 1, capture >= BP1-PD ranking at the same volume",False
+lightgbm,6.07,17.74,12.66,24.74,7.21,1.51,17.763,6.97,4.819,0.414,0.726,0.7055,2.1,True,0,none,True

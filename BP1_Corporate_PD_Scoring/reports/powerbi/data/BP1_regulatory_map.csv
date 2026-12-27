@@ -1,0 +1,13 @@
+area,standard,how BP1 addresses it,evidence
+US model risk,SR 26-2 / OCC Bulletin 2026-13 (replaces SR 11-7),"Inventory entry, risk tier, development plan, independent validation","BP1_01, BP1_03"
+UK model risk,PRA SS1/23 Model risk management principles,"Model identification and tiering, governance, validation, monitoring","BP1_01, BP1_03"
+IRB PD estimation,Basel CRE36 minimum requirements,"1-year PD, long-run average calibration, >= 5 years of data (16 used)","BP1_02, BP2"
+Default definition,Basel CRE36.69-36.71 / EU CRR Article 178,Bankruptcy = unlikeliness to pay; 90+ days past due when internal data exist,Notebook 01
+PD floor,Basel III final CRE32,Corporate PD floor 0.05%,"BP1_02, BP2"
+UK capital rules,"PRA PS1/26 (UK Basel 3.1, from 1 Jan 2027)",IRB PD inputs and floors under the UK implementation,"BP2, BP6"
+Accounting ECL,IFRS 9 / CECL (ASC 326),2y and 3y targets give the PD term structure,BP3
+Data governance,BCBS 239,"Lineage, accuracy, completeness, timeliness of risk data",Notebook 01
+Fair lending (business credit),ECOA / Regulation B,No prohibited-basis attributes used; reason codes for adverse action,BP1_03
+AI regulation (EU),EU AI Act as amended by Regulation (EU) 2026/1744,"Annex III credit scoring covers natural persons; company scoring documented as presumed out of high-risk scope, aligned voluntarily",BP1_01
+AI management,NIST AI RMF 1.0 / ISO/IEC 42001,"Govern, map, measure, manage; AI management system controls","BP1_03, BP1_04"
+Small-business data,CFPB Section 1071 (compliance 1 Jan 2028),Not in scope for listed companies; field template ready for SME extension,config/sources template

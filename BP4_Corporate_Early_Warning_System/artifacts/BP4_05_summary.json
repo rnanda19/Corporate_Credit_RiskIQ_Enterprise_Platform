@@ -1,0 +1,112 @@
+{
+  "notebook": "BP4_05_executive_report",
+  "generated_at_utc": "2026-12-27T13:18:35+00:00",
+  "verdict": "BP4 COMPLETE - PACKAGED, ACCEPTED WITH CONDITIONS (2 open findings)",
+  "model_sha256": "44c9fcce10eca6ef2ba9e3aed0b8e2f6e53453462b81b2be2d13025cf4baff91",
+  "content_sha256": "71a81aa8bb9c6a6731a0f57520738a0a5e73341efc6e5e654ff52a9a0c20a7f8",
+  "policy_sha256": "a1afaf00a2a339d5d443e5b5644d6c19f892304b66c57b2cfa1d891971feda10",
+  "outputs": {
+    "word": "BP4_Corporate_Early_Warning_System\\reports\\word\\BP4_Executive_Report.docx",
+    "excel": "BP4_Corporate_Early_Warning_System\\reports\\excel\\BP4_Executive_Report.xlsx",
+    "powerpoint": "BP4_Corporate_Early_Warning_System\\reports\\powerpoint\\BP4_Executive_Report.pptx",
+    "pdf": "BP4_Corporate_Early_Warning_System\\reports\\pdf\\BP4_Executive_Report.pdf",
+    "html": "BP4_Corporate_Early_Warning_System\\reports\\html\\BP4_Executive_Report.html",
+    "powerbi_pbix": "BP4_Corporate_Early_Warning_System\\reports\\powerbi\\BP4_Power_BI_Dashboard.pbix",
+    "powerbi_guide": "BP4_Corporate_Early_Warning_System\\reports\\powerbi\\BP4_PowerBI_build_guide.md"
+  },
+  "slides": 54,
+  "excel_sheets": 28,
+  "pdf_pages": 51,
+  "html_mb": 1.91,
+  "data_source": {
+    "repository": "https://github.com/sowide/bankruptcy_dataset",
+    "licence": "CC-BY-4.0",
+    "companies": 8971,
+    "company_years": 78682,
+    "years": [
+      1999,
+      2018
+    ]
+  },
+  "recommendations": [
+    {
+      "id": "R1",
+      "priority": "High",
+      "title": "Run the alerts alongside the BP2 watch list",
+      "deadline": "Live within 6 months",
+      "owner": "Credit Risk Management (watch-list committee)"
+    },
+    {
+      "id": "R2",
+      "priority": "High",
+      "title": "Staff credit review for the peak year",
+      "deadline": "Before go-live",
+      "owner": "Head of Credit Risk Management"
+    },
+    {
+      "id": "R3",
+      "priority": "High",
+      "title": "Re-set the tier cut-offs at the first annual review",
+      "deadline": "Within 12 months",
+      "owner": "Credit Risk Modelling; validated by Model Risk Management"
+    },
+    {
+      "id": "R4",
+      "priority": "Medium",
+      "title": "Add signals the grade does not have",
+      "deadline": "Within 12 months",
+      "owner": "Credit Risk Modelling with Data Engineering"
+    },
+    {
+      "id": "R5",
+      "priority": "Medium",
+      "title": "Monitor the alerts every quarter",
+      "deadline": "Quarterly from go-live",
+      "owner": "Model Risk Management (model monitoring)"
+    },
+    {
+      "id": "R6",
+      "priority": "Medium",
+      "title": "Run a sector review where alerts cluster: Mining",
+      "deadline": "Within 3 months",
+      "owner": "Portfolio Management"
+    },
+    {
+      "id": "R7",
+      "priority": "Low",
+      "title": "Measure what an early review actually saves",
+      "deadline": "12 months after go-live",
+      "owner": "Credit Risk Management with Finance"
+    },
+    {
+      "id": "R8",
+      "priority": "Low",
+      "title": "Build and test the alert container in CI (continuous integration)",
+      "deadline": "Within 2 weeks",
+      "owner": "IT / MLOps (machine learning operations)"
+    }
+  ],
+  "timing_s": [
+    {
+      "section": "1 load results",
+      "seconds": 0.051
+    },
+    {
+      "section": "2 row data",
+      "seconds": 0.087
+    },
+    {
+      "section": "2b data source",
+      "seconds": 0.196
+    },
+    {
+      "section": "3 feed",
+      "seconds": 0.395
+    },
+    {
+      "section": "4 generate",
+      "seconds": 14.871
+    }
+  ],
+  "total_seconds": 17.2
+}

@@ -1,0 +1,185 @@
+{
+  "bp": "BP4",
+  "title": "Corporate Early Warning System",
+  "model_id": "CCR-BP4-EWS-001",
+  "generated_at_utc": "2026-12-21T06:23:22+00:00",
+  "verdict": "BP4 COMPLETE - PACKAGED, ACCEPTED WITH CONDITIONS (2 open findings)",
+  "validated": false,
+  "policy_version": "1.0.0",
+  "policy_sha256": "a1afaf00a2a339d5d443e5b5644d6c19f892304b66c57b2cfa1d891971feda10",
+  "model_sha256": "44c9fcce10eca6ef2ba9e3aed0b8e2f6e53453462b81b2be2d13025cf4baff91",
+  "content_sha256": "71a81aa8bb9c6a6731a0f57520738a0a5e73341efc6e5e654ff52a9a0c20a7f8",
+  "champion": "lightgbm",
+  "criteria_met": "8 of 10",
+  "alert_share": 0.13352272727272727,
+  "capture": 0.7804878048780488,
+  "lift": {
+    "lift": 23.073286052009458,
+    "lo": 14.29854512884529,
+    "hi": 42.50298741217797,
+    "n_boot_valid": 2000,
+    "clusters": 3640
+  },
+  "lift_outside_watch_list": {
+    "lift": 9.590755735492577,
+    "lo": 2.9341186544072797,
+    "hi": 22.803323959829648,
+    "n_boot_valid": 2000,
+    "clusters": 3435
+  },
+  "lead": {
+    "lift": {
+      "lift": 11.525641025641026,
+      "lo": 6.418711579047398,
+      "hi": 22.671773944994044,
+      "n_boot_valid": 2000,
+      "clusters": 3533
+    },
+    "capture": 0.6595744680851063,
+    "watch_list_capture": 0.5957446808510638
+  },
+  "tier_rates": {
+    "Red": 0.12260536398467432,
+    "Amber": 0.03864734299516908,
+    "Watch": 0.026936026936026935,
+    "None": 0.002185792349726776
+  },
+  "psi": 0.026875836278743417,
+  "alert_share_by_year": {
+    "2015": 15.5,
+    "2016": 13.23,
+    "2017": 11.1
+  },
+  "lists": [
+    {
+      "list": "BP2 watch list (G6+)",
+      "share_of_book_pct": 9.74,
+      "company_years": 926,
+      "next_year_defaults_caught": 62,
+      "next_year_capture_pct": 75.6,
+      "second_year_defaults_caught": 28,
+      "second_year_capture_pct": 59.6,
+      "default_rate_pct": 6.7
+    },
+    {
+      "list": "Early-warning alerts",
+      "share_of_book_pct": 13.35,
+      "company_years": 1269,
+      "next_year_defaults_caught": 64,
+      "next_year_capture_pct": 78.0,
+      "second_year_defaults_caught": 31,
+      "second_year_capture_pct": 66.0,
+      "default_rate_pct": 5.04
+    },
+    {
+      "list": "Both lists (union)",
+      "share_of_book_pct": 14.54,
+      "company_years": 1382,
+      "next_year_defaults_caught": 69,
+      "next_year_capture_pct": 84.1,
+      "second_year_defaults_caught": 35,
+      "second_year_capture_pct": 74.5,
+      "default_rate_pct": 4.99
+    },
+    {
+      "list": "Alerts outside the watch list",
+      "share_of_book_pct": 4.8,
+      "company_years": 456,
+      "next_year_defaults_caught": 7,
+      "next_year_capture_pct": 8.5,
+      "second_year_defaults_caught": 7,
+      "second_year_capture_pct": 14.9,
+      "default_rate_pct": 1.54
+    }
+  ],
+  "added": {
+    "extra_reviews": 456,
+    "extra_next_year_defaults": 7,
+    "extra_second_year_defaults": 7,
+    "missed_by_both_next_year": 13,
+    "next_year_defaults": 82,
+    "reviews_per_extra_default": 32.6
+  },
+  "workload": {
+    "peak_year": 2015,
+    "peak_fte": 3.66,
+    "average_fte": 2.763333333333333
+  },
+  "governance_decision": {
+    "date": "2026-12-21",
+    "by": "Model developer (decision delegated by the project owner, 2026-12-11)",
+    "decision": "Accept the early-warning model with conditions",
+    "basis": "BP4_03 (policy v1.0.0): 8 of 10 frozen criteria met; failed: Capture at the watch list's own volume >= the watch list; Alert share <= 12% in every test year; the test split may not be used to re-fit the model or re-set the cut-offs"
+  },
+  "open_findings": [
+    "F-BP4-100",
+    "F-BP4-101"
+  ],
+  "reports": {
+    "word": "BP4_Corporate_Early_Warning_System\\reports\\word\\BP4_Executive_Report.docx",
+    "excel": "BP4_Corporate_Early_Warning_System\\reports\\excel\\BP4_Executive_Report.xlsx",
+    "powerpoint": "BP4_Corporate_Early_Warning_System\\reports\\powerpoint\\BP4_Executive_Report.pptx",
+    "pdf": "BP4_Corporate_Early_Warning_System\\reports\\pdf\\BP4_Executive_Report.pdf",
+    "html": "BP4_Corporate_Early_Warning_System\\reports\\html\\BP4_Executive_Report.html",
+    "powerbi_pbix": "BP4_Corporate_Early_Warning_System\\reports\\powerbi\\BP4_Power_BI_Dashboard.pbix",
+    "powerbi_guide": "BP4_Corporate_Early_Warning_System\\reports\\powerbi\\BP4_PowerBI_build_guide.md"
+  },
+  "recommendations": [
+    {
+      "id": "R1",
+      "priority": "High",
+      "title": "Run the alerts alongside the BP2 watch list",
+      "deadline": "Live within 6 months",
+      "owner": "Credit Risk Management (watch-list committee)"
+    },
+    {
+      "id": "R2",
+      "priority": "High",
+      "title": "Staff credit review for the peak year",
+      "deadline": "Before go-live",
+      "owner": "Head of Credit Risk Management"
+    },
+    {
+      "id": "R3",
+      "priority": "High",
+      "title": "Re-set the tier cut-offs at the first annual review",
+      "deadline": "Within 12 months",
+      "owner": "Credit Risk Modelling; validated by Model Risk Management"
+    },
+    {
+      "id": "R4",
+      "priority": "Medium",
+      "title": "Add signals the grade does not have",
+      "deadline": "Within 12 months",
+      "owner": "Credit Risk Modelling with Data Engineering"
+    },
+    {
+      "id": "R5",
+      "priority": "Medium",
+      "title": "Monitor the alerts every quarter",
+      "deadline": "Quarterly from go-live",
+      "owner": "Model Risk Management (model monitoring)"
+    },
+    {
+      "id": "R6",
+      "priority": "Medium",
+      "title": "Run a sector review where alerts cluster: Mining",
+      "deadline": "Within 3 months",
+      "owner": "Portfolio Management"
+    },
+    {
+      "id": "R7",
+      "priority": "Low",
+      "title": "Measure what an early review actually saves",
+      "deadline": "12 months after go-live",
+      "owner": "Credit Risk Management with Finance"
+    },
+    {
+      "id": "R8",
+      "priority": "Low",
+      "title": "Build and test the alert container in CI (continuous integration)",
+      "deadline": "Within 2 weeks",
+      "owner": "IT / MLOps (machine learning operations)"
+    }
+  ]
+}

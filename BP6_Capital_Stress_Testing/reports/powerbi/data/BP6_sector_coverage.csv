@@ -1,0 +1,11 @@
+sector,company_years,average_pd_pct,average_rw_airb_pct,rwa_usd_b
+Manufacturing,4798,0.81,80.8,12.91
+Services,1978,0.929,86.8,5.72
+Transport & utilities,792,0.925,85.0,2.24
+Retail,700,0.815,80.7,1.88
+Mining,516,1.949,116.5,2.0
+Wholesale,345,0.794,82.3,0.95
+Finance & real estate,227,0.892,83.0,0.63
+Construction,92,0.988,81.7,0.25
+Agriculture,56,0.761,85.8,0.16
+All sectors,9504,0.909,84.4,26.75

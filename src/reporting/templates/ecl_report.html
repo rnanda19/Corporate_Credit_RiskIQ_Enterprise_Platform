@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+:root{
+  color-scheme: light;
+  --page:#f4f6fa; --surface:#ffffff; --surface-2:#f8f9fb; --ink:#191919; --ink-2:#5f6672; --grid:#e7e7e7; --axis:#c2c2c2;
+  --border:rgba(11,11,11,.09); --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06);
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --muted:#9aa1ab;
+  --good:#0aac23; --warning:#fbb315; --serious:#f18a59; --critical:#dc3c3d; --good-text:#006c10;
+  --hero-a:#0e3d7e; --hero-b:#1757ac; --hero-c:#257de0; --accent:#257de0;
+  --radius:14px;
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --page:#0b0b0b; --surface:#191919; --surface-2:#202124; --ink:#efefef; --ink-2:#9c9c9c; --grid:#303030; --axis:#474747;
+  --border:rgba(255,255,255,.10); --shadow:0 1px 2px rgba(0,0,0,.5),0 8px 24px rgba(0,0,0,.35);
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --muted:#6f747c; --good-text:#53c556;
+  --hero-a:#07152c; --hero-b:#0e3d7e; --hero-c:#1b64be;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--page);color:var(--ink);line-height:1.45}
+.hero{position:relative;overflow:hidden;color:#fff;padding:34px 40px 30px;
+  background:linear-gradient(120deg,var(--hero-a),var(--hero-b),var(--hero-c),var(--hero-b));background-size:300% 300%;animation:flow 18s ease infinite}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes flow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.14),transparent 45%);pointer-events:none}
+.hero h1{margin:0 0 6px;font-size:30px;font-weight:700;letter-spacing:-.01em}
+.hero p{margin:0;opacity:.88;max-width:980px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:12.5px;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.22)}
+.verdict{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:8px 14px;border-radius:10px;font-weight:650;font-size:14px;background:#fff;color:#111;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.verdict .dot{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px}
+.topbtns{position:absolute;right:28px;top:24px;display:flex;gap:8px;z-index:2}
+.btn{cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--ink);padding:7px 12px;border-radius:9px;font:inherit;font-size:13px}
+.hero .btn{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.3)}
+.btn:hover{filter:brightness(1.06)}
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--border);display:flex;gap:2px;padding:0 28px;overflow-x:auto}
+nav.tabs a{padding:13px 14px;color:var(--ink-2);text-decoration:none;font-size:14px;border-bottom:2px solid transparent;white-space:nowrap}
+nav.tabs a.active,nav.tabs a:hover{color:var(--ink);border-bottom-color:var(--accent)}
+.filters{position:sticky;top:46px;z-index:19;background:color-mix(in srgb,var(--page) 88%,transparent);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--border);padding:10px 28px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.fgroup{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fgroup label.t{font-size:12px;color:var(--ink-2);text-transform:uppercase;letter-spacing:.04em;margin-right:2px}
+.pill{cursor:pointer;user-select:none;font-size:12.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--ink-2);transition:all .15s}
+.pill.on{background:var(--accent);border-color:var(--accent);color:#fff}
+select.sel{font:inherit;font-size:13px;padding:5px 8px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--ink)}
+input[type=range]{accent-color:var(--accent);width:150px}
+.inview{margin-left:auto;font-size:13px;color:var(--ink-2)}
+main{padding:22px 28px 60px;max-width:1500px;margin:0 auto}
+section{scroll-margin-top:110px;margin-bottom:34px}
+section>h2{font-size:19px;margin:0 0 4px}
+section>p.lead{margin:0 0 14px;color:var(--ink-2);max-width:1100px}
+.grid{display:grid;gap:14px}
+.k4{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.c2{grid-template-columns:repeat(auto-fit,minmax(480px,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px}
+.card h3{margin:0 0 2px;font-size:14.5px}
+.card .sub{font-size:12.5px;color:var(--ink-2);margin-bottom:8px}
+.kpi .lab{font-size:12.5px;color:var(--ink-2)}
+.kpi .val{font-size:30px;font-weight:700;letter-spacing:-.02em;margin:4px 0 2px}
+.kpi .note{font-size:12px;color:var(--ink-2)}
+.status{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600}
+.status i{font-style:normal;width:16px;height:16px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-size:10px}
+.chart{width:100%;height:330px}
+.chart.tall{height:400px}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.reveal.shown{opacity:1;transform:none}
+table.dt{width:100%;border-collapse:collapse;font-size:13px}
+table.dt th{position:sticky;top:0;background:var(--surface-2);text-align:left;font-weight:600;color:var(--ink-2);padding:8px 10px;border-bottom:1px solid var(--border);cursor:pointer;white-space:nowrap}
+table.dt th:hover{color:var(--ink)}
+table.dt td{padding:7px 10px;border-bottom:1px solid var(--border);vertical-align:top;font-variant-numeric:tabular-nums}
+table.dt tr:hover td{background:var(--surface-2)}
+.tablewrap{max-height:420px;overflow:auto;border-radius:10px;border:1px solid var(--border)}
+.tools{display:flex;gap:8px;align-items:center;margin:0 0 8px}
+.tools input{font:inherit;font-size:13px;padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--ink);min-width:240px}
+.whatif{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:13px;margin-bottom:10px}
+.whatif input{width:110px;font:inherit;padding:5px 8px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--ink)}
+.tag{font-size:11px;padding:2px 7px;border-radius:6px;background:var(--surface-2);border:1px solid var(--border);color:var(--ink-2)}
+footer{padding:22px 28px;color:var(--ink-2);font-size:12.5px;border-top:1px solid var(--border);background:var(--surface)}
+.srcline{margin-top:14px;font-size:12.5px;opacity:.9;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.srcline b{font-weight:650}
+.callout{border-left:5px solid var(--s2);background:color-mix(in srgb,var(--s2) 7%,var(--surface));margin:0 0 14px}
+.callout h3{display:flex;align-items:center;gap:8px;font-size:15px}
+.callout p{margin:6px 0 10px;max-width:1250px}
+.facts{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.fact{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:9px 12px}
+.fact .l{font-size:11.5px;color:var(--ink-2);text-transform:uppercase;letter-spacing:.03em}
+.fact .v{font-size:15px;font-weight:650;margin-top:2px}
+.linkbtn{cursor:pointer;background:none;border:0;color:var(--accent);font:inherit;font-size:13px;padding:0;text-decoration:underline}
+.srcbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:10px;align-items:center;padding:6px 28px;font-size:12px;
+  color:var(--ink-2);background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--border)}
+.srcbar span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body{padding-bottom:34px}
+dialog#aboutDlg{max-width:820px;width:92vw;border:1px solid var(--border);border-radius:16px;padding:22px 24px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+dialog#aboutDlg::backdrop{background:rgba(10,20,40,.45);backdrop-filter:blur(2px)}
+dialog#aboutDlg h3{margin:0 0 8px}
+table.kv td:first-child{font-weight:600;white-space:nowrap;width:220px;color:var(--ink)}
+.recgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(520px,1fr))}
+.rec{position:relative;overflow:hidden}
+.rec .top{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px}
+.rec .rid{font-weight:700;color:var(--ink-2);font-size:13px;min-width:34px}
+.rec h4{margin:0;font-size:15px;flex:1}
+.prio{font-size:11.5px;font-weight:650;padding:3px 9px;border-radius:999px;color:#fff;white-space:nowrap}
+.smart{display:grid;grid-template-columns:30px 104px 1fr;gap:6px 10px;align-items:start;font-size:13px}
+.smart .ltr{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:var(--hero-b)}
+.smart .nm{font-weight:600;padding-top:3px}
+.smart .tx{padding-top:3px}
+.rec .foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:12px;color:var(--ink-2)}
+.rec::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--pc)}
+.recbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+ul.tight{margin:6px 0 0 18px;padding:0}
+@media (max-width:700px){.c2{grid-template-columns:1fr}.hero{padding:24px}}
+@media print{nav.tabs,.filters,.topbtns,.srcbar{display:none}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="topbtns"><button class="btn" id="aboutBtn" title="Where the data comes from">&#9432; About the data</button><button class="btn" id="themeBtn" title="Switch light or dark theme">Dark theme</button><button class="btn" onclick="window.print()">Print / PDF</button></div>
+  <h1 id="title"></h1>
+  <p id="subtitle"></p>
+  <div class="verdict" id="verdict"></div>
+  <div class="meta" id="meta"></div>
+  <div class="srcline" id="srcLine"></div>
+</header>
+<nav class="tabs" id="tabs">
+  <a href="#overview" class="active">Overview</a><a href="#recommendations">Recommendations</a><a href="#provision">Provision</a><a href="#staging">Staging</a>
+  <a href="#termstructure">Term structure &amp; back-test</a><a href="#scenarios">Scenarios</a><a href="#compare">IFRS 9 vs CECL vs Basel</a>
+  <a href="#sensitivity">Sensitivities</a><a href="#governance">Governance</a><a href="#source">Data source</a><a href="#data">Data explorer</a>
+</nav>
+<div class="filters" id="filters">
+  <div class="fgroup"><label class="t">Reporting year</label><span id="fYear"></span></div>
+  <div class="fgroup"><label class="t">Stage</label><span id="fStage"></span></div>
+  <div class="fgroup"><label class="t">Size band</label><span id="fSize"></span></div>
+  <div class="fgroup"><label class="t">Sector</label><select class="sel" id="fSector"></select></div>
+  <div class="fgroup"><label class="t">Grades</label><select class="sel" id="fGlo"></select><span class="tag">to</span><select class="sel" id="fGhi"></select></div>
+  <button class="btn" id="resetBtn">Reset filters</button>
+  <span class="inview" id="inview"></span>
+</div>
+<main>
+  <section id="overview">
+    <h2>Overview</h2><p class="lead" id="headline"></p>
+    <div class="card callout reveal" id="aboutCard" hidden></div>
+    <div class="grid k4" id="kpis"></div>
+  </section>
+  <section id="recommendations">
+    <h2>SMART recommendations</h2>
+    <p class="lead">Specific, Measurable, Achievable, Relevant and Time-bound. Targets come from the results in this report; dates are proposed and start from model approval.</p>
+    <div class="recbar"><label class="t" style="font-size:12px;color:var(--ink-2);text-transform:uppercase">Priority</label><span id="fPrio"></span>
+      <select class="sel" id="fOwner"><option value="">All owners</option></select><span class="tag" id="recCount"></span></div>
+    <div class="recgrid" id="recGrid"></div>
+  </section>
+  <section id="provision">
+    <h2>The provision</h2>
+    <p class="lead" id="provLead"></p>
+    <div class="whatif card reveal">
+      <span><b>What-if</b> <span class="tag">ASSUMPTION</span></span>
+      <label>Exposure per company-year ($M) <input type="number" id="wExp" min="0.1" step="0.5"></label>
+      <label>LGD (loss given default, %) <input type="number" id="wLgd" min="1" max="100" step="0.1"></label>
+      <span id="wWeights"></span><span class="tag" id="wSum"></span>
+    </div>
+    <div class="grid c2" style="margin-top:14px">
+      <div class="card reveal"><h3>IFRS 9 ECL by reporting year and stage</h3><div class="sub">Stacked: stage 1 (12-month ECL) and stage 2 (lifetime ECL); diamonds = CECL</div><div class="chart" id="chYear"></div></div>
+      <div class="card reveal"><h3>ECL and coverage by grade</h3><div class="sub">Bars: IFRS 9 ECL; line: coverage (ECL / exposure)</div><div class="chart" id="chGrade"></div></div>
+    </div>
+    <div class="card reveal" style="margin-top:14px"><h3>By sector (filtered)</h3><div id="tSector"></div></div>
+  </section>
+  <section id="staging">
+    <h2>IFRS 9 staging: who is in stage 2, and does it catch the defaults?</h2>
+    <p class="lead" id="stageLead"></p>
+    <div class="grid k4" id="stageKpis"></div>
+    <div class="grid c2" style="margin-top:14px">
+      <div class="card reveal"><h3>Stage 2 by grade</h3><div class="sub">Share of company-years in stage 2 and next-12-month default rate by grade (filtered)</div><div class="chart" id="chStage"></div></div>
+      <div class="card reveal"><h3>SICR candidates on development 2010-2014</h3><div class="sub">Green zone = eligible under the frozen thresholds; outlined = champion</div><div class="chart" id="chSicr"></div></div>
+    </div>
+    <div class="card reveal" style="margin-top:14px"><h3>SICR rules on the 2015-2017 book (governance view - the rule is not changed)</h3><div id="tSicr"></div></div>
+  </section>
+  <section id="termstructure">
+    <h2>Lifetime PD term structure and back-test</h2>
+    <p class="lead" id="tsLead"></p>
+    <div class="tools"><span class="tag">Scenario shown</span><span id="fScn"></span></div>
+    <div class="grid c2">
+      <div class="card reveal"><h3>Cumulative PD by grade</h3><div class="sub">Log scale; solid = selected scenario, dashed = through-the-cycle</div><div class="chart tall" id="chTS"></div></div>
+      <div class="card reveal"><h3>Back-test on 2015-2017</h3><div class="sub">Observed vs expected cumulative defaults; black whisker = cycle-adjusted 95% interval around the expected value; green = observed inside, red = outside</div><div class="chart tall" id="chBT"></div></div>
+    </div>
+    <div class="card reveal" style="margin-top:14px"><h3>Back-test by grade at 2 and 3 years (monitoring)</h3><div id="tGBT"></div></div>
+  </section>
+  <section id="scenarios">
+    <h2>Credit-cycle scenarios</h2>
+    <p class="lead" id="scnLead"></p>
+    <div class="grid c2">
+      <div class="card reveal"><h3>The credit cycle in the dataset</h3><div class="sub">Implied systematic factor per year (Z &lt; 0 stressed); dashed = scenario factors</div><div class="chart" id="chCycle"></div></div>
+      <div class="card reveal"><h3>IFRS 9 ECL by scenario (filtered)</h3><div class="sub">Bars: each scenario at 100%; line: probability-weighted with the what-if weights</div><div class="chart" id="chScn"></div></div>
+    </div>
+  </section>
+  <section id="compare">
+    <h2>IFRS 9 vs CECL vs Basel regulatory expected loss</h2>
+    <p class="lead" id="capLead"></p>
+    <div class="grid k4" id="cmpKpis"></div>
+    <div class="card reveal" style="margin-top:14px"><h3>By reporting year (filtered, what-if applied)</h3><div class="chart" id="chCmp"></div></div>
+  </section>
+  <section id="sensitivity">
+    <h2>Sensitivities</h2>
+    <p class="lead">How much the probability-weighted IFRS 9 provision moves when one assumption changes (whole 2015-2017 book; from BP3_04).</p>
+    <div class="grid c2">
+      <div class="card reveal"><h3>Change vs the frozen setting</h3><div class="chart tall" id="chSens"></div></div>
+      <div class="card reveal"><h3>Sensitivity table</h3><div id="tSens"></div></div>
+    </div>
+  </section>
+  <section id="governance">
+    <h2>Governance</h2>
+    <p class="lead" id="govLead"></p>
+    <div class="card reveal"><h3>Frozen criteria on the test split</h3><div id="tCrit"></div></div>
+    <div class="grid c2" style="margin-top:14px">
+      <div class="card reveal"><h3>Findings register</h3><div class="tools"><select class="sel" id="fFindSev"><option value="">All severities</option></select><select class="sel" id="fFindStat"><option value="">All statuses</option></select></div><div id="tFind"></div></div>
+      <div class="card reveal"><h3>Model card</h3><div id="tCard"></div></div>
+    </div>
+    <div class="card reveal" style="margin-top:14px"><h3>Regulatory map</h3><div id="tReg"></div></div>
+  </section>
+  <section id="source">
+    <h2>Data source, definitions and limitations</h2>
+    <p class="lead" id="srcLead"></p>
+    <div class="card reveal"><h3 id="srcTitle"></h3><div id="tSource"></div></div>
+    <div class="grid c2" style="margin-top:14px" id="covGrid">
+      <div class="card reveal"><h3 id="covTitle"></h3><div class="sub" id="covNote"></div><div class="chart tall" id="chCov"></div></div>
+      <div class="card reveal"><h3>Coverage table</h3><div class="sub">Gold dataset, all years; click a column to sort</div><div id="tCov"></div></div>
+    </div>
+  </section>
+  <section id="data">
+    <h2>Data explorer</h2>
+    <p class="lead">Filtered 2015-2017 company-years, largest provision first (what-if applied). Click a column to sort; search any text.</p>
+    <div class="card"><div class="tools"><input id="search" placeholder="Search sector, grade, year..."><span class="tag" id="dataCount"></span></div><div id="tData"></div></div>
+  </section>
+</main>
+<footer id="footer"></footer>
+<div class="srcbar" id="srcBar" hidden><span id="srcBarTxt"></span><button class="linkbtn" id="srcBarBtn">Details</button></div>
+<dialog id="aboutDlg"><h3 id="dlgTitle"></h3><p id="dlgText"></p><div class="facts" id="dlgFacts"></div><p style="margin-top:14px"><button class="linkbtn" id="dlgGo">Open the full data-source section</button></p><form method="dialog" style="text-align:right"><button class="btn">Close</button></form></dialog>
+<script>/*__ECHARTS__*/</script>
+<script>
+const D = /*__DATA__*/;
+const $ = s => document.querySelector(s);
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const fmtPct = (x, d=1) => (x==null||isNaN(x)) ? "n/a" : (100*x).toFixed(d)+"%";
+const money = usd => { if(usd==null||isNaN(usd)) return "n/a"; const a=Math.abs(usd), s=usd<0?"-":""; return a>=1e9? s+"$"+(a/1e9).toFixed(2)+"B" : a>=1e6? s+"$"+(a/1e6).toFixed(1)+"M" : s+"$"+Math.round(a).toLocaleString(); };
+const R = D.rows, N = R.year.length, G = D.grades, NG = G.labels.length, SC = D.scenarios.names;
+const IDX = Array.from({length:N}, (_,i)=>i);
+const state = {year:new Set(D.domains.year), stage:new Set([1,2]), size:new Set(D.domains.size), sector:"", glo:1, ghi:NG,
+               exp:D.assumptions.exposure_musd, lgd:100*D.assumptions.lgd, w:Object.assign({}, D.scenarios.weights), scn:"weighted"};
+function filtered(){ return IDX.filter(i => state.year.has(R.year[i]) && state.stage.has(R.st[i]) && state.size.has(R.size[i]) && (!state.sector || R.sector[i]===state.sector) && R.g[i]>=state.glo && R.g[i]<=state.ghi); }
+const wsum = () => SC.reduce((a,s)=>a+(+state.w[s]||0),0);
+const scale = () => (state.exp/D.assumptions.exposure_musd)*((state.lgd/100)/D.assumptions.lgd);
+function ecl(i, kind){ const k=scale(), ws=wsum()||1; return k*SC.reduce((a,s)=>a+(+state.w[s]||0)/ws*R[kind+"_"+s][i],0); }   // kind: e12 | elf | cecl
+const ifrs9 = i => R.st[i]===2 ? ecl(i,"elf") : ecl(i,"e12");
+const charts = {};
+function mk(id){ const el=document.getElementById(id); if(charts[id]) charts[id].dispose(); charts[id]=echarts.init(el, null, {renderer:"canvas"}); return charts[id]; }
+function base(){ return {animationDuration:900, animationEasing:"cubicOut", textStyle:{fontFamily:'system-ui,-apple-system,"Segoe UI",sans-serif', color:css("--ink")},
+  grid:{left:64, right:52, top:40, bottom:48}, tooltip:{trigger:"axis", backgroundColor:css("--surface"), borderColor:css("--border"), textStyle:{color:css("--ink")}},
+  legend:{top:4, textStyle:{color:css("--ink-2")}}}; }
+const one = o => Object.assign(o, {legend:{show:false}});
+function ax(name, extra={}){ return Object.assign({name, nameLocation:"middle", nameGap:30, nameTextStyle:{color:css("--ink-2")}, axisLine:{lineStyle:{color:css("--axis")}},
+  axisLabel:{color:css("--ink-2")}, splitLine:{lineStyle:{color:css("--grid")}}}, extra); }
+const bar = (name, data, color, extra={}) => Object.assign({name, type:"bar", data, barMaxWidth:26, itemStyle:{color, borderRadius:[4,4,0,0]}}, extra);
+const line = (name, data, color, extra={}) => Object.assign({name, type:"line", data, smooth:false, symbol:"none", lineStyle:{width:2, color}, itemStyle:{color}}, extra);
+const SCOL = () => ({upside:css("--good"), baseline:css("--s1"), downside:css("--warning"), severe:css("--critical"), weighted:css("--ink"), ttc:css("--muted")});
+function tile(el, lab, val, note, fmt, tone){ const d=document.createElement("div"); d.className="card kpi reveal shown";
+  d.innerHTML=`<div class="lab">${lab}</div><div class="val" data-v="${val}">0</div><div class="note">${note||""}</div>`; el.appendChild(d);
+  const v=d.querySelector(".val"), t0=performance.now(), dur=900; const step=t=>{ const p=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-p,3); v.textContent=fmt(isNaN(val)?NaN:val*e); if(p<1) requestAnimationFrame(step); else v.textContent=fmt(val); }; requestAnimationFrame(step);
+  if(tone){ v.insertAdjacentHTML("afterend", statusTag(tone)); } }
+function statusTag(t){ const m={good:["var(--good)","✓","Pass"],warning:["var(--warning)","!","Watch"],critical:["var(--critical)","✕","Fail"]}[t]; return m?`<span class="status"><i style="background:${m[0]}">${m[1]}</i>${m[2]}</span>`:""; }
+// ---------- tables
+function table(el, cols, rows, opts={}){ let sortK=null, asc=true; const q=opts.search?opts.search():"";
+  const render=()=>{ let rs=rows.filter(r=>!q || cols.some(c=>String(r[c.k]??"").toLowerCase().includes(q)));
+    if(sortK!=null) rs=[...rs].sort((a,b)=>{const x=a[sortK],y=b[sortK]; return (x>y?1:x<y?-1:0)*(asc?1:-1);});
+    if(opts.limit) rs=rs.slice(0,opts.limit);
+    el.innerHTML=`<div class="tablewrap"><table class="dt"><thead><tr>${cols.map(c=>`<th data-k="${c.k}">${c.t}${sortK===c.k?(asc?" ▲":" ▼"):""}</th>`).join("")}</tr></thead><tbody>${
+      rs.map(r=>`<tr>${cols.map(c=>`<td>${c.f?c.f(r[c.k],r):(r[c.k]??"")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    el.querySelectorAll("th").forEach(th=>th.onclick=()=>{ const k=th.dataset.k; asc = sortK===k ? !asc : false; sortK=k; render(); }); };
+  render(); }
+const passCell = v => v===true||v==="True" ? statusTag("good") : (v===false||v==="False" ? statusTag("critical") : String(v));
+// ---------- header + static content
+function header(){ $("#title").textContent=D.title; $("#subtitle").textContent=D.subtitle;
+  const t=D.verdict_tone, col={good:"var(--good)",warning:"var(--warning)",critical:"var(--critical)"}[t]||"var(--muted)";
+  $("#verdict").innerHTML=`<span class="dot" style="background:${col}">${t==="good"?"✓":t==="critical"?"✕":"!"}</span>${D.verdict}`;
+  $("#meta").innerHTML=D.meta.map(m=>`<span class="chip">${m}</span>`).join(""); $("#headline").textContent=D.headline;
+  $("#capLead").textContent=D.capital_note;
+  $("#footer").innerHTML=D.footer.map(x=>`<div>${x}</div>`).join(""); dataSource(); recommendations(); }
+const esc = t => String(t??"").replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function recommendations(){ const RS=D.recommendations; if(!RS||!RS.length){ const s=document.getElementById("recommendations"); if(s) s.style.display="none"; const a=document.querySelector('nav.tabs a[href="#recommendations"]'); if(a) a.remove(); return; }
+  const PC={High:"var(--critical)",Medium:"var(--warning)",Low:"var(--s1)"}, SM=[["specific","S","Specific"],["measurable","M","Measurable"],["achievable","A","Achievable"],["relevant","R","Relevant"],["time_bound","T","Time-bound"]];
+  const prios=[...new Set(RS.map(r=>r.priority))], st=new Set(prios); const owners=[...new Set(RS.map(r=>r.owner).filter(Boolean))];
+  owners.forEach(o=>$("#fOwner").insertAdjacentHTML("beforeend",`<option>${esc(o)}</option>`));
+  const draw=()=>{ const ow=$("#fOwner").value, rs=RS.filter(r=>st.has(r.priority)&&(!ow||r.owner===ow));
+    $("#recCount").textContent=`${rs.length} of ${RS.length} shown`;
+    $("#recGrid").innerHTML=rs.map((r,i)=>`<div class="card rec" style="--pc:${PC[r.priority]||"var(--muted)"};animation:rise .5s ease ${i*0.06}s both">
+      <div class="top"><span class="rid">${esc(r.id)}</span><h4>${esc(r.title)}</h4><span class="prio" style="background:${PC[r.priority]||"var(--muted)"}">${esc(r.priority)}</span></div>
+      <div class="smart">${SM.map(([k,l,n])=>`<span class="ltr">${l}</span><span class="nm">${n}</span><span class="tx">${esc(r[k])}</span>`).join("")}</div>
+      <div class="foot">${r.owner?`<span class="chip" style="background:var(--surface-2);border-color:var(--border)">Owner: ${esc(r.owner)}</span>`:""}${r.deadline?`<span class="chip" style="background:var(--surface-2);border-color:var(--border)">Deadline: ${esc(r.deadline)}</span>`:""}${r.evidence?`<span>Evidence: ${esc(r.evidence)}</span>`:""}</div></div>`).join(""); };
+  const fp=$("#fPrio"); fp.innerHTML=prios.map(p=>`<span class="pill on" data-p="${esc(p)}">${esc(p)}</span>`).join("");
+  fp.querySelectorAll(".pill").forEach(el=>el.onclick=()=>{ const p=el.dataset.p; if(st.has(p)&&st.size>1){st.delete(p);el.classList.remove("on");} else {st.add(p);el.classList.add("on");} draw(); });
+  $("#fOwner").onchange=draw; draw(); }
+function dataSource(){ const S=D.data_source; if(!S){ ["#aboutBtn","#source"].forEach(q=>{const e=$(q); if(e) e.style.display="none";}); const a=document.querySelector('nav.tabs a[href="#source"]'); if(a) a.remove(); return; }
+  const facts=S.facts.map(f=>`<div class="fact"><div class="l">${esc(f.label)}</div><div class="v">${esc(f.value)}</div></div>`).join("");
+  $("#srcLine").innerHTML=`<span class="chip">&#9432;&nbsp;${esc(S.footer)}</span>`;
+  const ac=$("#aboutCard"); ac.hidden=false; ac.innerHTML=`<h3>&#9432; ${esc(S.about_title)}</h3><p>${esc(S.about)}</p><div class="facts">${facts}</div><p style="margin:10px 0 0"><a class="linkbtn" href="#source">Full source, definitions and limitations &rarr;</a></p>`;
+  $("#srcBarTxt").textContent=S.footer; $("#srcBar").hidden=false;
+  $("#dlgTitle").textContent=S.about_title; $("#dlgText").textContent=S.about; $("#dlgFacts").innerHTML=facts;
+  const dlg=$("#aboutDlg"), open=()=>dlg.showModal?dlg.showModal():dlg.setAttribute("open",""); $("#aboutBtn").onclick=open; $("#srcBarBtn").onclick=open;
+  $("#dlgGo").onclick=()=>{ dlg.close(); location.hash="#source"; document.getElementById("source").scrollIntoView({behavior:"smooth"}); };
+  $("#srcTitle").textContent=S.appendix_title; $("#srcLead").textContent=S.about;
+  table($("#tSource"), [{k:S.table.cols[0],t:"Item"},{k:S.table.cols[1],t:"Detail",f:v=>esc(v)}], S.table.rows);
+  $("#tSource").querySelector("table").classList.add("kv"); $("#tSource").querySelector(".tablewrap").style.maxHeight="none";
+  if(S.coverage){ $("#covTitle").textContent=S.coverage_title; $("#covNote").textContent=S.coverage_note;
+    table($("#tCov"), S.coverage.cols.map(c=>({k:c,t:c})), S.coverage.rows); } else $("#covGrid").style.display="none"; }
+
+function staticTables(){
+  table($("#tCrit"), D.tables.criteria.cols.map(c=>({k:c,t:c,f:c==="pass"?passCell:null})), D.tables.criteria.rows);
+  table($("#tCard"), [{k:"item",t:"Item"},{k:"value",t:"Value"}], D.tables.model_card.rows);
+  table($("#tReg"), D.tables.regulatory.cols.map(c=>({k:c,t:c})), D.tables.regulatory.rows);
+  const yesNo=v=>(v===true||v==="True")?`<span class="status"><i style="background:var(--good)">&#9733;</i>Champion</span>`:"";
+  const fmtCol=c=>(["ecl_ifrs9","cecl","ecl","realised_loss","reg_el"].includes(c)? money : (c==="champion"? yesNo : (c==="rejected_99"? (v=>(v===true||v==="True")?statusTag("critical"):statusTag("good")) : null)));
+  table($("#tSicr"), D.tables.sicr_book.cols.map(c=>({k:c,t:c,f:fmtCol(c)})), D.tables.sicr_book.rows);
+  table($("#tGBT"), D.tables.grade_bt.cols.map(c=>({k:c,t:c,f:fmtCol(c)})), D.tables.grade_bt.rows);
+  table($("#tSens"), D.tables.sens.cols.map(c=>({k:c,t:c,f:fmtCol(c)})), D.tables.sens.rows);
+  const F=D.tables.findings; ["severity","status"].forEach((k,j)=>{ const sel=j?$("#fFindStat"):$("#fFindSev"); [...new Set(F.rows.map(r=>r[k]))].forEach(v=>sel.insertAdjacentHTML("beforeend",`<option>${esc(v)}</option>`)); });
+  const fr=()=>table($("#tFind"), F.cols.map(c=>({k:c,t:c,f:v=>esc(v)})), F.rows.filter(r=>(!$("#fFindSev").value||r.severity===$("#fFindSev").value)&&(!$("#fFindStat").value||r.status===$("#fFindStat").value)));
+  $("#fFindSev").onchange=fr; $("#fFindStat").onchange=fr; fr();
+  Object.entries(D.leads).forEach(([k,v])=>{ const el=$("#"+k); if(el) el.textContent=v; }); }
+function staticCharts(){
+  const C=SCOL(), T=D.term, H=T.horizons;
+  // term structure (scenario toggle)
+  const sel=state.scn, cur= sel==="weighted"? T.weighted : (sel==="ttc"? T.ttc : T.scn[sel]);
+  const pal=n=>`hsl(${210-170*n/Math.max(NG-1,1)},65%,${document.documentElement.getAttribute("data-theme")==="dark"?62:45}%)`;
+  mk("chTS").setOption(Object.assign(base(),{grid:{left:64,right:70,top:40,bottom:48},tooltip:{trigger:"item",formatter:p=>`${p.seriesName}, ${p.name}-year: ${p.value[1].toFixed(3)}%`},
+    xAxis:ax("horizon (years)",{type:"value",min:1,max:H,minInterval:1}), yAxis:ax("cumulative PD (%), log",{type:"log",min:Math.pow(10,Math.floor(Math.log10(Math.max(1e-4,100*Math.min(...T.ttc.map(r=>r[0]),...cur.map(r=>r[0])))))),nameGap:44}),
+    series:G.labels.flatMap((l,j)=>[{name:l,type:"line",data:H_ARR.map(h=>[h,+(100*cur[j][h-1]).toFixed(4)]),symbol:"circle",symbolSize:5,lineStyle:{width:2,color:pal(j)},itemStyle:{color:pal(j)},
+      endLabel:{show:true,formatter:l,color:pal(j),fontSize:10}},
+      {name:l+" TTC",type:"line",data:H_ARR.map(h=>[h,+(100*T.ttc[j][h-1]).toFixed(4)]),symbol:"none",lineStyle:{width:1,type:"dashed",color:pal(j),opacity:.6},tooltip:{show:false}}]), legend:{show:false}}));
+  const B=D.backtest;
+  mk("chBT").setOption(Object.assign(base(),{xAxis:ax("",{type:"category",data:B.map(b=>`${b.horizon}-year (${b.cohorts})`)}), yAxis:ax("cumulative defaults",{nameGap:40}),
+    series:[bar("expected (through-the-cycle)",B.map(b=>b.expected_ttc),css("--s1")), bar("observed",B.map(b=>({value:b.defaults,itemStyle:{color:b.inside?css("--good"):css("--critical"),borderRadius:[4,4,0,0]}})),css("--good")),
+      {name:"95% interval",type:"custom",renderItem:(p,api)=>{const j=api.value(0), a=api.coord([j,api.value(1)]), b=api.coord([j,api.value(2)]), o=-api.size([1,0])[0]*0.13; return {type:"group",children:[{type:"line",shape:{x1:a[0]+o,y1:a[1],x2:b[0]+o,y2:b[1]},style:{stroke:css("--ink"),lineWidth:2}},{type:"line",shape:{x1:a[0]+o-6,y1:a[1],x2:a[0]+o+6,y2:a[1]},style:{stroke:css("--ink"),lineWidth:2}},{type:"line",shape:{x1:b[0]+o-6,y1:b[1],x2:b[0]+o+6,y2:b[1]},style:{stroke:css("--ink"),lineWidth:2}}]};},
+       data:B.map((b,j)=>[j,b.lo,b.hi]),z:10,itemStyle:{color:css("--ink")},tooltip:{show:false}}]}));
+  const Y=D.cycle;
+  mk("chCycle").setOption(Object.assign(base(),{grid:{left:56,right:84,top:34,bottom:44},xAxis:ax("year",{type:"category",data:Y.years.map(String)}), yAxis:ax("Z"),
+    series:[bar("implied Z",Y.z.map(v=>({value:+v.toFixed(3),itemStyle:{color:v<0?css("--critical"):css("--good"),borderRadius:[4,4,0,0]}})),css("--s1"),
+      {markLine:{symbol:"none",data:SC.map(s=>({yAxis:+D.scenarios.z[s].toFixed(3),lineStyle:{type:"dashed",color:C[s]},label:{formatter:s,position:"end",color:C[s]}}))}})]}));
+  const S=D.sicr_dev, st=D.static;
+  mk("chSicr").setOption(Object.assign(base(),{tooltip:{trigger:"item",formatter:p=>{const r=S[p.dataIndex]; return `${r.sicr_rule}<br>stage-2 share ${fmtPct(r.stage2_share,1)}<br>defaults caught ${fmtPct(r.default_capture,1)}<br>DR ratio ${r.dr_ratio}x`;}},
+    xAxis:ax("stage-2 share of exposures (%)",{type:"value",min:0,max:Math.max(40,Math.ceil(100*Math.max(...S.map(r=>r.stage2_share))/5)*5+5)}), yAxis:ax("share of next-year defaults caught (%)",{min:0,max:100,nameGap:40}),
+    series:[{type:"scatter",data:S.map(r=>[+(100*r.stage2_share).toFixed(2),+(100*r.default_capture).toFixed(1)]),symbolSize:p=>16,
+      itemStyle:{color:p=>S[p.dataIndex].champion?css("--critical"):css("--s1"),borderColor:css("--ink"),borderWidth:p=>S[p.dataIndex].champion?2.5:0},
+      label:{show:true,position:"right",formatter:p=>S[p.dataIndex].sicr_rule,color:css("--ink-2"),fontSize:11},
+      markArea:{silent:true,itemStyle:{color:css("--good"),opacity:.12},data:[[{xAxis:0,yAxis:100*st.min_capture},{xAxis:100*st.max_share,yAxis:100}]]}}],legend:{show:false}}));
+  const SE=D.sens;
+  mk("chSens").setOption(one(Object.assign(base(),{grid:{left:230,right:40,top:20,bottom:40},tooltip:{trigger:"item",formatter:p=>`${p.name}: ${p.value>0?"+":""}${p.value}%`},
+    xAxis:ax("change in IFRS 9 ECL (%)",{type:"value"}), yAxis:{type:"category",data:SE.map(s=>s.sensitivity),axisLabel:{color:css("--ink-2"),fontSize:11},inverse:true},
+    series:[{type:"bar",data:SE.map(s=>({value:s.change,itemStyle:{color:s.change>0?css("--critical"):css("--good"),borderRadius:4}})),barMaxWidth:16,label:{show:true,position:"right",formatter:p=>(p.value>0?"+":"")+p.value+"%",color:css("--ink-2")}}]})));
+  const S0=D.data_source;
+  if(S0 && S0.coverage_chart){ const k=S0.coverage_chart, c0=mk("chCov"), n=k.labels.length;
+    c0.setOption(one(Object.assign(base(),{grid:{left:170,right:44,top:10,bottom:40}, tooltip:{trigger:"item", formatter:p=>`${p.name}<br>${p.value.toLocaleString()} ${k.unit}`},
+      xAxis:ax(k.unit,{type:"value"}), yAxis:{type:"category",data:[...k.labels].reverse(),axisLabel:{color:css("--ink-2")}},
+      series:[{name:k.unit,type:"bar",barMaxWidth:22,data:[...k.values].reverse().map((v,i)=>({value:v,itemStyle:{color:k.labels[n-1-i]===k.highlight?css("--s2"):css("--s1"),borderRadius:[0,4,4,0]}})),
+        label:{show:true,position:"right",color:css("--ink-2"),formatter:p=>p.value.toLocaleString()}}]}))); }
+}
+const H_ARR = Array.from({length:D.term.horizons},(_,k)=>k+1);
+function update(){
+  const ix=filtered(), n=ix.length, E=state.exp*1e6, k=scale();
+  const y=ix.reduce((a,i)=>a+R.y[i],0), s2=ix.filter(i=>R.st[i]===2), y2=s2.reduce((a,i)=>a+R.y[i],0), s1n=n-s2.length;
+  const tot=ix.reduce((a,i)=>a+ifrs9(i),0), cecl=ix.reduce((a,i)=>a+ecl(i,"cecl"),0), reg=ix.reduce((a,i)=>a+G.pdr[R.g[i]-1]*(state.lgd/100)*E,0);
+  const ws=wsum(); $("#wSum").textContent=`weights sum ${(100*ws).toFixed(0)}%`+(Math.abs(ws-1)>1e-9?" (normalised)":"");
+  $("#inview").textContent=`${n.toLocaleString()} company-years · ${money(n*E)} exposure in view`;
+  const K=$("#kpis"); K.innerHTML="";
+  const ny=Math.max(1,new Set(ix.map(i=>R.year[i])).size), dates=ny===1?"1 reporting date":`average of ${ny} reporting dates`;
+  tile(K,"IFRS 9 ECL, average reporting date",tot/ny,`${dates}; coverage ${fmtPct(tot/Math.max(1,n*E),2)} of ${money(n*E/ny)}`,money);
+  tile(K,"CECL ECL, average reporting date",cecl/ny,`${tot? (cecl/tot).toFixed(2):"n/a"}x IFRS 9 (lifetime on every exposure)`,money);
+  tile(K,"Stage-2 share",n? s2.length/n:NaN,`frozen cap ${fmtPct(D.static.max_share,0)}`,v=>fmtPct(v,1), n?(s2.length/n<=D.static.max_share?"good":"critical"):null);
+  tile(K,"Defaults caught in stage 2",y? y2/y:NaN,`${y2} of ${y} next-year defaults; floor ${fmtPct(D.static.min_capture,0)}`,v=>fmtPct(v,1), y?(y2/y>=D.static.min_capture?"good":"critical"):null);
+  const dr2=s2.length? y2/s2.length:NaN, dr1=s1n? (y-y2)/s1n:NaN;
+  tile(K,"Stage-2 vs stage-1 default rate",dr1>0? dr2/dr1:NaN,`${fmtPct(dr2,2)} vs ${fmtPct(dr1,3)}; floor ${D.static.min_ratio}x`,v=>isNaN(v)?"n/a":v.toFixed(1)+"x", dr1>0?(dr2/dr1>=D.static.min_ratio?"good":"critical"):null);
+  tile(K,"Basel regulatory EL, average reporting date",reg/ny,`provision ${tot>=reg?"exceeds":"is below"} it by ${money(Math.abs(tot-reg)/ny)}`,money);
+  const bt=D.backtest||[], bin=bt.filter(b=>b.inside).length, b3=bt[bt.length-1];
+  tile(K,"Back-tests inside 95% interval",bin,b3?`${b3.defaults} defaults vs ${b3.expected_ttc} expected over the longest horizon`:"",v=>`${Math.round(v)} of ${bt.length}`, bt.length?(bin===bt.length?"good":"critical"):null);
+  tile(K,"Frozen criteria met",D.static.criteria_met,`on the test split`,v=>`${Math.round(v)} of ${D.static.criteria_total}`, D.static.criteria_met===D.static.criteria_total?"good":"warning");
+  // provision by year and stage
+  const yrs=[...state.year].sort(), s1y=yrs.map(yr=>ix.filter(i=>R.year[i]===yr&&R.st[i]===1).reduce((a,i)=>a+ifrs9(i),0)), s2y=yrs.map(yr=>ix.filter(i=>R.year[i]===yr&&R.st[i]===2).reduce((a,i)=>a+ifrs9(i),0));
+  const cy=yrs.map(yr=>ix.filter(i=>R.year[i]===yr).reduce((a,i)=>a+ecl(i,"cecl"),0)), ry=yrs.map(yr=>ix.filter(i=>R.year[i]===yr).reduce((a,i)=>a+G.pdr[R.g[i]-1]*(state.lgd/100)*E,0));
+  mk("chYear").setOption(Object.assign(base(),{tooltip:{trigger:"axis",valueFormatter:v=>"$"+v+"M"},xAxis:ax("reporting year",{type:"category",data:yrs.map(String)}), yAxis:ax("$M",{nameGap:44}),
+    series:[bar("stage 1",s1y.map(v=>+(v/1e6).toFixed(1)),css("--s1"),{stack:"s",itemStyle:{color:css("--s1"),borderRadius:0}}), bar("stage 2",s2y.map(v=>+(v/1e6).toFixed(1)),css("--critical"),{stack:"s"}),
+      {name:"CECL",type:"scatter",symbol:"diamond",symbolSize:14,data:cy.map(v=>+(v/1e6).toFixed(1)),itemStyle:{color:css("--ink")}}]}));
+  const gE=G.labels.map((_,j)=>ix.filter(i=>R.g[i]===j+1).reduce((a,i)=>a+ifrs9(i),0)), gN=G.labels.map((_,j)=>ix.filter(i=>R.g[i]===j+1).length);
+  mk("chGrade").setOption(Object.assign(base(),{xAxis:ax("grade",{type:"category",data:G.labels}), yAxis:[ax("IFRS 9 ECL ($M)",{nameGap:44}),ax("coverage (%)",{splitLine:{show:false}})],
+    series:[bar("ECL ($M)",gE.map(v=>+(v/1e6).toFixed(2)),css("--s1")), line("coverage (%)",gE.map((v,j)=>gN[j]? +(100*v/(gN[j]*E)).toFixed(3):null),css("--critical"),{yAxisIndex:1,symbol:"circle",symbolSize:6})]}));
+  const secs=[...new Set(ix.map(i=>R.sector[i]))].map(sc=>{ const j=ix.filter(i=>R.sector[i]===sc), e=j.reduce((a,i)=>a+ifrs9(i),0); return {sector:sc, company_years:j.length, stage2_share:j.length? (100*j.filter(i=>R.st[i]===2).length/j.length).toFixed(1)+"%":"", ecl_ifrs9:money(e), coverage:fmtPct(e/Math.max(1,j.length*E),3), defaults_12m:j.reduce((a,i)=>a+R.y[i],0), _e:e}; }).sort((a,b)=>b._e-a._e);
+  table($("#tSector"),[{k:"sector",t:"Sector"},{k:"company_years",t:"Company-years"},{k:"stage2_share",t:"Stage-2 share"},{k:"ecl_ifrs9",t:"IFRS 9 ECL"},{k:"coverage",t:"Coverage"},{k:"defaults_12m",t:"Next-year defaults"}], secs);
+  // staging
+  const SK=$("#stageKpis"); SK.innerHTML="";
+  tile(SK,"Stage 1",s1n,`${fmtPct(n? s1n/n:NaN,1)} of company-years; default rate ${fmtPct(dr1,3)}`,v=>Math.round(v).toLocaleString());
+  tile(SK,"Stage 2",s2.length,`${fmtPct(n? s2.length/n:NaN,1)}; default rate ${fmtPct(dr2,2)}`,v=>Math.round(v).toLocaleString());
+  tile(SK,"Next-year defaults in stage 2",y2,`of ${y}`,v=>Math.round(v).toString());
+  tile(SK,"Coverage stage 1 / stage 2",s2.length&&s1n? (s2.reduce((a,i)=>a+ifrs9(i),0)/(s2.length*E)):NaN,`stage 1 ${fmtPct(s1n? ix.filter(i=>R.st[i]===1).reduce((a,i)=>a+ifrs9(i),0)/(s1n*E):NaN,3)}; stage 3 = LGD ${state.lgd.toFixed(1)}%`,v=>fmtPct(v,2));
+  const gs2=G.labels.map((_,j)=>gN[j]? +(100*ix.filter(i=>R.g[i]===j+1&&R.st[i]===2).length/gN[j]).toFixed(1):null), gdr=G.labels.map((_,j)=>gN[j]? +(100*ix.filter(i=>R.g[i]===j+1).reduce((a,i)=>a+R.y[i],0)/gN[j]).toFixed(2):null);
+  mk("chStage").setOption(Object.assign(base(),{xAxis:ax("grade",{type:"category",data:G.labels}), yAxis:[ax("stage-2 share (%)",{max:100}),ax("next-year default rate (%)",{splitLine:{show:false}})],
+    series:[bar("stage-2 share",gs2,css("--warning")), line("default rate",gdr,css("--critical"),{yAxisIndex:1,symbol:"circle",symbolSize:6})]}));
+  // scenarios
+  const C=SCOL(), sE=SC.map(s=>ix.reduce((a,i)=>a+k*(R.st[i]===2? R["elf_"+s][i]:R["e12_"+s][i]),0));
+  mk("chScn").setOption(one(Object.assign(base(),{xAxis:ax("",{type:"category",data:SC.map(s=>`${s} (${(100*(+state.w[s]||0)/(ws||1)).toFixed(0)}%)`)}), yAxis:ax("$M",{nameGap:44}),
+    series:[bar("ECL",sE.map((v,j)=>({value:+(v/1e6).toFixed(1),itemStyle:{color:C[SC[j]],borderRadius:[4,4,0,0]}})),css("--s1"),
+      {markLine:{symbol:"none",lineStyle:{type:"dashed",color:css("--ink")},label:{formatter:"weighted "+money(tot),position:"insideStartTop",color:css("--ink-2")},data:[{yAxis:+(tot/1e6).toFixed(1)}]}})]})));
+  // compare
+  const CK=$("#cmpKpis"); CK.innerHTML="";
+  tile(CK,"IFRS 9 ECL",tot,"probability-weighted, discounted",money); tile(CK,"CECL ECL",cecl,"lifetime on every exposure, undiscounted",money);
+  tile(CK,"Basel regulatory EL",reg,"regulatory grade PD x LGD x exposure",money); tile(CK,"Provision minus regulatory EL",tot-reg,tot>=reg?"excess (Tier 2 eligible within limits)":"shortfall (deducted from CET1)",money);
+  mk("chCmp").setOption(Object.assign(base(),{tooltip:{trigger:"axis",valueFormatter:v=>"$"+v+"M"},xAxis:ax("reporting year",{type:"category",data:yrs.map(String)}), yAxis:ax("$M",{nameGap:44}),
+    series:[bar("IFRS 9",yrs.map((_,j)=>+((s1y[j]+s2y[j])/1e6).toFixed(1)),css("--s1")), bar("CECL",cy.map(v=>+(v/1e6).toFixed(1)),css("--s2")), bar("Basel EL",ry.map(v=>+(v/1e6).toFixed(1)),css("--warning"))]}));
+  // data explorer
+  const q=($("#search").value||"").toLowerCase();
+  const rows=[...ix].map(i=>({i,e:ifrs9(i)})).sort((a,b)=>b.e-a.e).map((o,kk)=>{const i=o.i; return {row:kk+1,year:R.year[i],sector:R.sector[i],size:R.size[i],grade:G.labels[R.g[i]-1],orig:G.labels[R.g0[i]-1],stage:R.st[i],e12:ecl(i,"e12"),elf:ecl(i,"elf"),eif:o.e,cecl:ecl(i,"cecl"),y:R.y[i]};});
+  table($("#tData"),[{k:"row",t:"#"},{k:"year",t:"Year"},{k:"sector",t:"Sector"},{k:"size",t:"Size"},{k:"grade",t:"Grade"},{k:"orig",t:"Grade at origination"},{k:"stage",t:"Stage"},
+    {k:"e12",t:"12-month ECL",f:money},{k:"elf",t:"Lifetime ECL",f:money},{k:"eif",t:"IFRS 9 ECL",f:money},{k:"cecl",t:"CECL",f:money},{k:"y",t:"Defaulted next year",f:v=>v?statusTag("critical").replace("Fail","Yes"):"No"}],
+    rows,{search:()=>q, limit:300});
+  $("#dataCount").textContent=`showing up to 300 of ${rows.length.toLocaleString()}`;
+}
+function pills(el, dom, set, lab=v=>v){ el.innerHTML=""; dom.forEach(v=>{ const b=document.createElement("span"); b.className="pill on"; b.textContent=lab(v); b.onclick=()=>{ if(set.has(v)){ if(set.size>1){set.delete(v); b.classList.remove("on");} } else {set.add(v); b.classList.add("on");} update(); }; el.appendChild(b); }); }
+function filters(){ pills($("#fYear"),D.domains.year,state.year); pills($("#fStage"),[1,2],state.stage,v=>"Stage "+v); pills($("#fSize"),D.domains.size,state.size);
+  const s=$("#fSector"); s.innerHTML=`<option value="">All sectors</option>`+D.domains.sector.map(v=>`<option value="${esc(v)}">${esc(v)}</option>`).join(""); s.value=state.sector; s.onchange=()=>{state.sector=s.value; update();};
+  const opts=G.labels.map((l,j)=>`<option value="${j+1}">${l}</option>`).join(""); $("#fGlo").innerHTML=opts; $("#fGhi").innerHTML=opts; $("#fGlo").value=state.glo; $("#fGhi").value=state.ghi;
+  $("#fGlo").onchange=e=>{state.glo=+e.target.value; if(state.glo>state.ghi){state.ghi=state.glo; $("#fGhi").value=state.ghi;} update();};
+  $("#fGhi").onchange=e=>{state.ghi=+e.target.value; if(state.ghi<state.glo){state.glo=state.ghi; $("#fGlo").value=state.glo;} update();};
+  $("#wExp").value=state.exp; $("#wLgd").value=+state.lgd.toFixed(1);
+  $("#wExp").oninput=e=>{const v=parseFloat(e.target.value); if(!isNaN(v)&&v>0){state.exp=v; update();}}; $("#wLgd").oninput=e=>{const v=parseFloat(e.target.value); if(!isNaN(v)&&v>0){state.lgd=v; update();}};
+  $("#wWeights").innerHTML=SC.map(sc=>`<label>${sc} weight (%) <input type="number" id="w_${sc}" min="0" max="100" step="5" value="${(100*state.w[sc]).toFixed(0)}"></label>`).join("");
+  SC.forEach(sc=>{ $("#w_"+sc).oninput=e=>{const v=parseFloat(e.target.value); if(!isNaN(v)&&v>=0){state.w[sc]=v/100; update();}}; });
+  const fs=$("#fScn"); const opt=["weighted","ttc"].concat(SC); fs.innerHTML=opt.map(o=>`<span class="pill${o===state.scn?" on":""}" data-s="${o}">${o==="ttc"?"through-the-cycle":o}</span>`).join("");
+  fs.querySelectorAll(".pill").forEach(el=>el.onclick=()=>{ state.scn=el.dataset.s; fs.querySelectorAll(".pill").forEach(x=>x.classList.toggle("on",x===el)); staticCharts(); });
+  $("#search").oninput=()=>update();
+  $("#resetBtn").onclick=()=>{ state.year=new Set(D.domains.year); state.stage=new Set([1,2]); state.size=new Set(D.domains.size); state.sector=""; state.glo=1; state.ghi=NG;
+    state.exp=D.assumptions.exposure_musd; state.lgd=100*D.assumptions.lgd; state.w=Object.assign({}, D.scenarios.weights); filters(); update(); }; }
+function theme(t){ document.documentElement.setAttribute("data-theme",t); $("#themeBtn").textContent = t==="dark"?"Light theme":"Dark theme"; staticCharts(); update(); }
+$("#themeBtn").onclick=()=>theme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark");
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("shown"); io.unobserve(e.target);} }),{threshold:.08});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+const secs=[...document.querySelectorAll("main section")], links=[...document.querySelectorAll("nav.tabs a")];
+window.addEventListener("scroll",()=>{ let cur=secs[0].id; secs.forEach(s=>{ if(s.getBoundingClientRect().top<140) cur=s.id; }); links.forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+cur)); },{passive:true});
+window.addEventListener("resize",()=>Object.values(charts).forEach(c=>c.resize()));
+header(); staticTables(); filters();
+theme(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+</script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+{
+  "notebook": "BP4_03_validation_deployment",
+  "verdict": "VALIDATION FINDINGS - GOVERNANCE DECISION REQUIRED (2 frozen criterion/criteria failed)",
+  "validated": false,
+  "generated_at_utc": "2026-12-21T06:16:16+00:00",
+  "policy_sha256": "a1afaf00a2a339d5d443e5b5644d6c19f892304b66c57b2cfa1d891971feda10",
+  "model_sha256": "44c9fcce10eca6ef2ba9e3aed0b8e2f6e53453462b81b2be2d13025cf4baff91",
+  "content_sha256": "71a81aa8bb9c6a6731a0f57520738a0a5e73341efc6e5e654ff52a9a0c20a7f8",
+  "scores_fingerprint": "a769453cec3fcd4af07556f25794a659a606b057ce5495f4202ef3caa2c2cfae",
+  "champion": "lightgbm",
+  "test_reused": false,
+  "integrity": true,
+  "rows": 9504,
+  "defaults_1y": 82,
+  "defaults_second_year": 47,
+  "alert_share": 0.13352272727272727,
+  "lift": {
+    "lift": 23.073286052009458,
+    "lo": 14.29854512884529,
+    "hi": 42.50298741217797,
+    "n_boot_valid": 2000,
+    "clusters": 3640
+  },
+  "capture": 0.7804878048780488,
+  "lift_outside_watch_list": {
+    "lift": 9.590755735492577,
+    "lo": 2.9341186544072797,
+    "hi": 22.803323959829648,
+    "n_boot_valid": 2000,
+    "clusters": 3435
+  },
+  "new_defaulters_beyond_watch_list": 7,
+  "watch_list": {
+    "share": 0.09743265993265993,
+    "capture": 0.7560975609756098
+  },
+  "same_volume_capture": 0.6951219512195121,
+  "lead": {
+    "lift": {
+      "lift": 11.525641025641026,
+      "lo": 6.418711579047398,
+      "hi": 22.671773944994044,
+      "n_boot_valid": 2000,
+      "clusters": 3533
+    },
+    "capture": 0.6595744680851063,
+    "watch_list_capture": 0.5957446808510638
+  },
+  "tier_rates": {
+    "Red": 0.12260536398467432,
+    "Amber": 0.03864734299516908,
+    "Watch": 0.026936026936026935,
+    "None": 0.002185792349726776
+  },
+  "psi": 0.026875836278743417,
+  "alert_share_by_year": {
+    "2015": 15.5,
+    "2016": 13.23,
+    "2017": 11.1
+  },
+  "criteria": [
+    {
+      "area": "Discrimination",
+      "criterion": "Alert lift >= 3x with 95% lower bound > 1",
+      "pass": true,
+      "result": "23.07 (14.30-42.50)"
+    },
+    {
+      "area": "Discrimination",
+      "criterion": "Next-year defaults caught >= 50%",
+      "pass": true,
+      "result": "78.0%"
+    },
+    {
+      "area": "Value added",
+      "criterion": "Lift outside the BP2 watch list: 95% lower bound > 1",
+      "pass": true,
+      "result": "9.59 (2.93-22.80)"
+    },
+    {
+      "area": "Value added",
+      "criterion": "Capture at the watch list's own volume >= the watch list",
+      "pass": false,
+      "result": "69.5% vs 75.6%"
+    },
+    {
+      "area": "Lead time",
+      "criterion": "Second-year default lift >= 2x with 95% lower bound > 1",
+      "pass": true,
+      "result": "11.53 (6.42-22.67)"
+    },
+    {
+      "area": "Tiers",
+      "criterion": "Default rate Red > Amber > Watch > no alert",
+      "pass": true,
+      "result": "12.26% > 3.86% > 2.69% > 0.22%"
+    },
+    {
+      "area": "Stability",
+      "criterion": "Score PSI development -> test <= 0.25",
+      "pass": true,
+      "result": "0.027"
+    },
+    {
+      "area": "Alert volume",
+      "criterion": "Alert share <= 12% in every test year",
+      "pass": false,
+      "result": "2015 15.5%, 2016 13.2%, 2017 11.1%"
+    },
+    {
+      "area": "Operations",
+      "criterion": "Alert latency p95 <= 50 ms",
+      "pass": true,
+      "result": "33.49 ms"
+    },
+    {
+      "area": "Operations",
+      "criterion": "Service = notebook (scores and tiers)",
+      "pass": true,
+      "result": "0.0e+00, 0 tier mismatches"
+    }
+  ],
+  "failed_criteria": [
+    "Capture at the watch list's own volume >= the watch list",
+    "Alert share <= 12% in every test year"
+  ],
+  "service": {
+    "latency_ms_p50": 28.70780002558604,
+    "latency_ms_p95": 33.48868003231473,
+    "latency_ms_p99": 35.06320102256723,
+    "batch_ms_per_obligor": 0.255042697800898,
+    "score_parity_max_abs": 0.0,
+    "tier_mismatches": 0,
+    "missing_input_rejected_422": true,
+    "health": "ok"
+  },
+  "open_findings": [
+    "F-BP4-100",
+    "F-BP4-101"
+  ],
+  "timing_s": [
+    {
+      "section": "1 entry checks",
+      "seconds": 1.22
+    },
+    {
+      "section": "2 open test split",
+      "seconds": 0.209
+    },
+    {
+      "section": "3 alert performance",
+      "seconds": 2.505
+    },
+    {
+      "section": "4 stability",
+      "seconds": 2.958
+    },
+    {
+      "section": "5 service self-test",
+      "seconds": 12.256
+    },
+    {
+      "section": "6 verdict",
+      "seconds": 0.027
+    },
+    {
+      "section": "7 monitoring",
+      "seconds": 0.037
+    },
+    {
+      "section": "8 reports",
+      "seconds": 1.198
+    }
+  ],
+  "outputs": [
+    "BP4_Corporate_Early_Warning_System\\reports\\excel\\BP4_03_Validation.xlsx",
+    "BP4_Corporate_Early_Warning_System\\reports\\word\\BP4_03_Validation_Report.docx",
+    "BP4_Corporate_Early_Warning_System\\reports\\charts\\BP4_03_default_rate_by_tier.png",
+    "BP4_Corporate_Early_Warning_System\\reports\\charts\\BP4_03_alerts_vs_watch_list.png",
+    "BP4_Corporate_Early_Warning_System\\reports\\charts\\BP4_03_alert_volume_by_year.png"
+  ]
+}

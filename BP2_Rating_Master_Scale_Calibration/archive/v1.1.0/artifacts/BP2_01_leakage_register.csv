@@ -1,0 +1,6 @@
+notebook,may read,may NOT read / do,purpose
+BP2_01,"BP1 summaries, out-of-fold deciles, Gold population counts",any test-split outcome or BP1 test results,criteria frozen blind to test
+BP2_02,"development rows 1999-2014 (BP1 feature cache), BP1 champion spec",test split (2015-2017) - not loaded,scale designed and estimated on out-of-fold PDs only
+BP2_02,"estimator ranking: estimate 2006-2011, score 2012-2014",using 2012-2014 to estimate during ranking,honest holdout for the choice of grade-PD method
+BP2_03,"BP1_03 test scores (2015-2017), opened once and logged",changing the scale after seeing test results,"a failed test becomes a finding, never a re-fit"
+All,BP1 model fingerprints,a BP1 champion that changed after BP2_01,BP2_02-05 stop on a fingerprint mismatch

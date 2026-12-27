@@ -1,0 +1,8 @@
+area,standard,how BP6 addresses it,evidence
+IRB capital formula,Basel Framework CRE31,"Corporate risk-weight function, asset correlation, maturity adjustment, 99.9%",BP6_01 reference check; BP6_02
+Foundation IRB LGD,Basel Framework CRE32 (Basel 3.1),"40% supervisory LGD, senior unsecured non-financial corporates",BP6_01
+Advanced IRB / downturn LGD,Basel Framework CRE36,"Own downturn LGD (BP5, validated)",BP5; BP6_02
+Output floor,Basel Framework RBC20,IRB RWA >= 72.5% of standardised RWA,BP6_01 baseline
+Stress testing,BCBS stress testing principles (2018),"Scenario design, reverse stress test, governance","BP6_02, BP6_03"
+Capital adequacy and buffers,Basel Framework RBC30 / CET1 minimum and conservation buffer,4.5% minimum + 2.5% buffer = 7.0% trigger,BP6_02
+US / UK model risk,SR 26-2 / OCC Bulletin 2026-13; PRA SS1/23,"Inventory, documentation, validation, monitoring","BP6_01, BP6_03"

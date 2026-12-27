@@ -1,0 +1,315 @@
+{
+ "model_id": "CCR-BP6-CAP-001",
+ "policy_sha256": "12450d4309f0178919516b5aeffd155b09ef6ddaf3e811f24a42e5f3c2403a9e",
+ "inputs_lock": {
+  "book_sha256": "9d054ebecc62c6cbdb7742b2e4fc599ffaa736df69538ef763fd82714d713c3f",
+  "bp2_scale_sha256": "79d35e4a2524802ccac02c7cec68803be4584251bc525a5f25986d3485aa12e8",
+  "bp3_rho": 0.19550823648202997,
+  "bp3_scenario_z": {
+   "upside": -0.321,
+   "baseline": -0.543,
+   "downside": -0.724,
+   "severe": -0.929
+  },
+  "bp5_content_sha256": "0ec54b090d09af2801c12fc8f0c5061a5574a4209ff56e91e31b80ea88ae8008",
+  "lgd_long_run": 0.5578430237182523,
+  "lgd_downturn": 0.6006905470811816,
+  "sba_ratio": 4.121582666093664,
+  "sba_peak_year": 2010,
+  "z_sba_replay": -1.9124206312536733
+ },
+ "parameters": {
+  "rho": 0.19550823648202997,
+  "lgd_long_run": 0.5578430237182523,
+  "lgd_downturn": 0.6006905470811816,
+  "lgd_firb": 0.4,
+  "maturity_years": 2.5,
+  "output_floor": 0.725,
+  "sa_risk_weight": 1.0,
+  "pd_floor": 0.0005,
+  "confidence": 0.999,
+  "cet1_start": 0.12,
+  "cet1_trigger": 0.07,
+  "ead_each_usd": 10000000.0,
+  "adverse_scenarios": [
+   "basel_99_9",
+   "downside",
+   "sba_replay",
+   "severe"
+  ],
+  "rwa_migration": "full: regulatory PD moved by the scenario factor"
+ },
+ "grades": [
+  {
+   "grade": 2,
+   "grade_label": "G2",
+   "companies": 3443,
+   "pd_ttc": 0.000983451,
+   "pd_reg": 0.0011090228,
+   "asset_correlation_R": 0.2335269897,
+   "k_firb": 0.0223940228,
+   "rw_firb": 0.2799252845,
+   "k_airb": 0.0336296945,
+   "rw_airb": 0.4203711808,
+   "el_rate_ttc": 0.0005486113,
+   "capital_per_1m_airb_usd": 33629.6944614742,
+   "capital_per_1m_firb_usd": 22394.0227625585
+  },
+  {
+   "grade": 3,
+   "grade_label": "G3",
+   "companies": 2857,
+   "pd_ttc": 0.0016918815,
+   "pd_reg": 0.0019079091,
+   "asset_correlation_R": 0.2290816067,
+   "k_firb": 0.0304202618,
+   "rw_firb": 0.3802532724,
+   "k_airb": 0.0456829092,
+   "rw_airb": 0.5710363656,
+   "el_rate_ttc": 0.0009438043,
+   "capital_per_1m_airb_usd": 45682.9092462063,
+   "capital_per_1m_firb_usd": 30420.2617924882
+  },
+  {
+   "grade": 4,
+   "grade_label": "G4",
+   "companies": 1421,
+   "pd_ttc": 0.0079295704,
+   "pd_reg": 0.0089420563,
+   "asset_correlation_R": 0.1967373789,
+   "k_firb": 0.0630108109,
+   "rw_firb": 0.7876351363,
+   "k_airb": 0.0946249962,
+   "rw_airb": 1.1828124523,
+   "el_rate_ttc": 0.0044234555,
+   "capital_per_1m_airb_usd": 94624.9961848146,
+   "capital_per_1m_firb_usd": 63010.8109039554
+  },
+  {
+   "grade": 5,
+   "grade_label": "G5",
+   "companies": 857,
+   "pd_ttc": 0.0171167877,
+   "pd_reg": 0.0193023419,
+   "asset_correlation_R": 0.1657126309,
+   "k_firb": 0.0808605583,
+   "rw_firb": 1.0107569786,
+   "k_airb": 0.1214304325,
+   "rw_airb": 1.5178804061,
+   "el_rate_ttc": 0.0095484806,
+   "capital_per_1m_airb_usd": 121430.4324875862,
+   "capital_per_1m_firb_usd": 80860.5582875439
+  },
+  {
+   "grade": 6,
+   "grade_label": "G6",
+   "companies": 455,
+   "pd_ttc": 0.0316633995,
+   "pd_reg": 0.0357063354,
+   "asset_correlation_R": 0.1401292699,
+   "k_firb": 0.0959621102,
+   "rw_firb": 1.1995263779,
+   "k_airb": 0.1441088312,
+   "rw_airb": 1.8013603904,
+   "el_rate_ttc": 0.0176632065,
+   "capital_per_1m_airb_usd": 144108.8312357217,
+   "capital_per_1m_firb_usd": 95962.11023194
+  },
+  {
+   "grade": 7,
+   "grade_label": "G7",
+   "companies": 243,
+   "pd_ttc": 0.0532837665,
+   "pd_reg": 0.0600872955,
+   "asset_correlation_R": 0.1259484279,
+   "k_firb": 0.1135617989,
+   "rw_firb": 1.4195224865,
+   "k_airb": 0.1705387478,
+   "rw_airb": 2.1317343475,
+   "el_rate_ttc": 0.0297239774,
+   "capital_per_1m_airb_usd": 170538.7478037687,
+   "capital_per_1m_firb_usd": 113561.7989212145
+  },
+  {
+   "grade": 8,
+   "grade_label": "G8",
+   "companies": 139,
+   "pd_ttc": 0.0915566212,
+   "pd_reg": 0.1032470133,
+   "asset_correlation_R": 0.1206873862,
+   "k_firb": 0.1389311053,
+   "rw_firb": 1.7366388167,
+   "k_airb": 0.2086365042,
+   "rw_airb": 2.6079563022,
+   "el_rate_ttc": 0.0510742224,
+   "capital_per_1m_airb_usd": 208636.5041741007,
+   "capital_per_1m_firb_usd": 138931.1053339443
+  },
+  {
+   "grade": 9,
+   "grade_label": "G9",
+   "companies": 69,
+   "pd_ttc": 0.131180195,
+   "pd_reg": 0.1479299166,
+   "asset_correlation_R": 0.1200736078,
+   "k_firb": 0.1568832476,
+   "rw_firb": 1.961040595,
+   "k_airb": 0.2355957096,
+   "rw_airb": 2.9449463697,
+   "el_rate_ttc": 0.0731779566,
+   "capital_per_1m_airb_usd": 235595.7095746741,
+   "capital_per_1m_firb_usd": 156883.2476019197
+  },
+  {
+   "grade": 10,
+   "grade_label": "G10",
+   "companies": 20,
+   "pd_ttc": 0.1560180048,
+   "pd_reg": 0.175939138,
+   "asset_correlation_R": 0.1200181431,
+   "k_firb": 0.164560671,
+   "rw_firb": 2.0570083878,
+   "k_airb": 0.2471250988,
+   "rw_airb": 3.0890637345,
+   "el_rate_ttc": 0.0870335555,
+   "capital_per_1m_airb_usd": 247125.0987612029,
+   "capital_per_1m_firb_usd": 164560.6710223822
+  }
+ ],
+ "baseline_by_year": [
+  {
+   "fiscal_year": 2015,
+   "companies": 3336,
+   "exposure_usd": 33360000000.0,
+   "el_ttc_usd": 187026316.00437805,
+   "rwa_sa_usd": 33360000000.0,
+   "rwa_firb_usd": 19258594789.870205,
+   "rwa_firb_floored_usd": 24186000000.0,
+   "rwa_airb_usd": 28921139600.85482,
+   "rwa_airb_floored_usd": 28921139600.85482,
+   "airb_floor_binds": false,
+   "cet1_start_usd": 3470536752.102578,
+   "capital_k_airb_usd": 2313691168.0683856
+  },
+  {
+   "fiscal_year": 2016,
+   "companies": 3168,
+   "exposure_usd": 31680000000.0,
+   "el_ttc_usd": 156428616.8125598,
+   "rwa_sa_usd": 31680000000.0,
+   "rwa_firb_usd": 17761863760.36074,
+   "rwa_firb_floored_usd": 22968000000.0,
+   "rwa_airb_usd": 26673459148.481266,
+   "rwa_airb_floored_usd": 26673459148.481266,
+   "airb_floor_binds": false,
+   "cet1_start_usd": 3200815097.817752,
+   "capital_k_airb_usd": 2133876731.8785012
+  },
+  {
+   "fiscal_year": 2017,
+   "companies": 3000,
+   "exposure_usd": 30000000000.0,
+   "el_ttc_usd": 138575548.98111004,
+   "rwa_sa_usd": 30000000000.0,
+   "rwa_firb_usd": 16421419887.188993,
+   "rwa_firb_floored_usd": 21750000000.0,
+   "rwa_airb_usd": 24660479239.71338,
+   "rwa_airb_floored_usd": 24660479239.71338,
+   "airb_floor_binds": false,
+   "cet1_start_usd": 2959257508.7656054,
+   "capital_k_airb_usd": 1972838339.1770704
+  }
+ ],
+ "scenarios": [
+  {
+   "scenario": "upside",
+   "z": -0.321,
+   "expected_loss_usd": 139340933.03618497,
+   "rwa_usd": 23146048662.385822,
+   "loss_above_ttc_el_usd": 0.0,
+   "cet1_ratio": 0.1386933539,
+   "cet1_ratio_min_year": 0.1360578165
+  },
+  {
+   "scenario": "baseline",
+   "z": -0.543,
+   "expected_loss_usd": 176931820.5509744,
+   "rwa_usd": 25852237772.942005,
+   "loss_above_ttc_el_usd": 16254993.284958443,
+   "cet1_ratio": 0.1235462924,
+   "cet1_ratio_min_year": 0.1229488543
+  },
+  {
+   "scenario": "downside",
+   "z": -0.724,
+   "expected_loss_usd": 230257756.42537555,
+   "rwa_usd": 28607982578.76996,
+   "loss_above_ttc_el_usd": 69580929.15935956,
+   "cet1_ratio": 0.1097813235,
+   "cet1_ratio_min_year": 0.1093627338
+  },
+  {
+   "scenario": "severe",
+   "z": -0.929,
+   "expected_loss_usd": 283751083.5039844,
+   "rwa_usd": 31937210758.51103,
+   "loss_above_ttc_el_usd": 123074256.23796844,
+   "cet1_ratio": 0.0966624445,
+   "cet1_ratio_min_year": 0.0964332967
+  },
+  {
+   "scenario": "sba_replay",
+   "z": -1.9124206313,
+   "expected_loss_usd": 713109223.5600632,
+   "rwa_usd": 50012636555.107704,
+   "loss_above_ttc_el_usd": 552432396.2940472,
+   "cet1_ratio": 0.0531419838,
+   "cet1_ratio_min_year": 0.0530230499
+  },
+  {
+   "scenario": "basel_99_9",
+   "z": -3.0902323062,
+   "expected_loss_usd": 1820335753.4224427,
+   "rwa_usd": 70124161350.89569,
+   "loss_above_ttc_el_usd": 1659658926.1564267,
+   "cet1_ratio": 0.0221114116,
+   "cet1_ratio_min_year": 0.022062017
+  }
+ ],
+ "reverse_stress": {
+  "z_star": -1.4580941858,
+  "probability_phi": 0.0724072919,
+  "probability_history": 0.0004315606,
+  "z_star_no_migration": -2.8263547833,
+  "required_cet1_start": {
+   "upside": 0.0605652669,
+   "baseline": 0.06825406,
+   "downside": 0.0774582654,
+   "severe": 0.0881693371,
+   "sba_replay": 0.15151628,
+   "basel_99_9": 0.2455302662
+  }
+ },
+ "monte_carlo": [
+  {
+   "fiscal_year": 2015,
+   "closed_form_ul_usd": 1794010667.7908254,
+   "mc_infinite_ul_usd": 1802342923.5571175,
+   "mc_bernoulli_ul_usd": 1785206996.57549
+  },
+  {
+   "fiscal_year": 2016,
+   "closed_form_ul_usd": 1642645102.6363895,
+   "mc_infinite_ul_usd": 1650440878.165086,
+   "mc_bernoulli_ul_usd": 1636147759.0190563
+  },
+  {
+   "fiscal_year": 2017,
+   "closed_form_ul_usd": 1509559423.0713642,
+   "mc_infinite_ul_usd": 1516841441.8940153,
+   "mc_bernoulli_ul_usd": 1519667940.2456272
+  }
+ ],
+ "content_sha256": "1db0c1f68254aaab1c823851ce3f3ad378c5f0a39cd291ede437d2e80bb31137",
+ "created_utc": "2026-12-27T07:36:08+00:00"
+}

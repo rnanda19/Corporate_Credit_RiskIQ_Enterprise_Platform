@@ -1,0 +1,14 @@
+item,value
+Model,CCR-BP2-MS-001 - C1 Doubling 10-grade with empirical_jeffreys grade PDs
+Purpose,Bank-style rating master scale: grade and grade PD for every corporate obligor
+Input,BP1 champion LightGBM (monotone) best-estimate PD (fingerprint cff7ac85256fc10e...)
+Grades,"10 non-default grades + D; boundaries 0.1%, 0.2%, 0.4%, 0.8%, 1.6%, 3.2%, 6.4%, 12.8%, 25.6%"
+Grade PDs,"Jeffreys grade default experience 2006-2014 (out-of-fold), isotonic, scaled to the long-run average 0.927%; regulatory = x 1.1277 (Margin of Conservatism)"
+Policy,v1.1.0 (60204bb72c31e417...); v1.0.0 -> v1.1.0 fallback-rule change logged
+Validation,VALIDATION FINDINGS - GOVERNANCE DECISION REQUIRED (3 frozen criterion/criteria failed); 11 of 14 frozen criteria met on 2015-2017
+Test results,82 defaults vs 86.4 expected; no grade rejected at 99%; slope 1.320; grade AUC 0.9207 vs 0.9228; max share 36.2%
+Governance decision,"Accept the master scale with conditions (Project owner, 2026-12-20)"
+Open findings,"F-BP2-004, F-BP2-010, F-BP2-011, F-BP2-100, F-BP2-101, F-BP2-102"
+Service,services/bp2_rating (FastAPI); p95 14.3 ms; parity with notebook
+Data,"Lombardo et al. (2022) public US listed-company bankruptcy dataset (github.com/sowide/bankruptcy_dataset, CC-BY-4.0) - not bank data; recalibrate on the institution's own book before use"
+Limits,listed companies only; bankruptcy is not the Basel default definition; exposures illustrative

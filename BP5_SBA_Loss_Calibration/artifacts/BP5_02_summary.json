@@ -1,0 +1,244 @@
+{
+  "notebook": "BP5_02_modelling",
+  "model_id": "CCR-BP5-LGD-001",
+  "generated_at_utc": "2026-12-27T06:34:28+00:00",
+  "policy_sha256": "42108a939bba98d540bccfbab3e533cafdc9c24856591144a0e7a80fa65c312d",
+  "data_lock_development": "8f12abd921e4d5fbc74c2d1033df31163b37ce2c94d4f5c8900444b8562f69d1",
+  "champion": "lightgbm",
+  "rule": "1 of 3 eligible; lowest MAE 0.1386; within the 0.005 tie band: lightgbm; preference order -> lightgbm",
+  "content_sha256": "0ec54b090d09af2801c12fc8f0c5061a5574a4209ff56e91e31b80ea88ae8008",
+  "reproducibility": "first build",
+  "pooled": [
+    {
+      "candidate": "segment_table",
+      "mae": 0.19451697608517107,
+      "bias": -0.07419433161588362,
+      "segment_spearman": 0.8065934065934066,
+      "segments": 14,
+      "bias_within_5pp": false,
+      "segment_spearman_ge_0.5": true,
+      "eligible": false,
+      "failed_checks": 1,
+      "fit_seconds": 5.0
+    },
+    {
+      "candidate": "fractional_logit",
+      "mae": 0.18353666616937447,
+      "bias": -0.04864249549242927,
+      "segment_spearman": 0.3230769230769231,
+      "segments": 14,
+      "bias_within_5pp": true,
+      "segment_spearman_ge_0.5": false,
+      "eligible": false,
+      "failed_checks": 1,
+      "fit_seconds": 11.2
+    },
+    {
+      "candidate": "lightgbm",
+      "mae": 0.13861351128721963,
+      "bias": -0.018403876137816688,
+      "segment_spearman": 0.9472527472527472,
+      "segments": 14,
+      "bias_within_5pp": true,
+      "segment_spearman_ge_0.5": true,
+      "eligible": true,
+      "failed_checks": 0,
+      "fit_seconds": 17.9
+    }
+  ],
+  "folds": [
+    {
+      "validate_fy": 2005,
+      "candidate": "segment_table",
+      "train_n": 72981,
+      "validate_n": 19986,
+      "mae": 0.21106119760469158,
+      "mean_pred": 0.6572832231100871,
+      "mean_real": 0.7212961180720048,
+      "bias": -0.06401289496191764
+    },
+    {
+      "validate_fy": 2005,
+      "candidate": "fractional_logit",
+      "train_n": 72981,
+      "validate_n": 19986,
+      "mae": 0.2010519102976961,
+      "mean_pred": 0.6802594355373208,
+      "mean_real": 0.7212961180720048,
+      "bias": -0.041036682534683955
+    },
+    {
+      "validate_fy": 2005,
+      "candidate": "lightgbm",
+      "train_n": 72981,
+      "validate_n": 19986,
+      "mae": 0.15573126001860146,
+      "mean_pred": 0.6912746607377356,
+      "mean_real": 0.7212961180720048,
+      "bias": -0.030021457334269197
+    },
+    {
+      "validate_fy": 2006,
+      "candidate": "segment_table",
+      "train_n": 92967,
+      "validate_n": 27105,
+      "mae": 0.20205950746646711,
+      "mean_pred": 0.6951914873710606,
+      "mean_real": 0.7795461639494142,
+      "bias": -0.0843546765783536
+    },
+    {
+      "validate_fy": 2006,
+      "candidate": "fractional_logit",
+      "train_n": 92967,
+      "validate_n": 27105,
+      "mae": 0.19045724503531153,
+      "mean_pred": 0.7183298277302814,
+      "mean_real": 0.7795461639494142,
+      "bias": -0.061216336219132805
+    },
+    {
+      "validate_fy": 2006,
+      "candidate": "lightgbm",
+      "train_n": 92967,
+      "validate_n": 27105,
+      "mae": 0.14609907517052567,
+      "mean_pred": 0.7528909248489861,
+      "mean_real": 0.7795461639494142,
+      "bias": -0.026655239100428108
+    },
+    {
+      "validate_fy": 2007,
+      "candidate": "segment_table",
+      "train_n": 120072,
+      "validate_n": 31877,
+      "mae": 0.1886943965308545,
+      "mean_pred": 0.7222726598803996,
+      "mean_real": 0.8080908319912086,
+      "bias": -0.085818172110809
+    },
+    {
+      "validate_fy": 2007,
+      "candidate": "fractional_logit",
+      "train_n": 120072,
+      "validate_n": 31877,
+      "mae": 0.17607394347428731,
+      "mean_pred": 0.7482294076166267,
+      "mean_real": 0.8080908319912086,
+      "bias": -0.05986142437458186
+    },
+    {
+      "validate_fy": 2007,
+      "candidate": "lightgbm",
+      "train_n": 120072,
+      "validate_n": 31877,
+      "mae": 0.12891430791047961,
+      "mean_pred": 0.7916522979159084,
+      "mean_real": 0.8080908319912086,
+      "bias": -0.01643853407530016
+    },
+    {
+      "validate_fy": 2008,
+      "candidate": "segment_table",
+      "train_n": 151949,
+      "validate_n": 18459,
+      "mae": 0.17930562990437543,
+      "mean_pred": 0.7262771207922532,
+      "mean_real": 0.7911729794881687,
+      "bias": -0.06489585869591552
+    },
+    {
+      "validate_fy": 2008,
+      "candidate": "fractional_logit",
+      "train_n": 151949,
+      "validate_n": 18459,
+      "mae": 0.16938024613288652,
+      "mean_pred": 0.753390063212831,
+      "mean_real": 0.7911729794881687,
+      "bias": -0.0377829162753377
+    },
+    {
+      "validate_fy": 2008,
+      "candidate": "lightgbm",
+      "train_n": 151949,
+      "validate_n": 18459,
+      "mae": 0.12539622121517893,
+      "mean_pred": 0.7847667655233422,
+      "mean_real": 0.7911729794881687,
+      "bias": -0.006406213964826435
+    },
+    {
+      "validate_fy": 2009,
+      "candidate": "segment_table",
+      "train_n": 170408,
+      "validate_n": 5329,
+      "mae": 0.18162515458490627,
+      "mean_pred": 0.703809240481066,
+      "mean_real": 0.7271867942645944,
+      "bias": -0.02337755378352846
+    },
+    {
+      "validate_fy": 2009,
+      "candidate": "fractional_logit",
+      "train_n": 170408,
+      "validate_n": 5329,
+      "mae": 0.17632341968691256,
+      "mean_pred": 0.7434669856424758,
+      "mean_real": 0.7271867942645944,
+      "bias": 0.016280191377881392
+    },
+    {
+      "validate_fy": 2009,
+      "candidate": "lightgbm",
+      "train_n": 170408,
+      "validate_n": 5329,
+      "mae": 0.14014249013460825,
+      "mean_pred": 0.7410081228398235,
+      "mean_real": 0.7271867942645944,
+      "bias": 0.013821328575229108
+    }
+  ],
+  "lgd_realised": 0.7138944460946695,
+  "lgd_predicted_long_run": 0.7138919350799479,
+  "lgd_downturn": 0.7583764519101494,
+  "downturn_addon_portfolio": 0.062366806821849585,
+  "upper_bound_amortised": 0.9115434965663726,
+  "timing_s": [
+    {
+      "section": "1 policy and data",
+      "seconds": 15.404
+    },
+    {
+      "section": "2 time folds",
+      "seconds": 34.354
+    },
+    {
+      "section": "3 selection",
+      "seconds": 0.002
+    },
+    {
+      "section": "4 final fit",
+      "seconds": 3.598
+    },
+    {
+      "section": "5 segments and drivers",
+      "seconds": 0.113
+    },
+    {
+      "section": "6 findings",
+      "seconds": 0.013
+    },
+    {
+      "section": "7 reports",
+      "seconds": 3.399
+    }
+  ],
+  "outputs": [
+    "BP5_SBA_Loss_Calibration\\models\\lgd_model.json",
+    "BP5_SBA_Loss_Calibration\\reports\\excel\\BP5_02_Modelling.xlsx",
+    "BP5_SBA_Loss_Calibration\\reports\\word\\BP5_02_Modelling_Report.docx",
+    "BP5_SBA_Loss_Calibration\\reports\\charts\\BP5_02_fold_mae.png",
+    "BP5_SBA_Loss_Calibration\\reports\\charts\\BP5_02_segments.png",
+    "BP5_SBA_Loss_Calibration\\reports\\charts\\BP5_02_drivers.png"
+  ]
+}

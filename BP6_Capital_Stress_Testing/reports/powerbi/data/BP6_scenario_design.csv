@@ -1,0 +1,7 @@
+scenario,source,z,annual_probability_pct,book_mean_pd_pct
+upside,BP3 (p80 of the 2002-2014 factor history),-0.321,37.411,0.7884633939564764
+baseline,BP3 (p50 of the 2002-2014 factor history),-0.543,29.356,1.0011721659298214
+downside,BP3 (p20 of the 2002-2014 factor history),-0.724,23.453,1.209980296213938
+severe,BP3 (min of the 2002-2014 factor history),-0.929,17.644,1.4910821046779723
+sba_replay,SBA 7(a) 2010 charge-off peak (4.12x the 1995-2025 mean),-1.9124206312536731,2.791,3.747313979565061
+basel_99_9,"Basel IRB confidence level (1-in-1,000-year factor)",-3.090232306167813,0.1,9.565672958551309

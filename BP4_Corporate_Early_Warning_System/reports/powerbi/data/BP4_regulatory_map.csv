@@ -1,0 +1,8 @@
+area,standard,how BP4 addresses it,evidence
+Credit monitoring and problem credits,BCBS Principles for the Management of Credit Risk (Principles 9-12),"Ongoing monitoring of individual credits, early identification of problem credits, watch list",BP4_01-BP4_04
+Early warning and watch list,ECB Guidance to banks on non-performing loans (early-warning indicators),Tiered early-warning alerts with defined actions and review times,"BP4_01, BP4_04"
+Loan origination and monitoring,"EBA GL/2020/06 (Section 8, monitoring framework and early-warning indicators)","Quantitative indicators, thresholds, escalation","BP4_01, BP4_02"
+Significant increase in credit risk,IFRS 9 5.5.9-5.5.11,Alerts are an input to stage-2 overlays (BP3); not a staging rule on their own,BP4_04
+US model risk,SR 26-2 / OCC Bulletin 2026-13 (replaces SR 11-7),"Inventory, development documentation, independent validation, ongoing monitoring","BP4_01, BP4_03"
+UK model risk,PRA SS1/23,"Model tiering, governance, validation, performance monitoring","BP4_01, BP4_03"
+Data governance,BCBS 239,Lineage from Gold to signal to alert; SHA-256 fingerprints,"BP4_02, BP4_04"

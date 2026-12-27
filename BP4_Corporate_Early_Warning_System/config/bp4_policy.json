@@ -1,0 +1,183 @@
+{
+  "model_id": "CCR-BP4-EWS-001",
+  "frozen_utc": "2026-12-20T15:00:56+00:00",
+  "data_version": "dv_e8e2f1a8a5bf",
+  "criteria_sha256": "a1afaf00a2a339d5d443e5b5644d6c19f892304b66c57b2cfa1d891971feda10",
+  "supersedes_sha256": null,
+  "criteria": {
+    "version": "1.0.0",
+    "change_note": "1.0.0: first freeze.",
+    "primary_metric": "next-year default-rate lift of alerted (Red, Amber or Watch) vs not-alerted company-years on the out-of-time TEST split (2015-2017), with an obligor-clustered bootstrap 95% interval whose lower bound exceeds 1.0",
+    "candidates": {
+      "trigger_count": "rules: one point for each signal in its worst 10% (cut-offs from the training years), ties broken by the BP1 PD; transparent and easy to explain to a credit committee",
+      "logistic": "L2-regularised logistic regression on all signals (missing -> training median plus a missing flag, standardised)",
+      "lightgbm": "LightGBM with monotone constraints in the bad direction of every signal; missing values handled natively"
+    },
+    "benchmarks": {
+      "bp2_watch_list": "static BP2 watch list: grade G6 or worse (what the bank does without an early-warning system)",
+      "bp1_pd_rank": "the same alert volume ranked by the BP1 PD alone (level, no change signals)"
+    },
+    "features": [
+      "pd_level",
+      "pd_log_ratio",
+      "pd_change_pp",
+      "notches_down",
+      "d_roa",
+      "d_tl_to_ta",
+      "d_wc_to_ta",
+      "d_re_to_ta",
+      "d_ebit_to_ta",
+      "d_current_ratio",
+      "d_net_margin",
+      "mv_growth",
+      "sales_growth",
+      "asset_growth",
+      "drift_roa",
+      "drift_tl_to_ta",
+      "drift_mv_to_tl",
+      "liabilities_exceed_assets",
+      "negative_ebitda"
+    ],
+    "selection": {
+      "folds": "expanding time folds on development: validate each year 2010-2014 with a model trained on all earlier development years",
+      "eligibility": "pooled validation folds: (1) alert lift (all tiers) with obligor-clustered 95% lower bound > 1; (2) lift outside the BP2 watch list with lower bound > 1; (3) default rate strictly ordered Red > Amber > Watch > none; (4) capture at the 10% alert volume >= the BP1-PD ranking at the same volume",
+      "ranking": "highest pooled capture of next-year defaults at the 10% alert volume",
+      "tie_tolerance_abs": 0.01,
+      "preference": [
+        "trigger_count",
+        "logistic",
+        "lightgbm"
+      ],
+      "if_none_eligible": "fewest failed eligibility checks, then capture, then preference",
+      "final_fit": "the chosen candidate re-fitted on all development years 2006-2014; tier cut-offs = score quantiles on development 2010-2014 for the tier shares"
+    },
+    "alerts": {
+      "tier_shares": {
+        "Red": 0.02,
+        "Amber": 0.03,
+        "Watch": 0.05
+      },
+      "total_alert_share": 0.1,
+      "max_alert_share_any_test_year": 0.12,
+      "tier_actions": {
+        "Red": "credit review within 10 business days; limit freeze pending review",
+        "Amber": "credit review within 30 days; covenant and collateral check",
+        "Watch": "enhanced monitoring; review at the next quarterly watch-list committee"
+      }
+    },
+    "bootstrap": {
+      "replicates": 2000,
+      "seed": 42,
+      "cluster": "obligor",
+      "level": 0.95
+    },
+    "discrimination": {
+      "min_lift_all_tiers": 3.0,
+      "lift_ci_lower_gt": 1.0,
+      "min_capture_next_year": 0.5
+    },
+    "value_added": {
+      "lift_outside_watch_list_ci_lower_gt": 1.0,
+      "capture_vs_watch_list_same_volume_min_diff_pp": 0.0
+    },
+    "lead_time": {
+      "min_lift_second_year_defaults": 2.0,
+      "lift_second_year_ci_lower_gt": 1.0
+    },
+    "tiers": {
+      "default_rate_strictly_ordered": true
+    },
+    "stability": {
+      "score_psi_dev_to_test_max": 0.25
+    },
+    "operations": {
+      "latency_p95_ms_max": 50.0,
+      "service_parity_max_abs": 1e-09
+    },
+    "no_lowering_rule": "Thresholds may never be lowered to pass. Any change needs an approved entry or CCR_REFREEZE=1 and is logged in governance/policy_change_log.csv."
+  },
+  "assumptions": {
+    "tier_shares": {
+      "Red": 0.02,
+      "Amber": 0.03,
+      "Watch": 0.05
+    },
+    "tier_note": "ASSUMPTION - review capacity of the credit function: 10% of the book reviewed a year, the same cap as the BP2 watch list",
+    "alert_date": "statement availability date of year t; outcome = default within the next 12 months (BP1 target)",
+    "second_year": "lead time: alerts at year t compared with defaults in year t+2 only (not t+1)",
+    "prior_year": "signals that need last year's PD, grade or ratios are missing for 2006 and for a company's first year; missing is never treated as good or bad by assumption - each candidate handles it as stated",
+    "dev_pd": "development PDs are BP1 out-of-fold PDs (BP2_02); test PDs are the BP1 champion's (BP2_03); a 2015 test row's prior-year PD is its 2014 out-of-fold PD"
+  },
+  "lock": {
+    "bp1_model_fingerprint": "cff7ac85256fc10e5715c1d24c164e124ac7f7003b9ccbb0db48ce01e79987c4",
+    "bp1_policy_sha256": "77ed8ed59a3d0ad3f6ece90a3b5927625272d9a0b9292b3251ad014d58f89c5a",
+    "bp2_policy_sha256": "55a334b061cc4173be6e0714171e11efbb06799270f16ebd7a0abb381f8d91bc",
+    "bp2_scale_sha256": "79d35e4a2524802ccac02c7cec68803be4584251bc525a5f25986d3485aa12e8",
+    "data_version": "dv_e8e2f1a8a5bf",
+    "locked_utc": "2026-12-21T06:07:04+00:00"
+  },
+  "inherited": {
+    "data_end_year": 2018,
+    "watch_entry_grade": 6,
+    "n_grades": 10
+  },
+  "development": {
+    "years": [
+      2006,
+      2014
+    ],
+    "validation_years": [
+      2010,
+      2014
+    ],
+    "rows": 33185,
+    "defaults_1y": 337,
+    "prior_pd_available_pct": 81.2,
+    "benchmark": {
+      "watch_entry_grade": "G6",
+      "alert_share_pct": 10.02,
+      "capture_next_year_pct": 64.4,
+      "lift_next_year": 16.25,
+      "lift_ci95": [
+        13.02,
+        20.53
+      ],
+      "capture_second_year_pct": 37.2,
+      "lift_second_year": 5.32,
+      "lift_second_year_ci95": [
+        4.14,
+        6.67
+      ],
+      "pd_rank_same_volume_capture_pct": 64.4
+    },
+    "lead": {
+      "next_year_defaults": 337,
+      "on_watch_list_now_pct": 64.4,
+      "on_watch_list_a_year_earlier_pct": 31.8,
+      "prior_grade_known_pct": 83.1
+    }
+  },
+  "charter": {
+    "model_id": "CCR-BP4-EWS-001",
+    "model_name": "Corporate Early Warning System (deterioration alerts with Red / Amber / Watch tiers)",
+    "business_question": "Which performing companies are deteriorating fast enough that a credit officer should act now - before the rating grade alone would put them on the watch list - and how urgent is each case?",
+    "unit_of_analysis": "obligor-year: a performing company on the date its yearly statement becomes available",
+    "inputs": "BP1 PD now and one year earlier, BP2 grade now and one year earlier (scale C1 Doubling 10-grade), year-on-year change in profitability, leverage, liquidity, market value and sales, drift from the company's own two-year history",
+    "outputs": "early-warning score, alert tier (Red / Amber / Watch / none), the signals that triggered it",
+    "decision_uses": [
+      "watch-list entry ahead of a downgrade",
+      "credit review and covenant check within a set time per tier",
+      "limit freeze or exposure reduction for Red alerts",
+      "input to IFRS 9 stage-2 overlays (BP3) and stress testing (BP6)"
+    ],
+    "users": [
+      "credit officers and relationship managers",
+      "credit risk management (watch-list committee)",
+      "model risk management (independent validation)"
+    ],
+    "in_scope": "performing obligor-years of the BP1 / BP2 population (US listed companies, 2006-2017 with BP2 grades)",
+    "out_of_scope": "behavioural and payment signals (no account, overdraft or days-past-due data in the dataset); news and text signals (BP5); defaulted obligors (workout)",
+    "time_split": "development = BP2 out-of-fold PDs and grades 2006-2014 (selection on expanding time folds validated 2010-2014); test = 2015-2017 BP2 test grades, alert outcomes read only in BP4_03",
+    "random_seed": 42
+  }
+}

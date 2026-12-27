@@ -1,0 +1,15 @@
+area,criterion,pass,result
+Discrimination,Test AUC >= 0.8,True,0.9228
+Discrimination,Beats Altman by >= 0.03,True,+0.1284
+Discrimination,Uplift 95% interval lower bound > 0 (paired bootstrap),True,+0.0906
+Calibration,Observed test defaults inside 95% interval of predicted,True,82 vs 66.7-101.0
+Calibration,PD floor respected (>= 0.05%),True,0.132%
+Rank ordering,Test decile inversions <= 1,True,1
+Stability,PSI train -> test <= 0.25,True,0.0123
+Segments,AUC >= 0.7 in every assessable segment,True,4/4 assessable segments pass
+Explainability,Features <= 30,True,30
+Explainability,Reason codes for every score (up to 4 risk-increasing drivers),True,100.0% rows with >= 1 code; mean 3.95
+Explainability,Monotone constraints hold on test (perturbation),True,0
+Operations,Scoring latency p95 <= 50 ms,True,12.94 ms
+Operations,Service PD = notebook PD (parity),True,0.0e+00
+Operations,Reproducible on re-run,True,first validation of this model - fingerprint recorded

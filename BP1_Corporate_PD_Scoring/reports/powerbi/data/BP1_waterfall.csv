@@ -1,0 +1,6 @@
+step,rows,defaults,rows_removed,default_rate_pct
+All Gold obligor-years,78682,609,0,0.774
+minus rows after the default year,78682,609,0,0.774
+minus rows whose 1-year outcome is not observable (end of data),75995,609,2687,0.801
+minus final-year rows kept only because they defaulted (outcome-dependent; fiscal year > 2017),75959,573,36,0.754
+minus rows failing a critical data-quality rule (manual review in production),75653,571,306,0.755

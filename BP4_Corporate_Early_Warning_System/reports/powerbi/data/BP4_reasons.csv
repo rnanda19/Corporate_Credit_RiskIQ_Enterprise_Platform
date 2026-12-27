@@ -1,0 +1,11 @@
+signal,alerted_defaulters
+pd_level,64
+mv_growth,38
+d_re_to_ta,27
+drift_mv_to_tl,25
+pd_change_pp,21
+d_current_ratio,11
+drift_tl_to_ta,3
+sales_growth,1
+liabilities_exceed_assets,1
+pd_log_ratio,1

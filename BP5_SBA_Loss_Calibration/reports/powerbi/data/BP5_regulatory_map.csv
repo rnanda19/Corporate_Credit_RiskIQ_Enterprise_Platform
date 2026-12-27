@@ -1,0 +1,8 @@
+area,standard,how BP5 addresses it,evidence
+LGD estimation (IRB - internal ratings-based),Basel Framework CRE36.83-36.89,Long-run default-weighted LGD; downturn LGD; all relevant data and default definitions documented,"BP5_01, BP5_02"
+Downturn LGD,EBA/GL/2019/03 and EBA/RTS/2018/04,Downturn period identified from the data (2009-2011 charge-offs); add-on >= 0,"BP5_01, BP5_02"
+Expected credit loss,IFRS 9 5.5.17 and B5.5.55,Loss given default from reasonable and supportable real-loan evidence,BP5_04
+Current expected credit loss,ASC 326-20 (CECL - Current Expected Credit Loss),Historical loss information by pool with adjustments for current conditions,BP5_04
+US model risk,SR 26-2 / OCC Bulletin 2026-13 (replaces SR 11-7),"Inventory, development documentation, independent validation, ongoing monitoring","BP5_01, BP5_03"
+UK model risk,PRA SS1/23,"Model tiering, governance, validation, performance monitoring","BP5_01, BP5_03"
+Data governance,BCBS 239,Lineage from the SBA file to the certified split; SHA-256 fingerprints; reconciliation,BP5_01

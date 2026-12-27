@@ -1,0 +1,6 @@
+indicator,level,value,within_level
+Hosmer-Lemeshow p over grades,>= 0.01,0.0075,False
+Grade PSI (target),<= 0.1,0.1676,False
+Migration within 1 grade,>= 60%,88.0%,True
+Grades significantly conservative (99%),report only,G4,True
+Segments outside their 95% interval,report only,5 of 17,True

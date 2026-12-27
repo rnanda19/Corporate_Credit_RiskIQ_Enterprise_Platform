@@ -1,0 +1,15 @@
+rule_id,dimension,severity,type,description,rows_checked,rows_failing,pass_rate
+DQ01,integrity,critical,unique,One row per obligor-year,78682,0,1.0
+DQ02,completeness,critical,not_null,,78682,0,1.0
+DQ03,accuracy,critical,identity,EBITDA = EBIT + D&A,78682,3,0.9999618718385399
+DQ04,accuracy,critical,identity,Gross profit = net sales - COGS,78682,2,0.9999745812256933
+DQ05,accuracy,critical,bound,,78682,83,0.9989451208662719
+DQ06,accuracy,critical,bound,,78682,105,0.998665514348898
+DQ07,accuracy,critical,bound,,78682,110,0.9986019674131313
+DQ08,accuracy,critical,bound,,78682,119,0.9984875829287512
+DQ09,validity,warning,range,,78682,0,1.0
+DQ10,validity,warning,range,,78682,1,0.9999872906128466
+DQ11,validity,warning,range,,78682,0,1.0
+DQ12,validity,warning,range,,78682,0,1.0
+DQ13,accuracy,warning,bound,,78682,100,0.9987290612846649
+DQ14,timeliness,critical,timeliness,statement_available_date after fiscal_year_end,78682,0,1.0

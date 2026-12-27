@@ -1,0 +1,10 @@
+rule,description,rows_broken,of_resolved_loans
+R1_approval_positive,approved amount is a positive number,3,3
+R2_fiscal_year_valid,approval fiscal year between 1991 and the file's as-of year,0,0
+R3_status_known,"loan status is one of PIF, CHGOFF, EXEMPT, COMMIT, CANCLD",0,0
+R4_chargeoff_complete,a charged-off loan has a charge-off date and a positive charge-off amount,187,187
+R5_chargeoff_le_approval,charge-off amount <= 105% of the approved amount (accrued interest allowance),4658,4658
+R6_chargeoff_after_approval,charge-off date on or after the approval date and not after the as-of date,21,21
+R7_pif_no_loss,a paid-in-full loan has no charge-off amount,0,0
+R8_guarantee_valid,SBA guaranteed amount between 0 and the approved amount,1,1
+R9_approval_date_present,approval date present,0,0

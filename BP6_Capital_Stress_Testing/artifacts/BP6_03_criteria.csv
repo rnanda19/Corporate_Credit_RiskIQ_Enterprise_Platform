@@ -1,0 +1,11 @@
+id,area,criterion,pass,value
+C1,Formula,All 19 BCBS illustrative risk weights reproduced within 0.02 pp,True,max 0.0066 pp
+C2,Capital accuracy,"Monte Carlo 99.9% UL vs closed form: infinite granularity <= 3%, individual defaults <= 10% (primary)",True,max 0.48% / 0.67%
+C3,Stress ordering,Expected loss and RWA strictly ordered severe > downside > baseline > upside,True,EL $283.8M > $230.3M > $176.9M > $139.3M
+C4,Back-test,Each year: no capital exception (<= 99.9% quantile) and inside the 99% interval,True,"2015: 32 in [0.0, 232.0], q99.9 340.0; 2016: 29 in [0.0, 205.0], q99.9 305.0; 2017: 21 in [0.0, 185.0], q99.9 282.0"
+C5,Monotonicity,"Risk weight never decreases with grade, rises wherever the grade PD rises (both IRB approaches)",True,9 grades
+C6,Capital adequacy,CET1 ratio in the severe scenario >= 7.0% (primary),True,9.67% (lowest year 9.64%)
+C7,Real-loan downturn,IRB capital covers the SBA-replay loss above expected loss,True,$2.14B vs $552.4M (3.87x)
+C8,Reproducibility,Rebuilt capital model has identical content,True,True
+C9,Input integrity,Book grade PDs = BP2 master scale; LGD = BP5 rollup; book fingerprint = locked,True,True
+C10,Operations,Capital service p95 <= 50 ms and parity <= 1e-9,True,"8.19 ms, 1.6e-14"

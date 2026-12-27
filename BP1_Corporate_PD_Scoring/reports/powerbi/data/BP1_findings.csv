@@ -1,0 +1,5 @@
+finding_id,area,severity,status,finding,decision,due
+F-BP1-001,Rank ordering (out-of-fold deciles),Low,Closed - accepted,"2 adjacent decile inversion(s) against a limit of 1, all among the lowest-PD deciles",Accepted: inversions are not statistically significant (all p >= 0.05) - random variation among very few defaults. Rule unchanged and re-tested on the test split in BP1_03.,BP1_03
+F-BP1-002,Calibration shape (PD bands),Low,Closed - remediated in BP2,Remediated at grade level by the BP2 master scale,Closed: grade PDs (not raw obligor PDs) are used for decisions and capital,BP2
+F-BP1-003,Feature design (years_in_panel),Low,Closed - accepted,"years_in_panel counts years since the company entered this dataset (from 1999), partly a data artefact",Low reliance: keep; in production feed years since listing / years as client,Production onboarding
+F-BP1-004,Data quality (central tendency),Medium,Closed - remediated,1999-2001 default rates (avg 0.13%) far below 2002-2014 although 2000-2002 were record public-company bankruptcy years,"Policy v1.2.0: long-run average over 2002-2014; Margin of Conservatism kept separate (approved change, logged)",BP1_01

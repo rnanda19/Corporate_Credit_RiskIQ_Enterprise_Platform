@@ -1,0 +1,4 @@
+notebook,may read,may NOT read / do,purpose
+BP6_01,book PDs and grades (no outcome column); BP3 development cycle and scenarios; BP5 LGD; SBA annual rates,book default outcomes,criteria frozen blind to outcomes
+BP6_02,the same inputs; Monte Carlo with a fixed seed,book default outcomes,engine built without outcomes
+BP6_03,yearly default counts of the book (back-test),changing the engine or scenarios after the back-test,a failed test becomes a finding

@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this platform or its methods, please cite it as below."
+title: "Corporate Credit Risk IQ: an end-to-end corporate credit-risk platform (PD, rating scale, IFRS 9 / CECL, early warning, LGD, Basel capital)"
+type: software
+authors:
+  - given-names: Nandagopal
+    alias: rnanda19
+version: 1.0.0
+date-released: "2026-12-27"
+license: MIT
+repository-code: "https://github.com/rnanda19/Corporate_Credit_RiskIQ_Enterprise_Platform"
+url: "https://rnanda19.github.io/Corporate_Credit_RiskIQ_Enterprise_Platform/"
+keywords: [credit risk, probability of default, IFRS 9, CECL, Basel IRB, loss given default, stress testing, model risk management, MLOps]
+references:
+  - type: article
+    title: "Machine Learning for Bankruptcy Prediction in the American Stock Market: Dataset and Benchmarks"
+    authors:
+      - family-names: Lombardo
+        given-names: Gianfranco
+    journal: Future Internet
+    volume: 14
+    issue: 8
+    start: 244
+    year: 2022
+    doi: 10.3390/fi14080244

@@ -1,0 +1,225 @@
+{
+  "notebook": "BP2_03_validation_deployment",
+  "verdict": "VALIDATION FINDINGS - GOVERNANCE DECISION REQUIRED (4 frozen criterion/criteria failed)",
+  "validated": false,
+  "generated_at_utc": "2026-12-20T09:38:54+00:00",
+  "policy_sha256": "55a334b061cc4173be6e0714171e11efbb06799270f16ebd7a0abb381f8d91bc",
+  "data_version": "dv_e8e2f1a8a5bf",
+  "scale": "C1 Doubling 10-grade",
+  "estimator": "empirical_jeffreys",
+  "scale_sha256": "79d35e4a2524802ccac02c7cec68803be4584251bc525a5f25986d3485aa12e8",
+  "bp1_model_fingerprint": "cff7ac85256fc10e5715c1d24c164e124ac7f7003b9ccbb0db48ce01e79987c4",
+  "test_grade_sha256": "72cb10f180cfd49cd708524cab76ecc42431d4c7a73863fbecb51e4798a27dd7",
+  "policy_version": "1.2.0",
+  "recalibration": "none",
+  "remediated_findings": [],
+  "grades_outside_band": [
+    2,
+    3,
+    5,
+    10
+  ],
+  "reproducibility": "identical to previous run",
+  "test_reused": false,
+  "integrity_vs_bp1_03": true,
+  "test": {
+    "rows": 9504,
+    "defaults": 82,
+    "expected_defaults": 86.4096997368753,
+    "interval95": [
+      68.65332379656525,
+      104.16607567718535
+    ],
+    "slope": {
+      "intercept": 1.0188015205246823,
+      "slope": 1.3201587342595027,
+      "se_slope": 0.1015395504212024,
+      "slope_ci95": [
+        1.121141215433946,
+        1.5191762530850594
+      ]
+    },
+    "auc_continuous": 0.9228181578143525,
+    "auc_grade": 0.9206689325967766,
+    "psi_grade": 0.16757201270122732,
+    "hhi": 0.2553078838327155,
+    "max_share": 0.36226851851851855,
+    "grades_rejected_99": [],
+    "grades_conservative_99": [
+      "G4"
+    ],
+    "inversions": 0,
+    "hosmer_lemeshow": {
+      "statistic": 19.234680569787074,
+      "dof": 7,
+      "p_value": 0.007483108636126547
+    },
+    "migration": {
+      "pairs": 5840,
+      "share_same": 0.5662671232876713,
+      "share_within_1": 0.8799657534246575,
+      "share_up_risk": 0.23886986301369864,
+      "share_down_risk": 0.19486301369863013,
+      "share_move_gt_2": 0.03476027397260274,
+      "mean_abs_notches": 0.6001712328767124
+    },
+    "mean_grade_pd": 0.009091929686119033,
+    "mean_grade_pd_regulatory": 0.010252831231578162
+  },
+  "criteria": [
+    {
+      "area": "Structure",
+      "criterion": ">= 7 non-default grades + 1 default grade",
+      "pass": true,
+      "result": "10 + D"
+    },
+    {
+      "area": "Concentration",
+      "criterion": "Max grade share <= 30%",
+      "pass": false,
+      "result": "36.2% (G2)"
+    },
+    {
+      "area": "Concentration",
+      "criterion": "HHI <= 0.2",
+      "pass": false,
+      "result": "0.255"
+    },
+    {
+      "area": "Calibration",
+      "criterion": "No grade rejected at 99% (one-sided binomial and Jeffreys)",
+      "pass": true,
+      "result": "none"
+    },
+    {
+      "area": "Calibration",
+      "criterion": "Observed test defaults inside 95% interval of grade-PD expected defaults",
+      "pass": true,
+      "result": "82 vs 68.7-104.2"
+    },
+    {
+      "area": "Calibration",
+      "criterion": "Calibration slope 0.8-1.2",
+      "pass": false,
+      "result": "1.320 (95% 1.121-1.519)"
+    },
+    {
+      "area": "Rank ordering",
+      "criterion": "Adjacent-grade inversions <= 1 (grades with >= 30 rows)",
+      "pass": true,
+      "result": 0
+    },
+    {
+      "area": "Discrimination",
+      "criterion": "AUC loss from grading <= 0.02",
+      "pass": true,
+      "result": "0.0021 (continuous 0.9228, grade 0.9207)"
+    },
+    {
+      "area": "Stability",
+      "criterion": "Grade-distribution PSI development -> test <= 0.25",
+      "pass": true,
+      "result": "0.1676"
+    },
+    {
+      "area": "PD levels",
+      "criterion": "Every grade PD >= floor 0.05% and non-decreasing",
+      "pass": true,
+      "result": "min 0.098%"
+    },
+    {
+      "area": "PD levels",
+      "criterion": "Regulatory grade PD >= best-estimate grade PD",
+      "pass": true,
+      "result": "factor 1.1277"
+    },
+    {
+      "area": "Scale coherence",
+      "criterion": "Every grade with >= 20 test rows has its PD inside its own band (v1.2.0)",
+      "pass": false,
+      "result": "G2, G3, G5, G10"
+    },
+    {
+      "area": "Operations",
+      "criterion": "Rating latency p95 <= 50 ms",
+      "pass": true,
+      "result": "12.53 ms"
+    },
+    {
+      "area": "Operations",
+      "criterion": "Service grade and grade PD = notebook (parity)",
+      "pass": true,
+      "result": "0 mismatches, 0.0e+00"
+    },
+    {
+      "area": "Operations",
+      "criterion": "Reproducible on re-run",
+      "pass": true,
+      "result": "identical to previous run"
+    }
+  ],
+  "failed_criteria": [
+    "Max grade share <= 30%",
+    "HHI <= 0.2",
+    "Calibration slope 0.8-1.2",
+    "Every grade with >= 20 test rows has its PD inside its own band (v1.2.0)"
+  ],
+  "service": {
+    "latency_ms_p50": 10.3660500026308,
+    "latency_ms_p95": 12.532109959283844,
+    "latency_ms_p99": 14.129480014089495,
+    "batch_ms_per_obligor": 0.09499030001461506,
+    "grade_mismatches": 0,
+    "grade_pd_max_abs_diff": 0.0,
+    "rate_pd_endpoint_ok": true,
+    "defaulted_maps_to_D": true,
+    "calls": 1000
+  },
+  "open_findings": [
+    "F-BP2-004",
+    "F-BP2-100",
+    "F-BP2-101",
+    "F-BP2-102",
+    "F-BP2-103"
+  ],
+  "timing_s": [
+    {
+      "section": "1 entry checks",
+      "seconds": 3.253
+    },
+    {
+      "section": "2 open test split",
+      "seconds": 0.238
+    },
+    {
+      "section": "3 grade",
+      "seconds": 0.025
+    },
+    {
+      "section": "4 criteria",
+      "seconds": 0.012
+    },
+    {
+      "section": "5 service self-test",
+      "seconds": 12.562
+    },
+    {
+      "section": "6 verdict",
+      "seconds": 0.051
+    },
+    {
+      "section": "7 additional evidence",
+      "seconds": 0.039
+    }
+  ],
+  "total_seconds": 18.05,
+  "outputs": [
+    "BP2_Rating_Master_Scale_Calibration\\reports\\excel\\BP2_03_Validation.xlsx",
+    "BP2_Rating_Master_Scale_Calibration\\reports\\word\\BP2_03_Validation_Report.docx",
+    "BP2_Rating_Master_Scale_Calibration\\reports\\charts\\BP2_03_test_calibration_by_grade.png",
+    "BP2_Rating_Master_Scale_Calibration\\reports\\charts\\BP2_03_grade_distribution.png",
+    "BP2_Rating_Master_Scale_Calibration\\reports\\charts\\BP2_03_migration_test.png",
+    "BP2_Rating_Master_Scale_Calibration\\reports\\charts\\BP2_03_segment_calibration.png",
+    "BP2_Rating_Master_Scale_Calibration\\artifacts\\BP2_03_test_grades.parquet"
+  ]
+}

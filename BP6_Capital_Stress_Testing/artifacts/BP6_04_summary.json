@@ -1,0 +1,379 @@
+{
+  "notebook": "BP6_04_impact_reporting_packaging",
+  "verdict": "BP6 COMPLETE - VALIDATED AND PACKAGED (2 open findings, accepted with conditions / monitoring)",
+  "generated_at_utc": "2026-12-27T07:57:29+00:00",
+  "content_sha256": "1db0c1f68254aaab1c823851ce3f3ad378c5f0a39cd291ede437d2e80bb31137",
+  "policy_sha256": "12450d4309f0178919516b5aeffd155b09ef6ddaf3e811f24a42e5f3c2403a9e",
+  "governance_decision": {
+    "date": "2026-12-27",
+    "by": "Model developer (decision delegated by the project owner, 2026-12-11)",
+    "decision": "Approve the capital and stress model for capital planning, stress testing and as a pricing input, with quarterly re-runs of the stress test",
+    "basis": "BP6_03 (policy v1.0.0): 10 of 10 frozen criteria met; back-test on the 2015-2017 defaults without a capital exception; capital service parity 2e-14"
+  },
+  "open_findings": [
+    "F-BP6-004",
+    "F-BP6-007"
+  ],
+  "capital_need": [
+    {
+      "scenario": "upside",
+      "z": -0.321,
+      "cet1_ratio_now": 0.1386933539,
+      "required_start_ratio": 0.0605652669,
+      "required_cet1_usd": 1620223406.1623657,
+      "gap_vs_current_usd": 0.0,
+      "annual_cost_of_gap_usd": 0.0
+    },
+    {
+      "scenario": "baseline",
+      "z": -0.543,
+      "cet1_ratio_now": 0.1235462924,
+      "required_start_ratio": 0.06825406,
+      "required_cet1_usd": 1825911636.1230876,
+      "gap_vs_current_usd": 0.0,
+      "annual_cost_of_gap_usd": 0.0
+    },
+    {
+      "scenario": "downside",
+      "z": -0.724,
+      "cet1_ratio_now": 0.1097813235,
+      "required_start_ratio": 0.0774582654,
+      "required_cet1_usd": 2072139710.1911645,
+      "gap_vs_current_usd": 0.0,
+      "annual_cost_of_gap_usd": 0.0
+    },
+    {
+      "scenario": "severe",
+      "z": -0.929,
+      "cet1_ratio_now": 0.0966624445,
+      "required_start_ratio": 0.0881693371,
+      "required_cet1_usd": 2358679008.401098,
+      "gap_vs_current_usd": 0.0,
+      "annual_cost_of_gap_usd": 0.0
+    },
+    {
+      "scenario": "sba_replay",
+      "z": -1.9124206313,
+      "cet1_ratio_now": 0.0531419838,
+      "required_start_ratio": 0.15151628,
+      "required_cet1_usd": 4053316956.003553,
+      "gap_vs_current_usd": 843113836.4415736,
+      "annual_cost_of_gap_usd": 101173660.37298883
+    },
+    {
+      "scenario": "basel_99_9",
+      "z": -3.0902323062,
+      "cet1_ratio_now": 0.0221114116,
+      "required_start_ratio": 0.2455302662,
+      "required_cet1_usd": 6568350220.8510275,
+      "gap_vs_current_usd": 3358147101.289048,
+      "annual_cost_of_gap_usd": 402977652.1546858
+    }
+  ],
+  "actions": [
+    {
+      "action": "A0 Current position",
+      "exposure_usd": 31679999999.999996,
+      "rwa_usd": 26751692663.016495,
+      "cet1_usd": 3210203119.5619793,
+      "start_ratio": 0.12,
+      "el_ttc_usd": 160676827.26601598,
+      "severe_cet1": 0.09666244452801231,
+      "sba_replay_cet1": 0.053141983831707026,
+      "z_star": -1.4580941857966567,
+      "probability_phi": 0.07240729189106977,
+      "cet1_needed_for_sba_usd": 4053316955.241721,
+      "extra_cet1_for_sba_usd": 843113835.6797419,
+      "exposure_change_usd": 0.0,
+      "extra_cet1_vs_current_usd": 0.0,
+      "annual_cost_usd": 0.0,
+      "el_change_usd": 0.0
+    },
+    {
+      "action": "A1 Raise CET1 to the SBA-replay requirement",
+      "exposure_usd": 31679999999.999996,
+      "rwa_usd": 26751692663.016495,
+      "cet1_usd": 4053316956.003553,
+      "start_ratio": 0.15151628,
+      "el_ttc_usd": 160676827.26601598,
+      "severe_cet1": 0.12306155128835738,
+      "sba_replay_cet1": 0.0700000000152328,
+      "z_star": -1.9124206316915608,
+      "probability_phi": 0.027911131885768707,
+      "cet1_needed_for_sba_usd": 4053316955.241721,
+      "extra_cet1_for_sba_usd": 0.0,
+      "exposure_change_usd": 0.0,
+      "extra_cet1_vs_current_usd": 843113836.4415736,
+      "annual_cost_usd": 101173660.37298883,
+      "el_change_usd": 0.0
+    },
+    {
+      "action": "A2 Run down 50% of G7-G10 exposure",
+      "exposure_usd": 30895000000.0,
+      "rwa_usd": 24842526085.258316,
+      "cet1_usd": 3210203119.5619793,
+      "start_ratio": 0.1292220891122232,
+      "el_ttc_usd": 125489838.01313053,
+      "severe_cet1": 0.10490985581923368,
+      "sba_replay_cet1": 0.05784149155993969,
+      "z_star": -1.5927023921444445,
+      "probability_phi": 0.05561348533109485,
+      "cet1_needed_for_sba_usd": 3787406778.2519116,
+      "extra_cet1_for_sba_usd": 577203658.6899323,
+      "exposure_change_usd": -784999999.9999962,
+      "extra_cet1_vs_current_usd": 0.0,
+      "annual_cost_usd": 0.0,
+      "el_change_usd": -35186989.252885446
+    },
+    {
+      "action": "A3 Run down 50% of G6-G10 exposure",
+      "exposure_usd": 30136666666.666664,
+      "rwa_usd": 23476494455.836372,
+      "cet1_usd": 3210203119.5619793,
+      "start_ratio": 0.13674116148818408,
+      "el_ttc_usd": 112095239.740668,
+      "severe_cet1": 0.11135001413738001,
+      "sba_replay_cet1": 0.06167567059484359,
+      "z_star": -1.6962430296632838,
+      "probability_phi": 0.044919932286719116,
+      "cet1_needed_for_sba_usd": 3586989105.325981,
+      "extra_cet1_for_sba_usd": 376785985.76400185,
+      "exposure_change_usd": -1543333333.333332,
+      "extra_cet1_vs_current_usd": 0.0,
+      "annual_cost_usd": 0.0,
+      "el_change_usd": -48581587.52534798
+    },
+    {
+      "action": "A4 A3 plus the remaining capital top-up",
+      "exposure_usd": 30136666666.666664,
+      "rwa_usd": 23476494455.836372,
+      "cet1_usd": 3586989105.325981,
+      "start_ratio": 0.1527906609768239,
+      "el_ttc_usd": 112095239.740668,
+      "severe_cet1": 0.12477214107844148,
+      "sba_replay_cet1": 0.07,
+      "z_star": -1.9124206313000003,
+      "probability_phi": 0.027911131910860087,
+      "cet1_needed_for_sba_usd": 3586989105.325981,
+      "extra_cet1_for_sba_usd": 0.0,
+      "exposure_change_usd": -1543333333.333332,
+      "extra_cet1_vs_current_usd": 376785985.76400185,
+      "annual_cost_usd": 45214318.29168022,
+      "el_change_usd": -48581587.52534798
+    }
+  ],
+  "approach": [
+    {
+      "approach": "Standardised (100%)",
+      "rwa_before_floor_usd": 31680000000.0,
+      "rwa_after_floor_usd": 31680000000.0,
+      "floor_binds": false,
+      "average_rw_pct": 100.0,
+      "minimum_capital_8pct_usd": 2534400000.0,
+      "cet1_at_12pct_usd": 3801600000.0
+    },
+    {
+      "approach": "Foundation IRB (supervisory LGD 40%)",
+      "rwa_before_floor_usd": 17813959479.13998,
+      "rwa_after_floor_usd": 22968000000.0,
+      "floor_binds": true,
+      "average_rw_pct": 72.5,
+      "minimum_capital_8pct_usd": 1837440000.0,
+      "cet1_at_12pct_usd": 2756160000.0
+    },
+    {
+      "approach": "Advanced IRB (real-loan downturn LGD 60.1%)",
+      "rwa_before_floor_usd": 26751692663.01649,
+      "rwa_after_floor_usd": 26751692663.01649,
+      "floor_binds": false,
+      "average_rw_pct": 84.4434743150773,
+      "minimum_capital_8pct_usd": 2140135413.0413194,
+      "cet1_at_12pct_usd": 3210203119.561979
+    }
+  ],
+  "pricing": [
+    {
+      "grade_label": "G2",
+      "companies": 3443,
+      "pd_ttc": 0.000983451,
+      "pd_reg": 0.0011090228,
+      "rw_firb": 0.2799252845,
+      "rw_airb": 0.4203711808,
+      "capital_per_1m_firb_usd": 22394.0227625585,
+      "capital_per_1m_airb_usd": 33629.6944614742,
+      "el_bps": 5.486113,
+      "capital_charge_bps_firb": 26.87282736,
+      "capital_charge_bps_airb": 40.355633399999995,
+      "min_spread_bps_firb": 32.35894036,
+      "min_spread_bps_airb": 45.84174639999999
+    },
+    {
+      "grade_label": "G3",
+      "companies": 2857,
+      "pd_ttc": 0.0016918815,
+      "pd_reg": 0.0019079091,
+      "rw_firb": 0.3802532724,
+      "rw_airb": 0.5710363656,
+      "capital_per_1m_firb_usd": 30420.2617924882,
+      "capital_per_1m_airb_usd": 45682.9092462063,
+      "el_bps": 9.438043,
+      "capital_charge_bps_firb": 36.50431416,
+      "capital_charge_bps_airb": 54.81949104,
+      "min_spread_bps_firb": 45.94235716,
+      "min_spread_bps_airb": 64.25753404
+    },
+    {
+      "grade_label": "G4",
+      "companies": 1421,
+      "pd_ttc": 0.0079295704,
+      "pd_reg": 0.0089420563,
+      "rw_firb": 0.7876351363,
+      "rw_airb": 1.1828124523,
+      "capital_per_1m_firb_usd": 63010.8109039554,
+      "capital_per_1m_airb_usd": 94624.9961848146,
+      "el_bps": 44.234555,
+      "capital_charge_bps_firb": 75.61297308,
+      "capital_charge_bps_airb": 113.54999544,
+      "min_spread_bps_firb": 119.84752808,
+      "min_spread_bps_airb": 157.78455044
+    },
+    {
+      "grade_label": "G5",
+      "companies": 857,
+      "pd_ttc": 0.0171167877,
+      "pd_reg": 0.0193023419,
+      "rw_firb": 1.0107569786,
+      "rw_airb": 1.5178804061,
+      "capital_per_1m_firb_usd": 80860.5582875439,
+      "capital_per_1m_airb_usd": 121430.4324875862,
+      "el_bps": 95.48480599999999,
+      "capital_charge_bps_firb": 97.03266995999999,
+      "capital_charge_bps_airb": 145.716519,
+      "min_spread_bps_firb": 192.51747595999998,
+      "min_spread_bps_airb": 241.201325
+    },
+    {
+      "grade_label": "G6",
+      "companies": 455,
+      "pd_ttc": 0.0316633995,
+      "pd_reg": 0.0357063354,
+      "rw_firb": 1.1995263779,
+      "rw_airb": 1.8013603904,
+      "capital_per_1m_firb_usd": 95962.11023194,
+      "capital_per_1m_airb_usd": 144108.8312357217,
+      "el_bps": 176.632065,
+      "capital_charge_bps_firb": 115.15453224000001,
+      "capital_charge_bps_airb": 172.93059744,
+      "min_spread_bps_firb": 291.78659724,
+      "min_spread_bps_airb": 349.56266244000005
+    },
+    {
+      "grade_label": "G7",
+      "companies": 243,
+      "pd_ttc": 0.0532837665,
+      "pd_reg": 0.0600872955,
+      "rw_firb": 1.4195224865,
+      "rw_airb": 2.1317343475,
+      "capital_per_1m_firb_usd": 113561.7989212145,
+      "capital_per_1m_airb_usd": 170538.7478037687,
+      "el_bps": 297.239774,
+      "capital_charge_bps_firb": 136.27415868,
+      "capital_charge_bps_airb": 204.64649736,
+      "min_spread_bps_firb": 433.51393268000004,
+      "min_spread_bps_airb": 501.88627136
+    },
+    {
+      "grade_label": "G8",
+      "companies": 139,
+      "pd_ttc": 0.0915566212,
+      "pd_reg": 0.1032470133,
+      "rw_firb": 1.7366388167,
+      "rw_airb": 2.6079563022,
+      "capital_per_1m_firb_usd": 138931.1053339443,
+      "capital_per_1m_airb_usd": 208636.5041741007,
+      "el_bps": 510.742224,
+      "capital_charge_bps_firb": 166.71732636,
+      "capital_charge_bps_airb": 250.36380504,
+      "min_spread_bps_firb": 677.45955036,
+      "min_spread_bps_airb": 761.1060290400001
+    },
+    {
+      "grade_label": "G9",
+      "companies": 69,
+      "pd_ttc": 0.131180195,
+      "pd_reg": 0.1479299166,
+      "rw_firb": 1.961040595,
+      "rw_airb": 2.9449463697,
+      "capital_per_1m_firb_usd": 156883.2476019197,
+      "capital_per_1m_airb_usd": 235595.7095746741,
+      "el_bps": 731.7795659999999,
+      "capital_charge_bps_firb": 188.25989712,
+      "capital_charge_bps_airb": 282.71485152,
+      "min_spread_bps_firb": 920.0394631199999,
+      "min_spread_bps_airb": 1014.49441752
+    },
+    {
+      "grade_label": "G10",
+      "companies": 20,
+      "pd_ttc": 0.1560180048,
+      "pd_reg": 0.175939138,
+      "rw_firb": 2.0570083878,
+      "rw_airb": 3.0890637345,
+      "capital_per_1m_firb_usd": 164560.6710223822,
+      "capital_per_1m_airb_usd": 247125.0987612029,
+      "el_bps": 870.335555,
+      "capital_charge_bps_firb": 197.47280519999998,
+      "capital_charge_bps_airb": 296.55011856,
+      "min_spread_bps_firb": 1067.8083602,
+      "min_spread_bps_airb": 1166.88567356
+    }
+  ],
+  "high_grade_watch": {
+    "defaults": 21,
+    "expected": 12.171793546649345,
+    "companies": 89,
+    "p_value": 0.007962616977823177,
+    "severity": "Medium"
+  },
+  "timing_s": [
+    {
+      "section": "1 entry checks",
+      "seconds": 3.455
+    },
+    {
+      "section": "2 governance",
+      "seconds": 0.001
+    },
+    {
+      "section": "3 capital plan",
+      "seconds": 4.937
+    },
+    {
+      "section": "4 approach",
+      "seconds": 0.004
+    },
+    {
+      "section": "5 pricing",
+      "seconds": 0.013
+    },
+    {
+      "section": "6 monitoring",
+      "seconds": 0.028
+    },
+    {
+      "section": "7 model card",
+      "seconds": 0.012
+    }
+  ],
+  "outputs": [
+    "BP6_Capital_Stress_Testing\\reports\\excel\\BP6_04_Impact_Packaging.xlsx",
+    "BP6_Capital_Stress_Testing\\reports\\word\\BP6_04_Impact_Packaging.docx",
+    "BP6_Capital_Stress_Testing\\docs\\BP6_model_card.md",
+    "BP6_Capital_Stress_Testing\\docs\\BP6_change_log.md",
+    "BP6_Capital_Stress_Testing\\artifacts\\BP6_package_manifest.csv",
+    "99_Executive_Rollup\\artifacts\\BP6_rollup.json",
+    "BP6_Capital_Stress_Testing\\reports\\charts\\BP6_04_capital_plan_actions.png",
+    "BP6_Capital_Stress_Testing\\reports\\charts\\BP6_04_rwa_by_approach.png",
+    "BP6_Capital_Stress_Testing\\reports\\charts\\BP6_04_min_spread_by_grade.png"
+  ]
+}

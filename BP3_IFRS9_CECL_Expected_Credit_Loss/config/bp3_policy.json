@@ -1,0 +1,306 @@
+{
+  "model_id": "CCR-BP3-ECL-001",
+  "frozen_utc": "2026-12-20T10:44:42+00:00",
+  "data_version": "dv_e8e2f1a8a5bf",
+  "criteria_sha256": "b4c779f677e21a5d40d23ca0e363fab507a51441c5d76743b6a3fdec73b2be11",
+  "supersedes_sha256": "09685ca302d300ab9a42f61ea7f05e0c9c5276af7b87f4f4286b8c80cbd1f13a",
+  "criteria": {
+    "version": "1.1.0",
+    "change_note": "1.1.0: scenario reversion now returns the hazard to the through-the-cycle hazard (the long-run average loss rate) instead of the Vasicek factor 0, which is the median year (about half the long-run PD); SICR and back-test wording made explicit (through-the-cycle term structure). No threshold changed. 1.0.0: first freeze.",
+    "primary_metric": "term-structure calibration on the out-of-time TEST split (2015-2017): observed 2-year and 3-year cumulative defaults inside the cycle-adjusted 95% interval of the predicted cumulative PDs of the through-the-cycle term structure (scenario overlays cannot be back-tested on one realised path)",
+    "horizon_years": 3,
+    "term_structures": {
+      "constant_hazard": "cum(g,h) = 1 - (1 - PD_g)^h: the BP2 grade PD every year, no migration (simplest benchmark)",
+      "markov_anchored": "Markov chain on BP2 grades with absorbing default: survivor transitions from development counts (+0.5 per cell), default column = BP2 grade PD, so year 1 equals the master scale exactly",
+      "cohort_ratio": "empirical cumulative default rates by grade (Jeffreys, monotone) give each grade's hazard shape; level anchored to the BP2 grade PD in year 1"
+    },
+    "sicr_rules": {
+      "relative_x2": {
+        "type": "relative",
+        "multiple": 2.0,
+        "abs_pp": 0.5,
+        "definition": "through-the-cycle lifetime (3-year) PD now >= 2 x at origination AND at least +0.5 pp"
+      },
+      "relative_x3": {
+        "type": "relative",
+        "multiple": 3.0,
+        "abs_pp": 0.5,
+        "definition": "through-the-cycle lifetime (3-year) PD now >= 3 x at origination AND at least +0.5 pp"
+      },
+      "notches_2": {
+        "type": "notches",
+        "n": 2,
+        "definition": "downgraded by 2 or more grades since origination"
+      },
+      "notches_3": {
+        "type": "notches",
+        "n": 3,
+        "definition": "downgraded by 3 or more grades since origination"
+      },
+      "backstop_only": {
+        "type": "backstop_only",
+        "definition": "only the watch-list backstop (BP2 watch-list entry grade or worse)"
+      }
+    },
+    "sicr_common": "every rule also moves an exposure to stage 2 when its grade is at or above the BP2 watch-list entry grade (backstop); the low-credit-risk exemption keeps grades whose PD band ends at or below 0.40% in stage 1 unless the backstop fires (IFRS 9 5.5.10). Origination = the first year the obligor has a BP2 grade (ASSUMPTION: the dataset has no loan origination dates).",
+    "scenarios": {
+      "rules": {
+        "upside": "p80",
+        "baseline": "p50",
+        "downside": "p20",
+        "severe": "min"
+      },
+      "weights": {
+        "upside": 0.15,
+        "baseline": 0.5,
+        "downside": 0.25,
+        "severe": 0.1
+      },
+      "history": "implied systematic factor Z per year over the BP1 long-run-average window (development years only)",
+      "path": "scenario hazard (Vasicek point-in-time hazard at the scenario factor) for the reasonable-and-supportable period (2 years), then straight-line reversion of the hazard to the through-the-cycle hazard over 1 year (CECL ASC 326-20-30-9 reversion to historical loss information; IFRS 9 B5.5.50)",
+      "reversion_target": "through-the-cycle hazard of the chosen term structure (the long-run average loss rate)",
+      "rs_years": 2,
+      "reversion_years": 1
+    },
+    "selection": {
+      "term_structure": {
+        "eligibility": "on development: monotone in horizon and across grades; holdout (2011-2014) 2-year and 3-year cumulative defaults inside the cycle-adjusted 95% interval",
+        "ranking": "mean log loss of the 2-year and 3-year outcomes on the 2011-2014 holdout, term structure estimated on 2006-2010 only; lowest wins",
+        "tie_tolerance_rel": 0.005,
+        "preference": [
+          "constant_hazard",
+          "markov_anchored",
+          "cohort_ratio"
+        ],
+        "if_none_eligible": "fewest failed eligibility checks, then lowest holdout log loss, then preference",
+        "final_fit": "the chosen term structure re-estimated on all development years 2006-2014"
+      },
+      "sicr": {
+        "eligibility": "on development years 2010-2014 (four or more years after the first graded year): stage-2 share <= 25%, stage-2 share of next-12-month defaults >= 60%, stage-2 12-month default rate >= 3 x stage 1",
+        "ranking": "highest (share of next-12-month defaults in stage 2) minus (stage-2 share of exposures) - catch defaults early without flooding stage 2",
+        "tie_tolerance_abs": 0.005,
+        "preference": [
+          "relative_x2",
+          "relative_x3",
+          "notches_2",
+          "notches_3",
+          "backstop_only"
+        ],
+        "if_none_eligible": "fewest failed eligibility checks, then the ranking metric, then preference"
+      }
+    },
+    "structure": {
+      "cum_pd_monotone_in_horizon": true,
+      "cum_pd_monotone_across_grades": true
+    },
+    "calibration": {
+      "interval": "95%, variance = overdispersion x binomial (overdispersion measured on development years)",
+      "horizons_tested": [
+        1,
+        2,
+        3
+      ],
+      "max_horizons_outside_interval": 0,
+      "grade_tests_99_monitoring": "one-sided exact binomial per grade at 2 and 3 years - reported, not binding"
+    },
+    "scenarios_check": {
+      "ecl_order": "severe >= downside >= baseline >= upside",
+      "weighted_ge_baseline": true
+    },
+    "staging": {
+      "max_stage2_share": 0.25,
+      "min_stage2_default_capture": 0.6,
+      "min_stage2_to_stage1_dr_ratio": 3.0
+    },
+    "ecl": {
+      "coverage_increasing_by_stage": true,
+      "lifetime_ge_12m_every_exposure": true,
+      "engine_parity_max_abs_usd": 1.0,
+      "engine_seconds_max_test_book": 5.0
+    },
+    "no_lowering_rule": "Thresholds may never be lowered to pass. Any change needs an approved entry or CCR_REFREEZE=1 and is logged in governance/policy_change_log.csv."
+  },
+  "assumptions": {
+    "lgd": 0.4,
+    "lgd_note": "ASSUMPTION - Basel F-IRB senior unsecured LGD from the BP1 policy; no downturn or workout model",
+    "ead_usd": 10000000.0,
+    "ead_note": "ASSUMPTION - equal fully drawn exposure per company-year (BP2); no amortisation, no undrawn limits",
+    "eir": 0.06,
+    "eir_note": "ASSUMPTION - 6% effective interest rate for discounting IFRS 9 ECL (mid-year)",
+    "remaining_life_years": 3,
+    "life_note": "ASSUMPTION - 3-year remaining life for every exposure; also the longest horizon the data can verify (3-year outcomes observable for 2015 test rows)",
+    "cecl_discounting": "none (ASC 326 permits a non-discounted loss-rate method)",
+    "scenario_weights": {
+      "upside": 0.15,
+      "baseline": 0.5,
+      "downside": 0.25,
+      "severe": 0.1
+    },
+    "weights_note": "ASSUMPTION - management judgement weights; sensitivity shown in BP3_04",
+    "origination": "first year with a BP2 grade (2006 or later) - ASSUMPTION"
+  },
+  "lock": {
+    "bp1_model_fingerprint": "cff7ac85256fc10e5715c1d24c164e124ac7f7003b9ccbb0db48ce01e79987c4",
+    "bp1_policy_sha256": "77ed8ed59a3d0ad3f6ece90a3b5927625272d9a0b9292b3251ad014d58f89c5a",
+    "bp2_policy_sha256": "55a334b061cc4173be6e0714171e11efbb06799270f16ebd7a0abb381f8d91bc",
+    "bp2_scale_sha256": "79d35e4a2524802ccac02c7cec68803be4584251bc525a5f25986d3485aa12e8",
+    "data_version": "dv_e8e2f1a8a5bf",
+    "locked_utc": "2026-12-20T10:49:55+00:00"
+  },
+  "inherited": {
+    "data_end_year": 2018,
+    "long_run_avg_1y_dr": 0.009265,
+    "lra_window": [
+      2002,
+      2014
+    ],
+    "lgd": 0.4,
+    "ead_usd": 10000000.0,
+    "backstop_grade": 6,
+    "lcr_max_grade": 3,
+    "grade_pd": [
+      0.0009834510007370758,
+      0.0009834510007370758,
+      0.0016918815001212462,
+      0.007929570384077014,
+      0.017116787683908178,
+      0.031663399490783076,
+      0.05328376653669992,
+      0.09155662123190415,
+      0.1311801949509719,
+      0.1560180047516143
+    ],
+    "n_grades": 10
+  },
+  "cycle_history": {
+    "years": [
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014
+    ],
+    "rows": [
+      4643,
+      4409,
+      4337,
+      4197,
+      4116,
+      3998,
+      3843,
+      3727,
+      3610,
+      3486,
+      3458,
+      3464,
+      3483
+    ],
+    "defaults": [
+      17,
+      29,
+      46,
+      40,
+      51,
+      59,
+      58,
+      23,
+      35,
+      25,
+      26,
+      28,
+      32
+    ],
+    "default_rate": [
+      0.003661425802283007,
+      0.006577455205261964,
+      0.010606409960802398,
+      0.009530617107457708,
+      0.01239067055393586,
+      0.014757378689344673,
+      0.015092375748113453,
+      0.006171183257311511,
+      0.009695290858725761,
+      0.00717154331612163,
+      0.007518796992481203,
+      0.008083140877598153,
+      0.00918748205569911
+    ],
+    "z": [
+      0.11430250854030355,
+      -0.2959572260788894,
+      -0.6517035054826724,
+      -0.5702460249563045,
+      -0.7721582414143074,
+      -0.9106090817955904,
+      -0.9286313045722582,
+      -0.2500038626370096,
+      -0.5832193975905785,
+      -0.358828264655186,
+      -0.3934788668829358,
+      -0.4468950225170698,
+      -0.5425708429118207
+    ],
+    "rho": 0.19550823648202997,
+    "overdispersion": 4.953624644124892,
+    "scenario_z": {
+      "upside": -0.32110564150940796,
+      "baseline": -0.5425708429118207,
+      "downside": -0.7239763470416534,
+      "severe": -0.9286313045722582
+    }
+  },
+  "development": {
+    "years": [
+      2006,
+      2014
+    ],
+    "estimate_years": [
+      2006,
+      2010
+    ],
+    "holdout_years": [
+      2011,
+      2014
+    ],
+    "sicr_years": [
+      2010,
+      2014
+    ],
+    "rows": 33185,
+    "defaults_1y": 337,
+    "defaults_3y": 923
+  },
+  "charter": {
+    "model_id": "CCR-BP3-ECL-001",
+    "model_name": "Corporate Expected Credit Loss Engine (IFRS 9 staging and ECL, CECL lifetime loss)",
+    "business_question": "How much expected credit loss should be provided for each corporate exposure: 12-month ECL (stage 1) or lifetime ECL (stage 2, after a significant increase in credit risk) under IFRS 9, and lifetime ECL for every exposure under CECL - weighted over credit-cycle scenarios?",
+    "unit_of_analysis": "obligor-year: a performing exposure on the statement availability date, graded by the BP2 master scale",
+    "inputs": "BP2 grade and grade PD (scale C1 Doubling 10-grade); BP1 champion PD behind it; the dataset's own yearly default rates",
+    "outputs": "cumulative PD term structure by grade (1-3 years); scenario PDs; IFRS 9 stage (1 or 2); 12-month and lifetime ECL; CECL lifetime ECL; probability-weighted ECL and coverage ratios",
+    "decision_uses": [
+      "loan-loss provisions in the financial statements (IFRS 9 / CECL)",
+      "stage-2 monitoring and watch list",
+      "credit-risk appetite and limits by stage",
+      "stress testing (BP6) and capital planning",
+      "pricing of expected loss over the life of the loan"
+    ],
+    "users": [
+      "finance (provisioning)",
+      "credit risk management",
+      "credit officers",
+      "audit and model risk management (independent validation)"
+    ],
+    "in_scope": "performing obligor-years of the BP1 / BP2 population (US listed companies, 2006-2017 with BP2 grades)",
+    "out_of_scope": "stage 3 workout and recovery modelling (LGD (loss given default) is an ASSUMPTION); purchased or originated credit-impaired assets; undrawn commitments (CCF (credit conversion factor) not modelled); payment data (no days-past-due in the dataset, so the 30-days-past-due backstop cannot be applied)",
+    "time_split": "development = BP2 out-of-fold grades 2006-2014 (selection: estimate 2006-2010, holdout 2011-2014); test = 2015-2017 BP2 test grades, outcomes at 2 and 3 years read only in BP3_03",
+    "random_seed": 42
+  }
+}

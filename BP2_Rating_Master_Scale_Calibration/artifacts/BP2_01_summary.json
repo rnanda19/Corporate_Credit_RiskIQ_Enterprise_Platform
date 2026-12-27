@@ -1,0 +1,165 @@
+{
+  "notebook": "BP2_01_business_understanding_policy",
+  "model_id": "CCR-BP2-MS-001",
+  "verdict": "POLICY FROZEN - READY FOR SCALE BUILDING",
+  "ready": true,
+  "generated_at_utc": "2026-12-20T09:32:34+00:00",
+  "data_version": "dv_e8e2f1a8a5bf",
+  "criteria_sha256": "55a334b061cc4173be6e0714171e11efbb06799270f16ebd7a0abb381f8d91bc",
+  "policy_version": "1.2.0",
+  "freeze_note": "re-frozen as version 1.2.0 (approved change, logged in governance/policy_change_log.csv)",
+  "bp1_lock": {
+    "bp1_policy_sha256": "77ed8ed59a3d0ad3f6ece90a3b5927625272d9a0b9292b3251ad014d58f89c5a",
+    "bp1_champion": "LightGBM (monotone)",
+    "bp1_model_fingerprint": "cff7ac85256fc10e5715c1d24c164e124ac7f7003b9ccbb0db48ce01e79987c4",
+    "bp1_test_pd_sha256": "c237668899bdcab9f9ca95eddf7dfb02b8386be291a4289593bb35788d1cf47a",
+    "data_version": "dv_e8e2f1a8a5bf",
+    "locked_utc": "2026-12-20T09:32:31+00:00"
+  },
+  "bp1_lock_checks": {
+    "BP1 champion trained on the frozen BP1 policy": true,
+    "BP1 champion built on the current Gold data version": true,
+    "BP1_02 summary matches the saved champion": true,
+    "BP1_03 validated this exact champion": true,
+    "BP1_04 packaged this exact champion": true
+  },
+  "long_run_avg_1y_dr": 0.009265,
+  "regulatory_lra_with_moc": 0.010448,
+  "pd_floor": 0.0005,
+  "development": {
+    "years": [
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014
+    ],
+    "rows": 33185,
+    "defaults": 337
+  },
+  "baseline": {
+    "deciles_under_predicted_5pct": 1,
+    "deciles_over_predicted_5pct": 1,
+    "adjacent_inversions": 2
+  },
+  "candidates": [
+    "C1 Doubling 10-grade",
+    "C2 Tripling 7-grade",
+    "C3 Root-2 16-grade",
+    "C4 Data-driven 10-grade",
+    "C5 Doubling 12-grade, notched low end"
+  ],
+  "estimators": [
+    "empirical_jeffreys",
+    "model_mean",
+    "scale_midpoint"
+  ],
+  "recalibrations": [
+    "none",
+    "logit_linear",
+    "isotonic_binned"
+  ],
+  "archive_note": "v1.1.0 outputs archived to BP2_Rating_Master_Scale_Calibration\\archive\\v1.1.0 (87 files, SHA-256 manifest) before any v1.2.0 write",
+  "gates": [
+    {
+      "gate": "BP1 champion validated and packaged (fingerprint lock)",
+      "pass": true,
+      "detail": "5/5"
+    },
+    {
+      "gate": "Development out-of-fold defaults >= 200",
+      "pass": true,
+      "detail": "337"
+    },
+    {
+      "gate": "Development years >= 5 (Basel PD data length)",
+      "pass": true,
+      "detail": "9"
+    },
+    {
+      "gate": "Test split rows >= 5,000 (enough for grade tests)",
+      "pass": true,
+      "detail": "9,504"
+    },
+    {
+      "gate": "Long-run average and Margin of Conservatism available",
+      "pass": true,
+      "detail": "0.927% / 1.045%"
+    },
+    {
+      "gate": "Every candidate scale has >= 7 non-default grades",
+      "pass": true,
+      "detail": "10, 7, 16, 10, 12"
+    },
+    {
+      "gate": "Finding F-BP1-002 handed over to BP2",
+      "pass": true,
+      "detail": "Closed - remediated in BP2"
+    },
+    {
+      "gate": "Gold data version consistent with BP1",
+      "pass": true,
+      "detail": "dv_e8e2f1a8a5bf"
+    },
+    {
+      "gate": "Success criteria frozen with SHA-256",
+      "pass": true,
+      "detail": "55a334b061cc4173"
+    }
+  ],
+  "timing_s": [
+    {
+      "section": "1 inputs",
+      "seconds": 8.048
+    },
+    {
+      "section": "2 charter",
+      "seconds": 0.001
+    },
+    {
+      "section": "3 bp1 inputs",
+      "seconds": 0.018
+    },
+    {
+      "section": "4 baseline",
+      "seconds": 0.032
+    },
+    {
+      "section": "5 candidates",
+      "seconds": 0.003
+    },
+    {
+      "section": "6 policy freeze",
+      "seconds": 0.005
+    },
+    {
+      "section": "7 regulatory map",
+      "seconds": 0.003
+    },
+    {
+      "section": "8 leakage register",
+      "seconds": 0.003
+    },
+    {
+      "section": "9 gates",
+      "seconds": 0.005
+    },
+    {
+      "section": "10 reports",
+      "seconds": 2.392
+    }
+  ],
+  "outputs": [
+    "BP2_Rating_Master_Scale_Calibration\\config\\bp2_policy.json",
+    "governance\\model_inventory.json",
+    "BP2_Rating_Master_Scale_Calibration\\reports\\excel\\BP2_01_Business_Understanding_Policy.xlsx",
+    "BP2_Rating_Master_Scale_Calibration\\reports\\word\\BP2_01_Model_Development_Plan.docx",
+    "BP2_Rating_Master_Scale_Calibration\\reports\\charts\\BP2_01_baseline_oof_deciles.png",
+    "BP2_Rating_Master_Scale_Calibration\\reports\\charts\\BP2_01_candidate_scales.png",
+    "BP2_Rating_Master_Scale_Calibration\\reports\\charts\\BP2_01_test_power.png"
+  ]
+}

@@ -1,0 +1,395 @@
+{
+  "generated_at_utc": "2026-12-11T03:57:09+00:00",
+  "data_version": "dv_e8e2f1a8a5bf",
+  "pipeline_version": "1.1.0",
+  "source": "lombardo2022_us_bankruptcy",
+  "raw_profile": {
+    "rows": 78682,
+    "columns": 23,
+    "obligors": 8971,
+    "fiscal_year_min": 1999,
+    "fiscal_year_max": 2018,
+    "blank_cells": 0,
+    "duplicate_rows": 0
+  },
+  "duplicate_columns": {
+    "total_revenue": 1.0
+  },
+  "rules_by_stage": [
+    {
+      "rule_id": "DQ01",
+      "description": "One row per obligor-year",
+      "severity": "critical",
+      "dimension": "integrity",
+      "raw_pct": 100.0,
+      "after_unit_rule_pct": 100.0,
+      "after_repair_pct": 100.0,
+      "failing_rows_now": 0
+    },
+    {
+      "rule_id": "DQ02",
+      "description": "",
+      "severity": "critical",
+      "dimension": "completeness",
+      "raw_pct": 100.0,
+      "after_unit_rule_pct": 100.0,
+      "after_repair_pct": 100.0,
+      "failing_rows_now": 0
+    },
+    {
+      "rule_id": "DQ03",
+      "description": "EBITDA = EBIT + D&A",
+      "severity": "critical",
+      "dimension": "accuracy",
+      "raw_pct": 55.47,
+      "after_unit_rule_pct": 97.94,
+      "after_repair_pct": 100.0,
+      "failing_rows_now": 3
+    },
+    {
+      "rule_id": "DQ04",
+      "description": "Gross profit = net sales - COGS",
+      "severity": "critical",
+      "dimension": "accuracy",
+      "raw_pct": 55.93,
+      "after_unit_rule_pct": 98.17,
+      "after_repair_pct": 100.0,
+      "failing_rows_now": 2
+    },
+    {
+      "rule_id": "DQ05",
+      "description": "",
+      "severity": "critical",
+      "dimension": "accuracy",
+      "raw_pct": 85.24,
+      "after_unit_rule_pct": 99.41,
+      "after_repair_pct": 99.89,
+      "failing_rows_now": 83
+    },
+    {
+      "rule_id": "DQ06",
+      "description": "",
+      "severity": "critical",
+      "dimension": "accuracy",
+      "raw_pct": 87.1,
+      "after_unit_rule_pct": 99.38,
+      "after_repair_pct": 99.87,
+      "failing_rows_now": 105
+    },
+    {
+      "rule_id": "DQ07",
+      "description": "",
+      "severity": "critical",
+      "dimension": "accuracy",
+      "raw_pct": 89.35,
+      "after_unit_rule_pct": 99.48,
+      "after_repair_pct": 99.86,
+      "failing_rows_now": 110
+    },
+    {
+      "rule_id": "DQ08",
+      "description": "",
+      "severity": "critical",
+      "dimension": "accuracy",
+      "raw_pct": 86.2,
+      "after_unit_rule_pct": 99.39,
+      "after_repair_pct": 99.85,
+      "failing_rows_now": 119
+    },
+    {
+      "rule_id": "DQ09",
+      "description": "",
+      "severity": "warning",
+      "dimension": "validity",
+      "raw_pct": 100.0,
+      "after_unit_rule_pct": 100.0,
+      "after_repair_pct": 100.0,
+      "failing_rows_now": 0
+    },
+    {
+      "rule_id": "DQ10",
+      "description": "",
+      "severity": "warning",
+      "dimension": "validity",
+      "raw_pct": 100.0,
+      "after_unit_rule_pct": 100.0,
+      "after_repair_pct": 100.0,
+      "failing_rows_now": 1
+    },
+    {
+      "rule_id": "DQ11",
+      "description": "",
+      "severity": "warning",
+      "dimension": "validity",
+      "raw_pct": 100.0,
+      "after_unit_rule_pct": 100.0,
+      "after_repair_pct": 100.0,
+      "failing_rows_now": 0
+    },
+    {
+      "rule_id": "DQ12",
+      "description": "",
+      "severity": "warning",
+      "dimension": "validity",
+      "raw_pct": 100.0,
+      "after_unit_rule_pct": 100.0,
+      "after_repair_pct": 100.0,
+      "failing_rows_now": 0
+    },
+    {
+      "rule_id": "DQ13",
+      "description": "",
+      "severity": "warning",
+      "dimension": "accuracy",
+      "raw_pct": 90.83,
+      "after_unit_rule_pct": 99.44,
+      "after_repair_pct": 99.87,
+      "failing_rows_now": 100
+    },
+    {
+      "rule_id": "DQ14",
+      "description": "statement_available_date after fiscal_year_end",
+      "severity": "critical",
+      "dimension": "timeliness",
+      "raw_pct": 100.0,
+      "after_unit_rule_pct": 100.0,
+      "after_repair_pct": 100.0,
+      "failing_rows_now": 0
+    }
+  ],
+  "dimensions": [
+    {
+      "dimension": "accuracy",
+      "rules": 7,
+      "min_pass_rate": 0.9984875829287512,
+      "mean_pass_rate": 0.9990522428437073
+    },
+    {
+      "dimension": "completeness",
+      "rules": 1,
+      "min_pass_rate": 1.0,
+      "mean_pass_rate": 1.0
+    },
+    {
+      "dimension": "integrity",
+      "rules": 1,
+      "min_pass_rate": 1.0,
+      "mean_pass_rate": 1.0
+    },
+    {
+      "dimension": "timeliness",
+      "rules": 1,
+      "min_pass_rate": 1.0,
+      "mean_pass_rate": 1.0
+    },
+    {
+      "dimension": "validity",
+      "rules": 4,
+      "min_pass_rate": 0.9999872906128466,
+      "mean_pass_rate": 0.9999968226532117
+    }
+  ],
+  "corrections": {
+    "neighbour_years_x1000": 5388,
+    "identity_DQ03": 1621,
+    "identity_DQ04": 1440
+  },
+  "events": {
+    "defaulted_obligors": 609,
+    "exit_without_default": 5675,
+    "present_at_end_of_data": 2687,
+    "post_default_rows": 0
+  },
+  "splits": [
+    {
+      "split": "train",
+      "firm_years": 55927,
+      "obligors": 7719,
+      "defaults_1y": 403,
+      "defaults_2y": 820,
+      "defaults_3y": 1243,
+      "rate_1y_%": 0.721,
+      "rate_2y_%": 1.466,
+      "rate_3y_%": 2.223
+    },
+    {
+      "split": "validation",
+      "firm_years": 10473,
+      "obligors": 4074,
+      "defaults_1y": 87,
+      "defaults_2y": 181,
+      "defaults_3y": 269,
+      "rate_1y_%": 0.831,
+      "rate_2y_%": 1.728,
+      "rate_3y_%": 2.569
+    },
+    {
+      "split": "test",
+      "firm_years": 12282,
+      "obligors": 3700,
+      "defaults_1y": 119,
+      "defaults_2y": 202,
+      "defaults_3y": 256,
+      "rate_1y_%": 0.969,
+      "rate_2y_%": 1.645,
+      "rate_3y_%": 2.084
+    }
+  ],
+  "id_audit": {
+    "obligor_ids": 8971,
+    "source_stated_entities": 8262,
+    "obligors_with_year_gaps": 710,
+    "single_year_obligors": 755,
+    "firm_years_with_identical_financials_under_different_ids": 1
+  },
+  "referee": [
+    {
+      "variable": "current_assets",
+      "cells": 17481,
+      "agree": 17468,
+      "agreement_pct": 99.926
+    },
+    {
+      "variable": "total_assets",
+      "cells": 17481,
+      "agree": 17472,
+      "agreement_pct": 99.949
+    },
+    {
+      "variable": "inventory",
+      "cells": 17481,
+      "agree": 17474,
+      "agreement_pct": 99.96
+    },
+    {
+      "variable": "total_receivables",
+      "cells": 17481,
+      "agree": 17466,
+      "agreement_pct": 99.914
+    },
+    {
+      "variable": "total_current_liabilities",
+      "cells": 17481,
+      "agree": 17467,
+      "agreement_pct": 99.92
+    },
+    {
+      "variable": "total_liabilities",
+      "cells": 17481,
+      "agree": 17468,
+      "agreement_pct": 99.926
+    },
+    {
+      "variable": "total_long_term_debt",
+      "cells": 17481,
+      "agree": 17168,
+      "agreement_pct": 98.209
+    },
+    {
+      "variable": "retained_earnings",
+      "cells": 17481,
+      "agree": 17415,
+      "agreement_pct": 99.622
+    },
+    {
+      "variable": "net_sales",
+      "cells": 17481,
+      "agree": 17475,
+      "agreement_pct": 99.966
+    },
+    {
+      "variable": "cost_of_goods_sold",
+      "cells": 17481,
+      "agree": 17475,
+      "agreement_pct": 99.966
+    },
+    {
+      "variable": "gross_profit",
+      "cells": 17481,
+      "agree": 17475,
+      "agreement_pct": 99.966
+    },
+    {
+      "variable": "total_operating_expenses",
+      "cells": 17481,
+      "agree": 17463,
+      "agreement_pct": 99.897
+    },
+    {
+      "variable": "depreciation_and_amortization",
+      "cells": 17481,
+      "agree": 17476,
+      "agreement_pct": 99.971
+    },
+    {
+      "variable": "ebit",
+      "cells": 17481,
+      "agree": 17476,
+      "agreement_pct": 99.971
+    },
+    {
+      "variable": "ebitda",
+      "cells": 17481,
+      "agree": 17476,
+      "agreement_pct": 99.971
+    },
+    {
+      "variable": "net_income",
+      "cells": 17481,
+      "agree": 17406,
+      "agreement_pct": 99.571
+    },
+    {
+      "variable": "market_value_equity",
+      "cells": 17481,
+      "agree": 17474,
+      "agreement_pct": 99.96
+    }
+  ],
+  "label_agreement": 1.0,
+  "intake_replay": {
+    "year": 2018,
+    "rows_identical": 1.0,
+    "max_feature_diff": 0.0,
+    "nan_mismatch": 0
+  },
+  "gates": [
+    {
+      "gate": "Critical data-quality rules (weakest rule)",
+      "value": 0.9984875829287512,
+      "threshold": 0.995,
+      "pass": true
+    },
+    {
+      "gate": "Point-in-time proof",
+      "value": 1.0,
+      "threshold": 1.0,
+      "pass": true
+    },
+    {
+      "gate": "Intake replay: rows identical to build",
+      "value": 1.0,
+      "threshold": 0.999,
+      "pass": true
+    },
+    {
+      "gate": "Referee agreement (weakest variable)",
+      "value": 0.98209,
+      "threshold": 0.97,
+      "pass": true
+    },
+    {
+      "gate": "Referee obligors matched",
+      "value": 5827.0,
+      "threshold": 1000.0,
+      "pass": true
+    },
+    {
+      "gate": "Label agreement with authors' files",
+      "value": 1.0,
+      "threshold": 1.0,
+      "pass": true
+    }
+  ],
+  "gold_certified": true
+}

@@ -1,0 +1,104 @@
+{
+  "notebook": "BP1_05_executive_report",
+  "generated_at_utc": "2026-12-27T13:11:17+00:00",
+  "verdict": "BP1 COMPLETE - VALIDATED AND PACKAGED",
+  "outputs": {
+    "word": "BP1_Corporate_PD_Scoring\\reports\\word\\BP1_Executive_Report.docx",
+    "excel": "BP1_Corporate_PD_Scoring\\reports\\excel\\BP1_Executive_Report.xlsx",
+    "powerpoint": "BP1_Corporate_PD_Scoring\\reports\\powerpoint\\BP1_Executive_Report.pptx",
+    "pdf": "BP1_Corporate_PD_Scoring\\reports\\pdf\\BP1_Executive_Report.pdf",
+    "html": "BP1_Corporate_PD_Scoring\\reports\\html\\BP1_Executive_Report.html",
+    "powerbi_pbix": "BP1_Corporate_PD_Scoring\\reports\\powerbi\\BP1_Power_BI_Dashboard.pbix",
+    "powerbi_guide": "BP1_Corporate_PD_Scoring\\reports\\powerbi\\BP1_PowerBI_build_guide.md"
+  },
+  "slides": 37,
+  "excel_sheets": 18,
+  "pdf_pages": 36,
+  "html_mb": 2.46,
+  "data_source": {
+    "repository": "https://github.com/sowide/bankruptcy_dataset",
+    "licence": "CC-BY-4.0",
+    "companies": 8971,
+    "company_years": 78682,
+    "years": [
+      1999,
+      2018
+    ],
+    "banks_sic60_companies": 8,
+    "banks_sic60_pct_rows": 0.071
+  },
+  "recommendations": [
+    {
+      "id": "R1",
+      "priority": "High",
+      "title": "Set the decline / referral cut-off at the riskiest 5%",
+      "deadline": "Live within 6 months",
+      "owner": "Credit Policy with Credit Risk Modelling"
+    },
+    {
+      "id": "R2",
+      "priority": "High",
+      "title": "Recalibrate on the institution's own portfolio before any lending use",
+      "deadline": "Before production use",
+      "owner": "Credit Risk Modelling; validated by Model Risk Management"
+    },
+    {
+      "id": "R3",
+      "priority": "High",
+      "title": "Monitor stability, ranking and calibration every quarter",
+      "deadline": "Quarterly from go-live",
+      "owner": "Model Risk Management (model monitoring)"
+    },
+    {
+      "id": "R4",
+      "priority": "Low",
+      "title": "Track the thin and weak segments separately",
+      "deadline": "Each quarter / annual review",
+      "owner": "Model Risk Management"
+    },
+    {
+      "id": "R5",
+      "priority": "Medium",
+      "title": "Use the regulatory PD for capital only, the best estimate everywhere else",
+      "deadline": "From go-live",
+      "owner": "Capital Management and Finance (IFRS 9 / CECL)"
+    },
+    {
+      "id": "R6",
+      "priority": "Low",
+      "title": "Replace years_in_panel with the institution's own tenure field",
+      "deadline": "Production onboarding",
+      "owner": "Credit Risk Modelling"
+    },
+    {
+      "id": "R7",
+      "priority": "Low",
+      "title": "Build and test the scoring container in CI before deployment",
+      "deadline": "Within 2 weeks",
+      "owner": "IT / MLOps (machine learning operations)"
+    }
+  ],
+  "timing_s": [
+    {
+      "section": "1 load results",
+      "seconds": 3.858
+    },
+    {
+      "section": "2 row data",
+      "seconds": 0.266
+    },
+    {
+      "section": "2b data source",
+      "seconds": 0.348
+    },
+    {
+      "section": "3 feed",
+      "seconds": 0.126
+    },
+    {
+      "section": "4 generate",
+      "seconds": 18.956
+    }
+  ],
+  "total_seconds": 24.93
+}

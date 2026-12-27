@@ -1,0 +1,49 @@
+ref,bp,priority,title,deadline,owner
+BP1-R1,BP1,High,Set the decline / referral cut-off at the riskiest 5%,Live within 6 months,Credit Policy with Credit Risk Modelling
+BP1-R2,BP1,High,Recalibrate on the institution's own portfolio before any lending use,Before production use,Credit Risk Modelling; validated by Model Risk Management
+BP1-R3,BP1,High,"Monitor stability, ranking and calibration every quarter",Quarterly from go-live,Model Risk Management (model monitoring)
+BP2-R1,BP2,High,Use the grades for approval authority and a watch list from G6,Live within 6 months,Credit Policy with Credit Risk Management
+BP2-R2,BP2,High,Recalibrate the grade PDs at the first annual review,Within 12 months,Credit Risk Modelling; validated by Model Risk Management
+BP2-R5,BP2,High,Recalibrate on the institution's own portfolio before any lending use,Before production use,Credit Risk Modelling; validated by Model Risk Management
+BP3-R1,BP3,High,Book the probability-weighted IFRS 9 provision,Live within 6 months,Finance (provisioning) with Credit Risk Management
+BP3-R2,BP3,High,Bring the stage-2 share inside the 25% cap,Within 12 months,Credit Risk Modelling; validated by Model Risk Management
+BP4-R1,BP4,High,Run the alerts alongside the BP2 watch list,Live within 6 months,Credit Risk Management (watch-list committee)
+BP4-R2,BP4,High,Staff credit review for the peak year,Before go-live,Head of Credit Risk Management
+BP4-R3,BP4,High,Re-set the tier cut-offs at the first annual review,Within 12 months,Credit Risk Modelling; validated by Model Risk Management
+BP5-R1,BP5,High,Keep the real-loan LGD in the provision models and refresh it yearly,Annual BP5 refresh,Finance (IFRS 9 / CECL) with Credit Risk Management
+BP5-R2,BP5,High,Use the downturn LGD for stress testing and capital,BP6,Capital Management with Credit Risk Modelling
+BP5-R3,BP5,High,Start recording the bank's own loss data,6 months (capture),Credit Risk Management (workout) with Data Engineering
+BP6-R1,BP6,High,Hold capital for a real-loan downturn,Next ICAAP,Treasury / Capital Management
+BP6-R2,BP6,High,Run down half of the weakest grades and top up the rest,12 months,Business lending with Credit Risk Management
+BP6-R3,BP6,High,Add a Pillar 2 charge for the LGD gap,Next ICAAP,Capital Management with Model Risk Management
+BP1-R5,BP1,Medium,"Use the regulatory PD for capital only, the best estimate everywhere else",From go-live,Capital Management and Finance (IFRS 9 / CECL)
+BP2-R3,BP2,Medium,Split the crowded grade G2 into two sub-notches,Within 12 months,Credit Risk Modelling
+BP2-R4,BP2,Medium,Keep every grade PD inside its own band,Within 12 months,Credit Risk Modelling
+BP2-R6,BP2,Medium,Adopt the risk-based pricing grid as the floor price by grade,Within 6 months,Pricing / relationship management with Finance
+BP2-R7,BP2,Medium,Monitor the scale every quarter,Quarterly from go-live,Model Risk Management (model monitoring)
+BP2-R8,BP2,Medium,"Use regulatory grade PDs for capital only, best estimates everywhere else",From go-live,Capital Management and Finance
+BP3-R3,BP3,Medium,Re-run the cumulative-default back-test every year,"Yearly, within 3 months of year-end",Model Risk Management
+BP3-R4,BP3,Medium,Refresh the scenarios and weights every year,"Yearly, before year-end","ECL Committee (Finance, Risk, Economics)"
+BP3-R5,BP3,Medium,Monitor provisions against Basel regulatory expected loss,First live quarter-end,Capital Management
+BP3-R6,BP3,Medium,Replace the SBA-based LGD and the illustrative exposure and life with own data,Within 9 months,Credit Risk Modelling with Finance Data
+BP4-R4,BP4,Medium,Add signals the grade does not have,Within 12 months,Credit Risk Modelling with Data Engineering
+BP4-R5,BP4,Medium,Monitor the alerts every quarter,Quarterly from go-live,Model Risk Management (model monitoring)
+BP4-R6,BP4,Medium,Run a sector review where alerts cluster: Mining,Within 3 months,Portfolio Management
+BP5-R4,BP5,Medium,Monitor the shifted recent book every quarter,Quarterly,Model Risk Management (model monitoring)
+BP5-R5,BP5,Medium,Price and secure by what drives the loss,Within 6 months,Business lending with Credit Risk Management
+BP5-R6,BP5,Medium,Re-state the early-warning business case,BP4 go-live,Credit Risk Management (watch-list committee)
+BP6-R4,BP6,Medium,Price every loan for its capital,6 months,Business lending / Pricing with Finance
+BP6-R5,BP6,Medium,Adopt the stress triggers as risk appetite,Quarterly,Chief Risk Officer / Risk Management
+BP6-R6,BP6,Medium,Watch the weakest grades,Annually,Credit Risk Modelling; reviewed by Model Risk Management
+BP1-R4,BP1,Low,Track the thin and weak segments separately,Each quarter / annual review,Model Risk Management
+BP1-R6,BP1,Low,Replace years_in_panel with the institution's own tenure field,Production onboarding,Credit Risk Modelling
+BP1-R7,BP1,Low,Build and test the scoring container in CI before deployment,Within 2 weeks,IT / MLOps (machine learning operations)
+BP2-R9,BP2,Low,Build and test the rating container in CI (continuous integration),Within 2 weeks,IT / MLOps (machine learning operations)
+BP3-R7,BP3,Low,Disclose and manage the stage-transfer cliff effect,First live quarter-end,Finance (financial reporting)
+BP4-R7,BP4,Low,Measure what an early review actually saves,12 months after go-live,Credit Risk Management with Finance
+BP4-R8,BP4,Low,Build and test the alert container in CI (continuous integration),Within 2 weeks,IT / MLOps (machine learning operations)
+BP5-R7,BP5,Low,Harden the LGD service for single-loan calls,Within 4 weeks,IT / MLOps (machine learning operations)
+BP5-R8,BP5,Low,Refresh on each new SBA release once a year,Annually,Credit Risk Modelling; validated by Model Risk Management
+BP6-R7,BP6,Low,Re-run on the institution's own book,6 months,Finance with Data Engineering and Credit Risk Modelling
+BP6-R8,BP6,Low,Add sector concentration to the stress model,First annual review,Credit Risk Modelling
+BP6-R9,BP6,Low,Put the capital service into production,Within 4 weeks,IT / MLOps (machine learning operations)

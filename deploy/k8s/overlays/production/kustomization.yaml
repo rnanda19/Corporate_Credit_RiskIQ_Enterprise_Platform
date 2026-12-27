@@ -1,0 +1,29 @@
+# Production overlay: pinned image digests from the release workflow, more replicas, the API key from a Secret.
+#   kubectl create secret generic ccr-api-key -n credit-risk --from-literal=CCR_API_KEY=<secret>
+#   kubectl apply -k deploy/k8s/overlays/production
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+replicas:
+  - name: bp1-scoring
+    count: 3
+  - name: bp2-rating
+    count: 3
+  - name: bp4-alerts
+    count: 3
+  - name: bp5-lgd
+    count: 3
+  - name: bp6-capital
+    count: 3
+images:
+  - name: ghcr.io/rnanda19/ccr-bp1-scoring
+    newTag: 1.0.0
+  - name: ghcr.io/rnanda19/ccr-bp2-rating
+    newTag: 1.0.0
+  - name: ghcr.io/rnanda19/ccr-bp4-alerts
+    newTag: 1.0.0
+  - name: ghcr.io/rnanda19/ccr-bp5-lgd
+    newTag: 1.0.0
+  - name: ghcr.io/rnanda19/ccr-bp6-capital
+    newTag: 1.0.0

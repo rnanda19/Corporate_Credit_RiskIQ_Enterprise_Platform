@@ -1,0 +1,118 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Lint and type-check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: black --check src tests scripts services agents mlops orchestration --exclude "src/runtime"
+      - run: isort --check-only src tests scripts services agents mlops orchestration --skip src/runtime
+      - run: flake8 src tests scripts services agents mlops orchestration
+      - run: mypy
+
+  tests:
+    name: Tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: pytest --junitxml=pytest-report.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pytest-report-${{ matrix.python-version }}
+          path: pytest-report.xml
+
+  notebooks:
+    name: Notebook syntax
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install nbformat
+      - run: python scripts/check_notebook_syntax.py
+
+  infrastructure:
+    name: Compose, Kubernetes and dashboard validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: docker compose config
+        run: CCR_API_KEY=ci docker compose config -q
+      - name: Install kustomize and kubeconform
+        run: |
+          curl -fsSL https://github.com/kubernetes-sigs/kustomize/releases/download/kustomize%2Fv5.6.0/kustomize_v5.6.0_linux_amd64.tar.gz | tar -xz
+          curl -fsSL https://github.com/yannh/kubeconform/releases/download/v0.8.0/kubeconform-linux-amd64.tar.gz | tar -xz
+      - name: Validate Kubernetes manifests (base and production)
+        run: |
+          for k in deploy/k8s/base deploy/k8s/overlays/production; do
+            ./kustomize build "$k" | ./kubeconform -strict -summary -kubernetes-version 1.31.0 -
+          done
+      - name: Grafana dashboard, Prometheus config and alert rules are valid
+        run: |
+          python -c "import json; d=json.load(open('deploy/observability/grafana/dashboards/ccr_services.json')); assert d['panels']"
+          docker run --rm -v "$PWD/deploy/observability:/etc/prometheus:ro" --entrypoint promtool \
+            prom/prometheus:v3.5.0 check config /etc/prometheus/prometheus.yml
+
+  docker:
+    name: Container ${{ matrix.svc }}
+    # build each scoring service exactly as deployed and check that it starts, answers /health and exposes /metrics
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {svc: bp1_scoring, port: 8000}
+          - {svc: bp2_rating, port: 8001}
+          - {svc: bp4_alerts, port: 8004}
+          - {svc: bp5_lgd, port: 8005}
+          - {svc: bp6_capital, port: 8006}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: services/${{ matrix.svc }}/Dockerfile
+          tags: ccr-${{ matrix.svc }}:ci
+          load: true
+          cache-from: type=gha,scope=${{ matrix.svc }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.svc }}
+      - run: |
+          docker run -d --name svc -p ${{ matrix.port }}:${{ matrix.port }} ccr-${{ matrix.svc }}:ci
+          for i in $(seq 1 45); do
+            if curl -fs http://127.0.0.1:${{ matrix.port }}/health; then
+              curl -fs http://127.0.0.1:${{ matrix.port }}/metrics | grep -q ccr_requests_total
+              exit 0
+            fi
+            sleep 2
+          done
+          docker logs svc
+          exit 1

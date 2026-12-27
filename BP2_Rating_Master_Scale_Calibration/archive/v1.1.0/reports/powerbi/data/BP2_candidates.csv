@@ -1,0 +1,13 @@
+candidate,estimator,grades,max_share,hhi,grades_rejected_99,auc_loss,holdout_deviance,eligible,failed_checks,champion
+C1 Doubling 10-grade,empirical_jeffreys,10,0.3693,0.2532,0,0.0024,0.035482,False,concentration,True
+C1 Doubling 10-grade,model_mean,10,0.3693,0.2532,3,0.0024,0.03535,False,"concentration, grade tests",False
+C1 Doubling 10-grade,scale_midpoint,10,0.3693,0.2532,3,0.0024,0.035285,False,"concentration, grade tests",False
+C2 Tripling 7-grade,empirical_jeffreys,7,0.5779,0.3878,0,0.0182,0.035977,False,concentration,False
+C2 Tripling 7-grade,model_mean,7,0.5779,0.3878,2,0.0182,0.036011,False,"concentration, grade tests",False
+C2 Tripling 7-grade,scale_midpoint,7,0.5779,0.3878,2,0.0182,0.036016,False,"concentration, grade tests",False
+C3 Root-2 16-grade,empirical_jeffreys,16,0.3016,0.1566,0,0.001,0.035795,False,concentration,False
+C3 Root-2 16-grade,model_mean,16,0.3016,0.1566,3,0.001,0.035809,False,"concentration, grade tests",False
+C3 Root-2 16-grade,scale_midpoint,16,0.3016,0.1566,3,0.001,0.03585,False,"concentration, grade tests",False
+C4 Data-driven 10-grade,empirical_jeffreys,10,0.4128,0.2473,1,0.004,0.03578,False,"concentration, grade tests",False
+C4 Data-driven 10-grade,model_mean,10,0.4128,0.2473,3,0.004,0.035915,False,"concentration, grade tests",False
+C4 Data-driven 10-grade,scale_midpoint,10,0.4128,0.2473,3,0.004,0.035924,False,"concentration, grade tests",False

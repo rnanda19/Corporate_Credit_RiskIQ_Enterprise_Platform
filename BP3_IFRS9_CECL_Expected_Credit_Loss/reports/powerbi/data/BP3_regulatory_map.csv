@@ -1,0 +1,11 @@
+area,standard,how BP3 addresses it,evidence
+Impairment model,"IFRS 9 section 5.5 (5.5.3, 5.5.5, 5.5.17)","Stage 1 12-month ECL, stage 2 lifetime ECL, probability-weighted, time value of money","BP3_02, BP3_04"
+Significant increase in credit risk,"IFRS 9 5.5.9-5.5.11, B5.5.15-B5.5.24","Relative change in lifetime PD since origination, low-credit-risk exemption, backstop","BP3_02, BP3_03"
+Forward-looking scenarios,"IFRS 9 5.5.17(c), B5.5.42","Several weighted scenarios from the credit cycle, reasonable-and-supportable period then reversion",BP3_02
+CECL lifetime loss,ASC 326-20 (CECL),"Lifetime ECL for every exposure; reasonable-and-supportable forecast, straight-line reversion","BP3_02, BP3_04"
+Supervisory guidance on ECL,BCBS d350 (Guidance on credit risk and accounting for ECL); EBA GL/2017/06,"Sound ECL methodology, validation, governance, use of experienced credit judgement",BP3_01-BP3_04
+Back-testing,ECB TRIM / IFRS 9 thematic review practice,"Term-structure back-test at 1, 2 and 3 years with cycle-adjusted intervals",BP3_03
+US model risk,SR 26-2 / OCC Bulletin 2026-13 (replaces SR 11-7),"Inventory, development documentation, independent validation, monitoring","BP3_01, BP3_03"
+UK model risk,PRA SS1/23,"Model tiering, governance, validation, post-model adjustments","BP3_01, BP3_03"
+Capital linkage,Basel CRE35 (IRB expected-loss shortfall),ECL compared with regulatory expected loss (grade PD x LGD),BP3_04
+Data governance,BCBS 239,Lineage from Gold to grade to ECL; SHA-256 fingerprints,"BP3_02, BP3_04"

@@ -1,0 +1,32 @@
+package,import,installed,version,needed_for,critical
+pandas,pandas,True,2.3.3,all,True
+numpy,numpy,True,2.5.3,all,True
+pyarrow,pyarrow,True,25.0.0,all,True
+psutil,psutil,True,7.2.2,all (runtime),True
+matplotlib,matplotlib,True,3.11.0,all (charts),True
+scikit-learn,sklearn,True,1.9.0,BP1-BP6,True
+scipy,scipy,True,1.18.0,BP1-BP6,True
+python-docx,docx,True,1.2.0,reports,True
+openpyxl,openpyxl,True,3.1.5,reports,True
+nbformat,nbformat,True,5.10.4,CI,True
+lightgbm,lightgbm,True,4.7.0,BP1,False
+xgboost,xgboost,True,3.3.0,BP1,False
+catboost,catboost,True,1.2.10,BP1,False
+optuna,optuna,True,5.0.0,BP1 tuning,False
+interpret,interpret,True,0.7.8,BP1 EBM (Explainable Boosting Machine),False
+shap,shap,True,0.52.0,BP1/BP4 explainability,False
+lime,lime,True,0.2.0.1,BP1 explainability,False
+statsmodels,statsmodels,True,0.14.6,BP2/BP3,False
+lifelines,lifelines,True,0.30.3,BP3 survival / hazard,False
+scikit-survival,sksurv,False,,BP3 random survival forest,False
+polars,polars,True,1.43.2,WARP data scans,False
+numba,numba,True,0.67.0,WARP loops,False
+joblib,joblib,True,1.5.3,model persistence,False
+python-pptx,pptx,True,1.0.2,PowerPoint reports,False
+fastapi,fastapi,True,0.141.1,scoring service,False
+uvicorn,uvicorn,True,0.52.1,scoring service,False
+orjson,orjson,True,3.13.0,scoring service (WARP),False
+pydantic,pydantic,True,2.13.4,scoring service,False
+httpx,httpx,True,0.28.1,service self-test,False
+transformers,transformers,False,,BP5 text (optional),False
+torch,torch,False,,BP5 text (optional),False

@@ -1,0 +1,12 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: credit-risk
+resources:
+  - namespace.yaml
+  - networkpolicy.yaml
+  - bp1-scoring.yaml
+  - bp2-rating.yaml
+  - bp4-alerts.yaml
+  - bp5-lgd.yaml
+  - bp6-capital.yaml
+  - ingress.yaml

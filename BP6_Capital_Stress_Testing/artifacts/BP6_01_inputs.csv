@@ -1,0 +1,6 @@
+input,fingerprint,detail
+BP2 master scale,79d35e4a2524802c,11 grades; regulatory PD = best estimate + margin of conservatism
+BP2 book (2015-2017),9d054ebecc62c6cb,"9,504 company-years (0 in default, excluded); outcome column not read"
+BP3 credit cycle,b4c779f677e21a5d,13 development years; factor correlation rho 0.1955
+BP3 scenarios,,upside z -0.321; baseline z -0.543; downside z -0.724; severe z -0.929
+BP5 real-loan LGD,0ec54b090d09af28,"long-run 55.8%, downturn 60.1% (SBA loans over $1M; validated 10 of 10)"

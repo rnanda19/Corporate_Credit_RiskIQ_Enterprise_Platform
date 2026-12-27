@@ -1,0 +1,6 @@
+model,val_auc,val_auc_ci95_low,val_auc_ci95_high,val_gini,val_ks,uplift_vs_altman,train_seconds,note
+Logistic regression,0.899,0.8668,0.9276,0.7979,0.6896,0.0852,0.8,C=1.0; constraint sign violations: 8
+LightGBM (monotone),0.9252,0.9044,0.9445,0.8505,0.7238,0.1114,22.91,"40 trials, 21 pruned; best trial 30; 92 trees"
+XGBoost (monotone),0.9199,0.8975,0.9425,0.8398,0.7028,0.1061,1.9,"106 trees (separate process, concurrent)"
+CatBoost (monotone),0.9268,0.9044,0.9448,0.8535,0.7332,0.113,6.12,"124 trees (separate process, concurrent)"
+EBM (monotone),0.9141,0.8875,0.9388,0.8283,0.7013,0.1003,32.68,"10 pairwise interactions, 8 outer bags (separate process, concurrent)"

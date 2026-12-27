@@ -1,0 +1,10 @@
+sector,company_years,alert_share_pct,defaults,capture_pct,watch_list_capture_pct,alerted_default_rate_pct,not_alerted_default_rate_pct
+Manufacturing,4798,12.96,28,78.6,75.0,3.54,0.144
+Services,1978,14.05,6,66.7,66.7,1.44,0.118
+Transport & utilities,792,11.49,10,80.0,80.0,8.79,0.285
+Retail,700,10.71,8,87.5,87.5,9.33,0.16
+Mining,516,24.03,25,80.0,76.0,16.13,1.276
+Wholesale,345,8.7,5,60.0,60.0,10.0,0.635
+Finance & real estate,227,14.54,0,,,0.0,0.0
+Construction,92,7.61,0,,,0.0,0.0
+Agriculture,56,16.07,0,,,0.0,0.0

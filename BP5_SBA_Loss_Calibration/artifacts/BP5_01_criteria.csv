@@ -1,0 +1,31 @@
+area,criterion,value
+data,source,"SBA 7(a) FOIA, data.sba.gov"
+data,program,7(a)
+data,splits_approval_fy,"{'development': [1991, 2009], 'test': [2010, 2014], 'recent': [2015, 2100]}"
+data,dq_rules,"['R1_approval_positive', 'R2_fiscal_year_valid', 'R3_status_known', 'R4_chargeoff_complete', 'R5_chargeoff_le_approval', 'R6_chargeoff_after_approval', 'R7_pif_no_loss', 'R8_guarantee_valid', 'R9_approval_date_present']"
+data,reconcile_usd_tolerance_pct,0.01
+data,max_resolved_excluded_pct,1.0
+definitions,default,loan status CHGOFF
+definitions,loss,gross charge-off amount (no post charge-off recoveries published)
+definitions,status_normalisation,loan status compared in upper case without spaces ('P I F' = PIF)
+definitions,ead,"approved amount (full commitment, 100% credit conversion factor)"
+definitions,lgd,"loss / approved amount, capped to [0, 1]; EAD x LGD = actual loss"
+definitions,lgd_upper_bound,"loss / scheduled level-payment balance at (charge-off date - workout lag), floored at the loss (sensitivity only)"
+definitions,workout_lag_months,12
+definitions,downturn_charge_off_years,"[2009, 2011]"
+definitions,cdr5,share of disbursed loans charged off within 60 months of approval
+definitions,evaluation_segments,size band x term band
+definitions,size_bands,"['<=$150K', '$150K-$350K', '$350K-$1M', '$1M-$2M', '>$2M']"
+definitions,term_bands,"['<=7 years', '7-15 years', '>15 years']"
+definitions,min_charge_offs_per_segment,30
+calibration,portfolio_abs_error_max,0.1
+calibration,segment_weighted_mae_max,0.12
+discrimination,segment_spearman_min,0.6
+discrimination,cdr5_segment_spearman_min,0.6
+discrimination,min_segments,5
+conservatism,downturn_ge_realised_share_of_segments_min,0.8
+conservatism,downturn_ge_long_run,True
+stability,segment_mix_psi_dev_to_test_max,0.25
+reproducibility,rebuild_content_identical,True
+operations,latency_p95_ms_max,50.0
+operations,service_parity_max_abs,1e-09

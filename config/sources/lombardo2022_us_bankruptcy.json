@@ -1,0 +1,44 @@
+{
+  "source_id": "lombardo2022_us_bankruptcy",
+  "source_name": "US public-company bankruptcy dataset (Lombardo et al., 2022, Future Internet 14(8):244), github.com/sowide/bankruptcy_dataset, licence CC-BY-4.0",
+  "file_glob": "*american_bankruptcy*.csv",
+  "currency": "USD",
+  "id_column": "company_name",
+  "id_is_pseudonymised": true,
+  "fiscal_year_column": "fyear",
+  "fiscal_year_end_column": null,
+  "filing_date_column": null,
+  "industry_columns": {"industry_sic_division": "Division", "industry_sic_major_group": "MajorGroup"},
+  "unit_rule": {
+    "type": "mixed_scale_by_decimal",
+    "decimal_cells_unit": "millions",
+    "whole_number_cells_unit": "thousands",
+    "evidence": "Verified against the authors' own cleaned files (dataset_paper): decimal cells are $M, whole-number cells lost their decimal point ($K)."
+  },
+  "column_map": {
+    "X1": "current_assets", "X2": "total_assets", "X3": "cost_of_goods_sold", "X4": "total_long_term_debt",
+    "X5": "depreciation_and_amortization", "X6": "ebit", "X7": "ebitda", "X8": "gross_profit", "X9": "inventory",
+    "X10": "total_current_liabilities", "X11": "net_income", "X12": "retained_earnings", "X13": "total_receivables",
+    "X14": "net_sales", "X15": "market_value_equity", "X16": "total_liabilities", "X17": "total_revenue",
+    "X18": "total_operating_expenses"
+  },
+  "duplicate_columns": {"total_revenue": "net_sales"},
+  "events": {
+    "type": "status_column_company_level",
+    "status_column": "status_label",
+    "default_value": "failed",
+    "event_type": "bankruptcy_unspecified",
+    "event_fiscal_year_rule": "last_observed_fiscal_year_plus_1",
+    "evidence": "Source README: the fiscal year before a Chapter 7/11 filing is labelled bankrupt; in the file every year of a failing company carries 'failed', so the event is placed after the last observed year."
+  },
+  "referee": {
+    "type": "lombardo2022_dataset_paper",
+    "folder_name": "dataset_paper",
+    "lookback_prefixes": {"0": "3_", "1": "2_", "2": "1_"},
+    "id_column": "cik",
+    "label_column": "status_label",
+    "label_default_value": "failed",
+    "name_map": {"market_value": "market_value_equity"},
+    "text_items": {"item_1": "business_description", "item_5": "market_for_equity", "item_7": "mdna"}
+  }
+}
