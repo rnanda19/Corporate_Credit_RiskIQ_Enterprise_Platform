@@ -1,16 +1,19 @@
 # Grouped, monthly updates: one pull request per ecosystem instead of one per package.
 # Security updates still arrive immediately (they ignore the schedule) once Dependabot security updates are on.
+# Major versions are excluded: a new major (pandas 3, a new Python) can change model results or break the
+# pinned wheels, so it is planned as a model change with re-validation, not merged as a routine update.
 version: 2
 updates:
   - package-ecosystem: pip
     directories: ["/", "/services/bp1_scoring", "/services/bp2_rating", "/services/bp4_alerts", "/services/bp5_lgd", "/services/bp6_capital"]
     schedule: {interval: monthly}
-    open-pull-requests-limit: 2
+    open-pull-requests-limit: 1
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       python-minor-patch:
         update-types: [minor, patch]
-      python-major:
-        update-types: [major]
   - package-ecosystem: github-actions
     directory: /
     schedule: {interval: monthly}
@@ -22,6 +25,10 @@ updates:
     directories: ["/services/bp1_scoring", "/services/bp2_rating", "/services/bp4_alerts", "/services/bp5_lgd", "/services/bp6_capital"]
     schedule: {interval: monthly}
     open-pull-requests-limit: 1
+    ignore:
+      # python:3.13-slim -> 3.14/3.15 changes the interpreter; the pinned ML wheels may not exist yet
+      - dependency-name: "python"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
     groups:
       base-images:
         patterns: ["*"]
