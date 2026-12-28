@@ -93,30 +93,40 @@ def readme_block() -> str:
         lines.append(f"| {k['label']} | **{k['value']}** | {k.get('note', '')} |")
     lines += [
         "",
-        "| | Model | Criteria | Status | Key result | Reports |",
-        "|---|---|---|---|---|---|",
+        "| | Model | Criteria | Status | Key result |",
+        "|---|---|---|---|---|",
     ]
+    feeds = []
     for row in summary.get("scorecard", []):
         bp = row["bp"]
-        reports = _load(f"{bp}_rollup.json").get("reports", {})
-        html_name = Path(str(reports.get("html", "")).replace("\\", "/")).name
-        pdf = str(reports.get("pdf", "")).replace("\\", "/")
-        live = f"[live]({PAGES}/reports/{bp}/{html_name})" if html_name else ""
-        files = f"[PDF]({pdf})" if pdf else ""
+        feeds.append((bp, row["title"], _load(f"{bp}_rollup.json").get("reports", {})))
         status = "✅ validated" if row.get("validated") else "🟡 accepted with conditions"
         lines.append(
-            f"| **{bp}** | {row['title']} | {row['criteria']} | {status} | {row.get('key_result', '')} "
-            f"| {live} · {files} |"
+            f"| **{bp}** | {row['title']} | {row['criteria']} | {status} | {row.get('key_result', '')} |"
         )
-    out = summary.get("outputs", {})
-    roll_html = Path(str(out.get("html", "")).replace("\\", "/")).name
-    roll_pdf = str(out.get("pdf", "")).replace("\\", "/")
+    feeds.append(
+        (
+            "ROLLUP",
+            f"Executive rollup ({summary.get('criteria_met', '')} criteria, {summary.get('open_findings', '')} open findings)",
+            summary.get("outputs", {}),
+        )
+    )
     lines += [
         "",
-        f"**Executive rollup** ({summary.get('criteria_met', '')} criteria, {summary.get('open_findings', '')} open "
-        f"findings): [live report]({PAGES}/reports/ROLLUP/{roll_html}) · [PDF]({roll_pdf}) · "
-        f"[all formats on the site]({PAGES}/#rollup)",
+        f"**Live reports** - open in the browser or download; every format shows the same numbers "
+        f"([all reports]({PAGES}/reports/)):",
+        "",
+        "| | Report | " + " | ".join(label for _, label, _ in FORMATS) + " |",
+        "|---|---|" + "---|" * len(FORMATS),
     ]
+    for bp, title, reports in feeds:
+        cells = []
+        for key, _, tag in FORMATS:
+            name = Path(str(reports.get(key) or "").replace("\\", "/")).name
+            text = "▶ open" if key == "html" else tag
+            cells.append(f"[{text}]({PAGES}/reports/{bp}/{name})" if name else "-")
+        label = "**Rollup**" if bp == "ROLLUP" else f"**{bp}**"
+        lines.append(f"| {label} | {title} | " + " | ".join(cells) + " |")
     lines.append(END)
     return "\n".join(lines)
 
@@ -131,13 +141,156 @@ def update_readme() -> bool:
     return new != text
 
 
+def _site_page(title: str, body: str, extra_head: str = "") -> str:
+    """Small page in the site's look (dark, gradient accents) for the helper pages."""
+    return (
+        '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        f"<title>{e(title)} - Corporate Credit Risk IQ</title>{extra_head}<style>"
+        "body{margin:0;background:#070b18;color:#e7ecff;font:16px/1.55 'Segoe UI',Inter,system-ui,sans-serif}"
+        "a{color:#7dd3fc}.wrap{max-width:1100px;margin:auto;padding:28px 24px}"
+        "h1{margin:0 0 6px;background:linear-gradient(90deg,#38bdf8,#a78bfa,#f472b6);"
+        "-webkit-background-clip:text;background-clip:text;color:transparent}"
+        "table{border-collapse:collapse;width:100%;margin-top:18px}td,th{padding:9px 10px;"
+        "border-bottom:1px solid rgba(255,255,255,.09);text-align:left}th{color:#9aa7c7;font-weight:600}"
+        ".btn{display:inline-block;padding:7px 13px;margin:2px 4px 2px 0;border-radius:9px;color:#fff;"
+        "text-decoration:none;font-size:13px;font-weight:600;border:1px solid rgba(56,189,248,.5);"
+        "background:rgba(56,189,248,.12)}.btn:hover{background:rgba(56,189,248,.28)}</style></head>"
+        f"<body>{body}</body></html>"
+    )
+
+
+def _report_table(all_links: dict, prefix: str) -> str:
+    rows = []
+    for bp, links in all_links.items():
+        cells = []
+        for key, label, tag in FORMATS:
+            if key in links:
+                attrs = 'target="_blank" rel="noopener"' if key == "html" else "download"
+                text = "Open live" if key == "html" else tag
+                cells.append(
+                    f'<a class="btn" href="{prefix}{e(links[key])}" {attrs} title="{label}">{text}</a>'
+                )
+        name = "Executive rollup" if bp == "ROLLUP" else bp
+        rows.append(f"<tr><td><b>{name}</b></td><td>{''.join(cells)}</td></tr>")
+    return "<table><tr><th>Report</th><th>Formats</th></tr>" + "".join(rows) + "</table>"
+
+
+def _write_helper_pages(out: Path, all_links: dict, summary: dict) -> None:
+    """Architecture viewer, report index pages and a 404 page that sends old or mistyped links to the right file."""
+    # zoomable architecture viewer (the SVG and a 3200-px PNG)
+    viewer = (
+        '<div class="wrap" style="max-width:none"><h1>System architecture</h1>'
+        '<p><a class="btn" href="./">← Back to the site</a>'
+        '<button class="btn" onclick="z(1.25)">Zoom in +</button><button class="btn" onclick="z(0.8)">Zoom out -</button>'
+        '<button class="btn" onclick="fit()">Fit to screen</button>'
+        '<a class="btn" href="assets/system_architecture.svg" target="_blank">Open SVG</a>'
+        '<a class="btn" href="assets/system_architecture.png" download>Download PNG (3200 px)</a></p>'
+        '<p style="color:#9aa7c7;font-size:14px;margin:0">Scroll or pinch to zoom, drag to move.</p></div>'
+        '<div id="v" style="overflow:hidden;height:calc(100vh - 170px);cursor:grab;border-top:1px solid rgba(255,255,255,.09);'
+        'touch-action:none"><img id="a" src="assets/system_architecture.svg" alt="System architecture" draggable="false" '
+        'style="transform-origin:0 0;user-select:none;width:1600px;max-width:none"></div>'
+        "<script>const v=document.getElementById('v'),a=document.getElementById('a');let s=1,x=0,y=0,d=null;"
+        "function r(){a.style.transform=`translate(${x}px,${y}px) scale(${s})`}"
+        "function fit(){s=Math.min(v.clientWidth/1600,v.clientHeight/1062);x=(v.clientWidth-1600*s)/2;y=0;r()}"
+        "function z(f,cx=v.clientWidth/2,cy=v.clientHeight/2){const n=Math.min(8,Math.max(.2,s*f));"
+        "x=cx-(cx-x)*n/s;y=cy-(cy-y)*n/s;s=n;r()}"
+        "v.addEventListener('wheel',ev=>{ev.preventDefault();const b=v.getBoundingClientRect();"
+        "z(ev.deltaY<0?1.15:0.87,ev.clientX-b.left,ev.clientY-b.top)},{passive:false});"
+        "v.addEventListener('pointerdown',ev=>{d=[ev.clientX-x,ev.clientY-y];v.setPointerCapture(ev.pointerId);"
+        "v.style.cursor='grabbing'});v.addEventListener('pointermove',ev=>{if(d){x=ev.clientX-d[0];y=ev.clientY-d[1];r()}});"
+        "v.addEventListener('pointerup',()=>{d=null;v.style.cursor='grab'});a.onload=fit;addEventListener('resize',fit);fit()</script>"
+    )
+    (out / "architecture.html").write_text(_site_page("System architecture", viewer), encoding="utf-8")
+
+    # report index pages, so /reports/ and /reports/BP1/ are pages instead of 404s
+    intro = (
+        '<div class="wrap"><h1>Reports</h1><p>Every business problem in six formats, all showing the same numbers. '
+        f"Generated {e(str(summary.get('generated_at_utc', ''))[:10])}.</p>"
+    )
+    (out / "reports" / "index.html").write_text(
+        _site_page(
+            "Reports",
+            intro + _report_table(all_links, "../") + '<p><a href="../">← Back to the site</a></p></div>',
+        ),
+        encoding="utf-8",
+    )
+    for bp, links in all_links.items():
+        page = _site_page(
+            bp,
+            f'<div class="wrap"><h1>{"Executive rollup" if bp == "ROLLUP" else bp} reports</h1>'
+            + _report_table({bp: links}, "../../")
+            + '<p><a href="../">All reports</a> · <a href="../../">← Back to the site</a></p></div>',
+        )
+        (out / "reports" / bp / "index.html").write_text(page, encoding="utf-8")
+
+    # 404: map wrong-case or repository-style links (BP1_.../reports/html/BP1_Executive_Report.html) to the real file
+    files = sorted(
+        str(p.relative_to(out)).replace("\\", "/")
+        for p in out.rglob("*")
+        if p.is_file() and p.name != "404.html"
+    )
+    notfound = (
+        '<div class="wrap"><h1>Page not found</h1><p id="m">Looking for the right page...</p>'
+        '<p><a class="btn" href="/Corporate_Credit_RiskIQ_Enterprise_Platform/">Go to the site</a>'
+        '<a class="btn" href="/Corporate_Credit_RiskIQ_Enterprise_Platform/reports/">All reports</a></p></div>'
+        f"<script>const F={json.dumps(files)};const B='/Corporate_Credit_RiskIQ_Enterprise_Platform/';"
+        "const p=decodeURIComponent(location.pathname);const low=p.toLowerCase();"
+        "const rel=low.startsWith(B.toLowerCase())?p.slice(B.length):p.replace(/^\\/+/,'');"
+        "let hit=F.find(f=>f.toLowerCase()===rel.toLowerCase())||F.find(f=>f.toLowerCase()===(rel.replace(/\\/$/,'')+'/index.html').toLowerCase());"
+        "if(!hit){const n=rel.split('/').filter(Boolean).pop()||'';hit=n&&F.find(f=>f.toLowerCase().endsWith('/'+n.toLowerCase()))}"
+        "if(hit){location.replace(B+hit+location.hash)}else{document.getElementById('m').textContent="
+        "'This address does not exist on the site. Use the buttons below.'}</script>"
+    )
+    (out / "404.html").write_text(_site_page("Page not found", notfound), encoding="utf-8")
+
+
+def report_readmes() -> list:
+    """A README in each business problem's reports folder, so the GitHub folder view links to the live report."""
+    summary = _load("99_Executive_Rollup_summary.json")
+    written = []
+    feeds = [
+        (row["bp"], _load(f"{row['bp']}_rollup.json").get("reports", {}))
+        for row in summary.get("scorecard", [])
+    ]
+    feeds.append(("ROLLUP", summary.get("outputs", {})))
+    for bp, reports in feeds:
+        rels = {k: str(reports.get(k) or "").replace("\\", "/") for k, _, _ in FORMATS}
+        html_rel = rels.get("html")
+        if not html_rel:
+            continue
+        folder = ROOT / Path(html_rel).parent.parent
+        lines = [
+            f"# {'Executive rollup' if bp == 'ROLLUP' else bp} reports",
+            "",
+            f"**[▶ Open the live interactive report]({PAGES}/reports/{bp}/{Path(html_rel).name})**  ",
+            "GitHub shows HTML files as source code, so open the live report from the link above.",
+            "",
+            "| Format | File in this repository | On the live site |",
+            "|---|---|---|",
+        ]
+        for key, label, _ in FORMATS:
+            if rels.get(key) and (ROOT / rels[key]).exists():
+                rel_here = Path(rels[key]).relative_to(Path(html_rel).parent.parent).as_posix()
+                act = "open" if key == "html" else "download"
+                lines.append(
+                    f"| {label} | [{rel_here}]({rel_here}) | [{act}]({PAGES}/reports/{bp}/{Path(rels[key]).name}) |"
+                )
+        lines += ["", "All six formats come from one report feed and show the same numbers.", ""]
+        target = folder / "README.md"
+        target.write_text("\n".join(lines), encoding="utf-8")
+        written.append(str(target.relative_to(ROOT)))
+    return written
+
+
 def build(out: Path) -> dict:
     summary = _load("99_Executive_Rollup_summary.json")
     if out.exists():
         shutil.rmtree(out)
     (out / "assets").mkdir(parents=True)
-    for src in (ROOT / "docs" / "architecture").glob("*.svg"):
-        shutil.copy2(src, out / "assets" / src.name)
+    for pattern in ("*.svg", "*.png"):
+        for src in (ROOT / "docs" / "architecture").glob(pattern):
+            shutil.copy2(src, out / "assets" / src.name)
     banner = ROOT / "docs" / "assets" / "banner.svg"
     if banner.exists():
         shutil.copy2(banner, out / "assets" / "banner.svg")
@@ -212,6 +365,9 @@ def build(out: Path) -> dict:
     )
     (out / "index.html").write_text(page, encoding="utf-8")
     (out / ".nojekyll").write_text("", encoding="utf-8")
+    all_links = {row["bp"]: links for row, links in cards}
+    all_links["ROLLUP"] = rollup_links
+    _write_helper_pages(out, all_links, summary)
     return {"business_problems": len(cards), "report_files": n_files, "out": str(out)}
 
 
@@ -283,7 +439,7 @@ tracked in a model registry, usable by AI agents, and reported in six formats th
 <span class="stat"><b>{criteria}</b>frozen criteria met</span><span class="stat"><b>{findings}</b>open findings, all owned</span>
 <span class="stat"><b>{n_files}</b>report files on this site</span><span class="stat"><b>5</b>scoring APIs</span></div>
 <div class="cta"><a class="btn primary big" href="#models">Explore the reports</a>
-<a class="btn big" href="{repo}">View the code</a><a class="btn big" href="assets/system_architecture.svg" target="_blank">Architecture</a></div>
+<a class="btn big" href="{repo}">View the code</a><a class="btn big" href="architecture.html">Architecture</a><a class="btn big" href="reports/">All reports</a></div>
 </div></header>
 <section id="kpis"><div class="wrap"><h2>Headline results</h2>
 <p class="sub">From the executive rollup feed generated {generated} UTC - the same figures as every report.</p>
@@ -296,8 +452,8 @@ Rings show frozen validation criteria met - thresholds were set before modelling
 <p class="sub" style="margin-bottom:14px">One view for the board: scorecard, capital plan calculator and cross-model consistency checks.</p>
 <div class="btns">{rollup}</div><ul class="chain">{chain}</ul></div></div></section>
 <section id="platform"><div class="wrap"><h2>Platform architecture</h2>
-<p class="sub">Medallion data platform → governed model factory → containerised scoring → reporting, with controls on every layer.</p>
-<a href="assets/system_architecture.svg" target="_blank"><img class="arch" src="assets/system_architecture.svg" alt="System architecture"></a>
+<p class="sub"><a href="architecture.html">🔍 Open the zoomable full-size view</a> · Medallion data platform → governed model factory → containerised scoring → reporting, with controls on every layer.</p>
+<a href="architecture.html" title="Open the zoomable full-size view"><img class="arch" src="assets/system_architecture.svg" alt="System architecture"></a>
 <div class="grid3" style="margin-top:18px">
 <div class="box"><h4>Serve</h4>FastAPI services with API keys · Docker · Kubernetes (HPA, NetworkPolicy, TLS ingress)</div>
 <div class="box"><h4>Operate</h4>Prometheus metrics and alert rules · Grafana dashboard · MLflow registry · Prefect pipeline</div>
@@ -331,6 +487,7 @@ def main() -> None:
     a = ap.parse_args()
     if a.update_readme:
         print("README results block", "updated" if update_readme() else "already current")
+        print("report folder READMEs:", ", ".join(report_readmes()))
     print(build(Path(a.out).resolve()))
 
 
